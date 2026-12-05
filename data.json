@@ -1,621 +1,897 @@
 {
- "meta": {
-  "title": "Hermes 团队周报",
-  "date_range": "2026-11-23 → 2026-11-29",
-  "generated_at": "2026-11-29",
-  "owner": "fei",
-  "summary": {
-   "total_sessions": 205,
-   "substantive_sessions": 73,
-   "profiles_active": 4,
-   "real_projects": 6,
-   "rolling_projects": 5,
-   "real_problems": 11,
-   "new_skills_count": 37
-  }
- },
- "overview": [
-  {
-   "profile": "research-agent",
-   "sessions": 46,
-   "substantive": 36,
-   "focus": "NAND/SSD 技术调研 + 公众号归档 + 娃书单分级核验",
-   "note": "36 substantive / 46 total — 本周最活跃"
+  "meta": {
+    "title": "Hermes 团队周报",
+    "date_range": "2026-11-30 → 2026-12-06",
+    "generated_at": "2026-12-06",
+    "owner": "fei",
+    "summary": {
+      "total_sessions": 227,
+      "substantive_sessions": 74,
+      "profiles_active": 9,
+      "real_projects": 6,
+      "rolling_projects": 5,
+      "real_problems": 10,
+      "new_skills_count": 47
+    }
   },
-  {
-   "profile": "pm-for-claude",
-   "sessions": 30,
-   "substantive": 14,
-   "focus": "QuestAdventure iOS 上架 + Fighter V2 RPG 开发",
-   "note": "14 substantive / 30 total"
-  },
-  {
-   "profile": "pm-2",
-   "sessions": 84,
-   "substantive": 15,
-   "focus": "京东购物车自动化 + dsh-lark bot + 周备份运维",
-   "note": "15 substantive / 84 total (69 是 hourly cron 噪声)"
-  },
-  {
-   "profile": "my-pm",
-   "sessions": 45,
-   "substantive": 8,
-   "focus": "米兔 C7A 接入 + 个人知识库 review board + provider 兜底",
-   "note": "8 substantive / 45 total"
-  }
- ],
- "real_projects": [
-  {
-   "name": "QuestAdventure (QuestLog) iOS — M7 上架 + 用户视角验收",
-   "owner_profile": "pm-for-claude",
-   "description": "娃的任务/随从养成 iOS App，路线是 M4b→M7 里程碑 + App Store Connect 上架 + 用户视角体验报告。",
-   "phase_emoji": "🚀",
-   "phase": "Deployed",
-   "active_status": "active",
-   "last_active": "2026-11-28",
-   "session_count": 8,
-   "progress": "11-23 push feat/fighter-v2-rpg 30 个 commit 到 origin 并开 PR #59；11-23 修掉 .calendar-grid 的 CSS grid blowout（日历撑破），11-24 完成 build 5 上架收尾三连（Sign In 恢复 / 出口合规 / 法国 No）；11-26 以用户视角走完全流程，落盘 UX-REPORT-2026-11-26.md 并 commit；11-28 收 M7 拖拽排序 + 左右翻页看未来日 ±7 天 + 过去时段置灰，HEAD 876109f。",
-   "problem": "✓ 真问题 — TestFlight 仍差 fei 一个 Apple 应用专用密码；APP_ENV=local 提交时会被 Xcode 改成 Development distribution，ASC 上传包必须手改 Release。",
-   "solution": "(1) fei 在 appleid.apple.com 生成应用专用密码并给出（15 位）；(2) pm-for-claude 用 xcodebuild -allowProvisioningUpdates 提交 Release 包，ASC 里挂 Team Internal；(3) 之后每轮改完把 APP_ENV=local 的提交改成 Release 再 build。"
-  },
-  {
-   "name": "kiddo-scoreboard — Fighter V2 RPG 世界进度 (P0-1) + 5 个战斗 bug",
-   "owner_profile": "pm-for-claude",
-   "description": "娃的 RPG 学习看板，Fight V2 是战斗核心玩法分支；本周做世界进度系统 + 战斗 bug 修复 + e2e 重锚。",
-   "phase_emoji": "✅",
-   "phase": "Implemented",
-   "active_status": "active",
-   "last_active": "2026-11-29",
-   "session_count": 6,
-   "progress": "上周的『孤儿工作』本周彻底自愈：HEAD 从 11-15 的 3d56720 推到 11-29 的 f016ffc。11-28 一口气修 5 个战斗 bug（冷却、MP 回复、死亡后 ITEM、商店持久化、死选择器）并给每个加了单测守卫；11-28 把 3 个 e2e spec 重锚到真实 DOM，18 failed → 42 green；11-29 实现 P0-1 世界进度（stages.js 新增 isWorldPlayable / getCurrentWorldIdx / getNextPlayableWorldIdx，isWorldUnlocked 越界安全）。",
-   "problem": "✓ 真问题 — cc-3feat-watch 报 followup 任务 exit_code=1 被 max-turns 60 打断，中断在修 QuestRowExpiry 的 row overload bug（startTime 误当 end slot），留下 4 个未提交文件；上层 main CC 还活着但已用满 60 轮预算。",
-   "solution": "(1) 先让 main CC 自然跑完并 commit 当前 4 个未提交文件，避免第二次孤儿现场；(2) 把 followup 任务的 max-turns 从 60 提到 120，或把『修 bug + 加测试 + 写文档』拆成两个 CC 任务；(3) cc-3feat-watch 已把断点现场记档，下次接手直接读档。"
-  },
-  {
-   "name": "京东购物车自动化接入 (38 本缺书采购包)",
-   "owner_profile": "pm-2",
-   "description": "把 Young 妈 38 本缺书清单的京东直链 + 淘宝加购做成可复用的采购包 purchase_pack.json。",
-   "phase_emoji": "🧪",
-   "phase": "Testing",
-   "active_status": "active",
-   "last_active": "2026-11-24",
-   "session_count": 4,
-   "progress": "两轮 kanban 迭代把京东直链覆盖率从 15/38 推到 35/38，其中 24 本状态 found（含链接 + 匹配依据 + 店铺/价格回写 purchase_pack.json）；11-24 转到淘宝补齐剩余的，挂起快照机制上线，购物车实账 21-22 本确认在车，含《妈妈的古诗私房课》¥61 当当旗舰店、《南门太守讲三国演义》¥53.1 潍坊新华（数量待修为 1）。",
-   "problem": "✗ 不是真问题 — 京东开放平台没有加购 API 只能走浏览器登录态，这是能力边界不是故障；登录态已持久化到 cloakbrowser 的 jd-main profile，技术路径已验证可行，本周卡点只是迭代额度用完而非技术阻塞。",
-   "solution": "(1) 把『浏览器登录态 + 加购』封装成可复用 skill 收口，别每次手工重跑；(2) 剩余 3 本未找到直链的单独派一轮，不要跟大批量混跑；(3) 《南门太守讲三国演义》数量 2→1 先修掉，避免真实下单多买。"
-  },
-  {
-   "name": "米兔 C7A 手表接入 (MIoT) — 微信登录协议闭环 + 权限模型突破",
-   "owner_profile": "my-pm",
-   "description": "把米兔儿童手表接进 MIoT 自建云，目标是拿到定位/电量/日程权限。",
-   "phase_emoji": "🛠",
-   "phase": "Implementation",
-   "active_status": "active",
-   "last_active": "2026-11-29",
-   "session_count": 4,
-   "progress": "11-24 逆向出完整微信登录协议闭环：账号名 = weixin@<openid>，密码 = MD5('weixin@<openid>' + accesskey)，走三方登录接口自动注册+登录一体，跟手机号登录同一套算法。11-29 拿到 fei 的 OAuth code，但 code→token 撞 96003 invalid client（MiTu 走 implicit flow，client_secret 在米兔开发商服务端拿不到），OAuth 路判死转家人组邀请方案。",
-   "problem": "✓ 真问题 — fei 在米兔 App 加的是『通讯录/亲情号』（只给手表存了个可通话号码），不是『家人管理』成员，probe 20312 list=[] / 80322 -15 / 70142 missing，权限完全没变。",
-   "solution": "(1) fei 改走 米兔 App → 手表 → 家人管理 → 添加成员 → 手机号 13817303523 邀请；(2) 目标手机号接受邀请后 xunuuid 进组，再测 80221 日程权限；(3) 我们的接受通道走 appvf 同族 account.xunkids.com，待查。"
-  },
-  {
-   "name": "NAND / SSD 技术情报网 — 元储科技会议纪要 + ISSCC 2027 + KV 缓存",
-   "owner_profile": "research-agent",
-   "description": "把公众号文章 + 会议录音转写 + 学术会议资料沉淀成 knowowl 技术库，供 SSD 性能计算与选型决策。",
-   "phase_emoji": "🔁",
-   "phase": "Rolling",
-   "active_status": "rolling",
-   "last_active": "2026-11-28",
-   "session_count": 20,
-   "progress": "11-25 元储科技会议记录全链路归档（23KB / 16 章 + 转写术语修正版 70KB / 153 块），汇总 meeting minutes 已邮件送达 feihao_cen@ymtc.com。11-25 追到 ISSCC 2027 官方 Advance Program 原始 PDF（242 篇 / 40 sessions），发现知芯人文章漏了 3 篇论文；ISSCC 2026 下载渠道实锤跑通（议程 PDF 完全公开）。11-28 把美光 Micron IR 的 SSD 性能计算公式沉淀进 ssd-performance-formulas skill。",
-   "problem": "✓ 真问题 — 一批研究任务被 'Operation interrupted' 打断（3 次 ATOS 分级核实、7 张图 OCR 里的 1 张），且 zai provider 出现 SSL UNEXPECTED_EOF_WHILE_READING 断连（curl api.z.ai 返回 http=000）。",
-   "solution": "(1) ATOS 分级派单颗粒度降到 ≤3 本一批（本周 9-10 本一批必被打断）；(2) provider 侧给 research-agent 配 fallback（11-25 已定位 my-pm fallback_providers 为空导致 429 直接挂）；(3) 图 OCR 用并行子任务拆开，单图失败可单独重试。"
-  },
-  {
-   "name": "个人知识库 review board — 未消化信息 + 批注滚动",
-   "owner_profile": "my-pm",
-   "description": "给 fei 做一个 review board，显示还没完全消化的信息、自己的批注，并按思考滚动主动补充感兴趣的信息。",
-   "phase_emoji": "📋",
-   "phase": "Spec",
-   "active_status": "rolling",
-   "last_active": "2026-11-25",
-   "session_count": 2,
-   "progress": "11-25 提出完整需求并给出第一版结构（未消化信息区 / 批注层 / 主动补充建议流），已落地到 my-pm profile 的 knowowl-kb-search skill 作为检索底座。",
-   "problem": "✗ 不是真问题 — 本周 session 里该需求的落点混杂在米兔权限诊断里，没有独立推进记录；属于 PM 侧节奏问题而非技术阻塞。",
-   "solution": "(1) 给它单独立一条 review board 项目线并定 milestone；(2) 先用 knowowl-kb-search 做最小可用版（只读未消化清单），别一上来就做自动补推；(3) 补推策略等 fei 用两周再定。"
-  }
- ],
- "rolling_projects": [
-  {
-   "name": "pm-2 health-vault hourly cron — 噪声治理中",
-   "owner_profile": "pm-2",
-   "description": "pm-2 每小时跑的健康检查 cron，本周仍是 pm-2 会话的主要来源。",
-   "phase_emoji": "🔁",
-   "phase": "Rolling",
-   "active_status": "active",
-   "last_active": "2026-11-29",
-   "session_count": 69,
-   "progress": "本周 pm-2 共 84 个会话，其中 69 个是 health-vault hourly cron（82%）。新版 health-vault-hourly-script（8cad003aa015）每小时正常跑，11-29 07:00 刚跑过。",
-   "problem": "✓ 真问题 — 老版 agent 式 health-vault-hourly（4d251d853431）最后一次跑是 11-25 13:13，已停摆约 4 天，但 last_status 仍显示 ok，cron 列表上看不出来。",
-   "solution": "(1) 确认老 cron 是否已被脚本版取代，若是就下掉避免两套并存；(2) 若是意外停摆，查 11-25 13:13 之后的 daemon 日志；(3) 给 pm-2 加一条 cron 心跳监控（last_run 超过 2h 未更新就告警），避免再靠 last_status 猜。"
-  },
-  {
-   "name": "公众号归档 + 娃英文书单分级核验 (ATOS)",
-   "owner_profile": "research-agent",
-   "description": "把小红书/公众号的教育类内容归档进 knowowl，并核验英文原版书的官方 ATOS 分级。",
-   "phase_emoji": "🔁",
-   "phase": "Rolling",
-   "active_status": "rolling",
-   "last_active": "2026-11-26",
-   "session_count": 10,
-   "progress": "本周归档 8+ 篇小红书/公众号内容到 knowowl（Young 妈原版好书 / 社科类 35 本 / app tour 自律学习工具包 / 中章书单 50 套第 5 篇 / 十二种 KV 缓存优化技术全解）；11-26 把待阅读清单传到飞书文档（7 张表 / 86 行 / 11 个可点链接，已回读验证）。",
-   "problem": "✓ 真问题 — ATOS 分级核验的 3 次派单（每次 9-11 本）全被 'Operation interrupted' 打断，书单里 46 本的 AR 等级至今空着。",
-   "solution": "(1) 派单颗粒度降到 ≤3 本一批；(2) 用 skills/kids-reading-level-lookup 的既有流程走，别每次临时写；(3) 打断后先查 max-turns 是否用满再加批次。"
-  },
-  {
-   "name": "Z-Library 每日跑批 + 新股申购 + Gold Monitor + 网格卖出",
-   "owner_profile": "research-agent",
-   "description": "research-agent 的一组常驻金融/下载类 cron。",
-   "phase_emoji": "🔁",
-   "phase": "Rolling",
-   "active_status": "active",
-   "last_active": "2026-11-29",
-   "session_count": 8,
-   "progress": "Z-Library 每日下载 11-29 00:16 正常跑完，新股申购提醒 11-27 08:00 ok，Gold Daily Monitor 11-27 09:31 ok，网格卖出信号 11-27 09:00 ok，KIOXIA CM10 监控 11-24 ok。",
-   "problem": "✓ 真问题 — 新股申购 QA+Hunt（0f7edca2fc2c）11-27 12:01 报 RuntimeError: Connection error，是本周唯一报错的 cron；另有卫生棉条好价监控自 2026-08-14 起就 error 停摆（内容被当成错误串回填）。",
-   "solution": "(1) 单独重跑一次新股申购 QA 看是否瞬时网络抖动，能过就标记为已自愈；(2) 卫生棉条监控 3 个半月没跑，直接下掉或重写（错误串污染 last_error 字段）；(3) 给这组 cron 加统一的 last_error 告警。"
-  },
-  {
-   "name": "dsh-lark bot — 飞书桥接调试",
-   "owner_profile": "pm-2",
-   "description": "把 dsh harness 接进飞书当 bot 用，本周解决 Plan 门导致消息发不出去的问题。",
-   "phase_emoji": "🔧",
-   "phase": "Maintenance",
-   "active_status": "stalled",
-   "last_active": "2026-11-24",
-   "session_count": 2,
-   "progress": "11-23 bridge 调试连上飞书（ws client ready），日志落 /tmp/bridge-debug.log；11-24 定位到真正卡点是 Plan 门（DSH_LARK_PLAN_GATE），用 launchctl setenv 写进 launchd 用户域后链路全通。",
-   "problem": "✓ 真问题 — 修复靠 launchctl setenv 写入用户域，属于全局副作用；如果 launchd 环境被重置或换机器，Plan 门会静默回到默认状态，没有自检会静默复发。",
-   "solution": "(1) 把 DSH_LARK_PLAN_GATE=off 写进 dsh 的 launchd plist 本身，别依赖 setenv 的临时性；(2) bridge 启动时打印一次该 env 值做自检；(3) 11-24 之后没有新 session，本周无后续验证。"
-  },
-  {
-   "name": "微信登录协议逆向 (Craft Anything 方向)",
-   "owner_profile": "my-pm",
-   "description": "逆向米兔/微信登录链路，为 IoT 接入换一条不依赖 OAuth 的路。",
-   "phase_emoji": "✅",
-   "phase": "Implemented",
-   "active_status": "rolling",
-   "last_active": "2026-11-24",
-   "session_count": 1,
-   "progress": "11-24 打通微信登录协议完整闭环（账号名/密码/登录接口三者可复刻），源码实锤，且确认『没绑手机号』反而让变量只剩一个。",
-   "problem": "✓ 真问题 — 上周记为 P1 的 Craft Anything — Typeless 逆向（两轮各 187/194 turns 撞 iteration limit、证据链没闭环）本周完全无 session，方向未落地。",
-   "solution": "(1) 微信登录这条已闭环，先把结论写成证据文件落盘，避免下次重跑；(2) Typeless 逆向要么排期要么明确标记放弃，不要继续占着 P1；(3) 迭代上限用 hermes config set agent.max_turns 300。"
-  }
- ],
- "problems": [
-  {
-   "priority": "P0",
-   "project": "backup-hermes-weekly-baidu 周备份",
-   "issue": "连续第 7 周失败（10-17 / 10-24 / 10-31 / 11-07 / 11-14 / 11-21 / 11-28）。11-28 log 实锤同一行：backup-hermes-weekly-baidu.sh: line 76: <整条命令>: No such file or directory。根因坐实：line 47 把 BYPY 定义成一个含空格的整体变量 BYPY=\".../venv/bin/python .../bypy_direct.py -s 419430400\"，line 76 再用 \"$BYPY\" 展开成一个文件名 → bypy 压根没启动；日志里的 'bypy token may have expired' 是脚本写死的误导性提示，跟 token 无关。本周本地归档涨到 659875054B（659MB），云端仍是 0 份，且 retention 4 已在本轮删掉 10-31 那份 —— 10-17 / 10-24 的本地副本现已全部轮换掉，只剩 11-07 / 11-14 / 11-21 / 11-28 四份，全部未上传。",
-   "solution": "(1) 改 line 47 为 BYPY_PY=\"/Users/tidusmaomao/.hermes/hermes-agent/venv/bin/python\" 和 BYPY_SCRIPT=\"/Users/tidusmaomao/.hermes/profiles/pm-2/scripts/bypy_direct.py\"，line 76 改成 \"$BYPY_PY\" \"$BYPY_SCRIPT\" -s 419430400 upload ...；(2) 改完手动跑一次脚本确认输出 upload_ok=1；(3) 日志里 'token may have expired' 改成打印真实 exit code + stderr；(4) 修好后删 cron/todo/backup-hermes-weekly-baidu.md。",
-   "time": "2026-11-29"
-  },
-  {
-   "priority": "P0",
-   "project": "pm-2 health-vault 老版 hourly cron 静默停摆",
-   "issue": "老版 agent 式 health-vault-hourly（4d251d853431）最后一次运行是 2026-11-25 13:13，已停摆约 4 天，但 jobs.json 里 last_status 仍是 ok —— 从 cron 列表完全看不出来。同一 profile 的新版脚本版 8cad003aa015（health-vault-hourly-script）11-29 07:00 刚正常跑。",
-   "solution": "(1) 先确认老 cron 是否已被脚本版取代，若是就下掉 4d251d853431，避免两套并存；(2) 若是意外停摆，查 pm-2 daemon 日志 11-25 13:13 之后的记录；(3) 给 pm-2 加一条 cron 心跳监控（last_run 超过 2h 未更新即告警），不要靠 last_status 判断。",
-   "time": "2026-11-29"
-  },
-  {
-   "priority": "P1",
-   "project": "Craft Anything — Typeless 逆向重建",
-   "issue": "延续上周的 P1：两轮各 187 / 194 turns 都在 iteration limit 收尾，第二轮自称『decompile 完成但没给出明确答案』，证据链没闭环。本周 my-pm 无任何 Typeless 相关 session（本周 my-pm 的 8 个 substantive 全在米兔/知识库/provider 兜底），方向完全未落地。",
-   "solution": "(1) 优先级 P1 已连续 2 周零推进，要么本周排一次专门 session，要么明确标记放弃并从 problems 移除；(2) 若继续，iteration 上限用 hermes config set agent.max_turns 300，并把已确认的架构结论先写成证据文件落盘；(3) 避免再用『做完了但没答案』的交付形态。",
-   "time": "2026-11-29"
-  },
-  {
-   "priority": "P1",
-   "project": "cron skill 裸名解析 — skill 静默跳过 (第 6 周)",
-   "issue": "连续第 6 周未修。my-pm cron 665164abcb5f（PM Memory Weekly Cleanup）引 hermes-agent，实际只在 my-pm/skills/autonomous-ai-agents/hermes-agent/ 嵌套目录 → 裸名解析找不到，11-23 那轮 session 的 first_user 里带着 'Skill(s) not found and skipped: hermes-agent'；research-agent cron 3193bf1da1e4（系列监控：Bella 中章书单50套）引 record-obsidian-base，11-26 同样 skipped。两次 last_error 都是 null —— 静默跳过对 cron 状态完全不可见，只能从 session first_user 里 grep。",
-   "solution": "(1) 在 skills/ 顶层建软链指向嵌套目录（ln -s autonomous-ai-agents/hermes-agent skills/hermes-agent），research-agent 同理；(2) 或把 cron job 配置的 skills 改成带 category 前缀的路径式全名；(3) 修完在下次周报验证 first_user 里不再出现 skipped 提示。",
-   "time": "2026-11-29"
-  },
-  {
-   "priority": "P1",
-   "project": "provider 兜底缺失 — my-pm 429 直接挂",
-   "issue": "11-25 pm-2 诊断出唯一根因：my-pm 的 fallback_providers 是空的、pm-2 不是。两者撞的是同一个 ZAI 1310 周配额耗尽、同一把 key，但 pm-2 能降级、my-pm 直接挂。本周 my-pm 的 45 个会话里大量出现 'The model provider is rate-limiting requests' 与 'Operation interrupted: waiting for model response'，并导致 research-agent 那边的 GLM-5.3-flash SSL 断连（curl api.z.ai 返回 http=000）连带打断研究任务。",
-   "solution": "(1) 给 my-pm 配 fallback_providers（至少覆盖 MiniMax + 一个国内 provider），配置参考 skill hermes-model-config；(2) 把 research-agent 的 zai provider 也加 fallback，别让 SSL 断连直接打断长任务；(3) 加一条 provider 健康探针 cron，api.z.ai http=000 时提前告警。",
-   "time": "2026-11-29"
-  },
-  {
-   "priority": "P1",
-   "project": "Fighter V2 followup CC 任务 max-turns 打断",
-   "issue": "cc-3feat-watch（11-29 00:53 / 00:58 两次提醒）报 followup 任务 exit_code=1、178 轮、max-turns 60 用满被打断，中断在修 QuestRowExpiry 的 row overload bug（startTime 误当 end slot），留下 4 个未提交文件（QuestUserOrderRecord / QuestRowExpiry / QuestUserOrderi…）。上层 main CC 进程仍活着且 log 持续增长，但额度已用尽。",
-   "solution": "(1) 先让 main CC 自然跑完并把当前 4 个未提交文件 commit，避免第二次孤儿现场；(2) 把 followup 的 max-turns 从 60 提到 120，或把『修 bug + 加测试 + 写文档』拆成两个 CC 任务；(3) cc-3feat-watch 已记档断点，下次接手直接读档而不是重跑。",
-   "time": "2026-11-29"
-  },
-  {
-   "priority": "P2",
-   "project": "QuestLog TestFlight 上架",
-   "issue": "QuestLog.ipa 12MB 已 EXPORT SUCCEEDED 并上了 App Store Connect，但 Apple 要求应用专用密码才能推 TestFlight，fei 尚未提供；AppIcon.png 仍是占位图。",
-   "solution": "(1) fei 在 appleid.apple.com 生成应用专用密码（15 位）并给到 pm-for-claude；(2) 用 xcodebuild -allowProvisioningUpdates 提交 Release 包（APP_ENV=local 的提交需手改 Release）；(3) 顺带出一版正式 AppIcon。",
-   "time": "2026-11-29"
-  },
-  {
-   "priority": "P2",
-   "project": "新股申购 QA+Hunt cron 报错",
-   "issue": "research-agent cron 0f7edca2fc2c（新股申购QA+Hunt，周五 12:00）11-27 12:01 报 RuntimeError: Connection error，是本周唯一报错的 cron。此外卫生棉条好价监控（075be4d10e10）自 2026-08-14 起就 error 停摆，且 last_error 字段里塞的是业务文本而非错误信息。",
-   "solution": "(1) 单独重跑新股申购 QA，判断是否瞬时网络抖动（能过即已自愈）；(2) 卫生棉条监控已停 3 个半月，直接下掉或重写；(3) 给 research-agent 这组 cron 加统一的 last_error 告警，别让业务文本污染错误字段。",
-   "time": "2026-11-29"
-  },
-  {
-   "priority": "P2",
-   "project": "米兔 C7A 手表接入",
-   "issue": "MIoT 基建全部就绪（MiService 3.0.1 + mitu_query.py + 7 属性映射 + token 缓存），微信登录协议也已闭环，但 80221 日程权限仍拿不到。11-29 实锤根因：fei 在米兔 App 加的是『通讯录/亲情号』（只给手表存了个可通话号码），不是『家人管理』成员 —— probe 20312 list=[] / 80322 -15 / 70142 missing，权限完全没变。OAuth 路已判死（MiTu 走 implicit flow，code→token 撞 96003 invalid client，client_secret 在米兔开发商服务端拿不到）。",
-   "solution": "(1) fei 改走 米兔 App → 手表 → 家人管理 → 添加成员 → 手机号 13817303523 邀请；(2) 目标手机号接受邀请后 xunuuid 进组，再测 80221 日程 / 文字消息权限；(3) 我们的接受通道走 appvf 同族 account.xunkids.com，待查。",
-   "time": "2026-11-29"
-  },
-  {
-   "priority": "P2",
-   "project": "ATOS 分级派单颗粒度过大",
-   "issue": "娃的英文原版书 ATOS 分级核验，本周 3 次派单（9 本 / 10 本 / 11 本一批）全部被 'Operation interrupted' 打断，46 本书的 AR 等级至今空着。同时 11-26 research-agent 抓 zai provider 时又遇 SSL UNEXPECTED_EOF_WHILE_READING 断连，长任务被连带打断。",
-   "solution": "(1) 派单颗粒度降到 ≤3 本一批；(2) 走 skill kids-reading-level-lookup 的既有流程，别每次临时写脚本；(3) provider 侧加 fallback（见 P1 provider 兜底条目）。",
-   "time": "2026-11-29"
-  },
-  {
-   "priority": "P3",
-   "project": "God's Eye View — Cesium ion token 配置 (低优先级 track)",
-   "issue": "God's Eye View 的 Cesium ion token 仍未配置 — .env 的 CESIUM_ION_TOKEN= 为空，Google Photorealistic 3D Tiles + Cesium World Terrain 都用不了。延续 10-30 记录，本周无任何 session 触及。",
-   "solution": "(1) fei 在 cesium.com/ion 申请 token 填进 .env；(2) 配好后跑一次地图加载验证；(3) 在此之前保持低优先级 track，不排期。",
-   "time": "2026-10-30"
-  }
- ],
- "new_skills": {
-  "total_new": 37,
-  "total_patched": 0,
-  "bulk_events": [
-   {
-    "mtime": "2026-11-23",
-    "profile": "_default_shared",
-    "count": 3,
-    "trigger": "同 profile 同日批量安装",
-    "impact": "_default_shared 本日新增 3 个 skill：agentmemory-usage-sop, cn-ecommerce-search, subagent-workflow-pattern"
-   },
-   {
-    "mtime": "2026-11-23",
-    "profile": "research-agent",
-    "count": 3,
-    "trigger": "同 profile 同日批量安装",
-    "impact": "research-agent 本日新增 3 个 skill：delegation-threshold-and-correction-checks, existing-codebase-implementation, xhs-poster-ocr-workflow"
-   },
-   {
-    "mtime": "2026-11-25",
-    "profile": "pm-2",
-    "count": 3,
-    "trigger": "同 profile 同日批量安装",
-    "impact": "pm-2 本日新增 3 个 skill：dsh-lark-bot-ops, health-vault, hermes-provider-quota-failover"
-   },
-   {
-    "mtime": "2026-11-25",
-    "profile": "research-agent",
-    "count": 4,
-    "trigger": "同 profile 同日批量安装",
-    "impact": "research-agent 本日新增 4 个 skill：agentmail-send-with-attachments, meeting-transcript-archival, research-toolchain-reliability, technical-transcript-research"
-   },
-   {
-    "mtime": "2026-11-26",
-    "profile": "my-pm",
-    "count": 3,
-    "trigger": "同 profile 同日批量安装",
-    "impact": "my-pm 本日新增 3 个 skill：knowowl-kb-search, local-services-deployment, macos-background-services"
-   },
-   {
-    "mtime": "2026-11-26",
-    "profile": "research-agent",
-    "count": 3,
-    "trigger": "同 profile 同日批量安装",
-    "impact": "research-agent 本日新增 3 个 skill：conference-primary-source-hunt, image-pdf-triage, reading-level-verification"
-   },
-   {
-    "mtime": "2026-11-28",
-    "profile": "research-agent",
-    "count": 3,
-    "trigger": "同 profile 同日批量安装",
-    "impact": "research-agent 本日新增 3 个 skill：kb-data-integrity-audit, nand-flash-research, ssd-performance-formulas"
-   }
+  "overview": [
+    {
+      "profile": "research-agent",
+      "sessions": 70,
+      "substantive": 29,
+      "focus": "存储/AI 基建一手调研 + 公众号归档 + 娃书单分级核验",
+      "note": "29 substantive / 70 total"
+    },
+    {
+      "profile": "code-agent",
+      "sessions": 12,
+      "substantive": 12,
+      "focus": "kiddo Fighter V2 实现 + 探针自检",
+      "note": "12 substantive / 12 total"
+    },
+    {
+      "profile": "pm-2",
+      "sessions": 23,
+      "substantive": 11,
+      "focus": "上海择校调研 + 小红书口碑挖掘 + 备份 cron",
+      "note": "11 substantive / 23 total"
+    },
+    {
+      "profile": "my-pm",
+      "sessions": 89,
+      "substantive": 9,
+      "focus": "KB 看板运维 + TTS 有声书生产 + 系统诊断 + 周报发布",
+      "note": "9 substantive / 89 total"
+    },
+    {
+      "profile": "pm-for-claude",
+      "sessions": 27,
+      "substantive": 7,
+      "focus": "QuestLog iOS 发版 + kiddo Fighter V2 + memory cleanup",
+      "note": "7 substantive / 27 total"
+    },
+    {
+      "profile": "data-agent",
+      "sessions": 2,
+      "substantive": 2,
+      "focus": "PONG 探针自检（无实质产出）",
+      "note": "2 substantive / 2 total"
+    },
+    {
+      "profile": "qual-agent",
+      "sessions": 2,
+      "substantive": 2,
+      "focus": "PONG 探针自检（无实质产出）",
+      "note": "2 substantive / 2 total"
+    },
+    {
+      "profile": "web-ui-designer",
+      "sessions": 1,
+      "substantive": 1,
+      "focus": "PONG 探针自检（无实质产出）",
+      "note": "1 substantive / 1 total"
+    },
+    {
+      "profile": "writing-agent",
+      "sessions": 1,
+      "substantive": 1,
+      "focus": "PONG 探针自检（无实质产出）",
+      "note": "1 substantive / 1 total"
+    }
   ],
-  "all_skills_by_category": {
-   "Hermes 自身运维": [
+  "real_projects": [
     {
-     "skill": "hermes-profile-config-management",
-     "profile": "pm-2",
-     "mtime": "2026-11-23",
-     "desc": "给已有 profile 换模型/调 delegation/auxiliary/cron 路由时用。",
-     "category": "hermes"
+      "name": "QuestLog (勇敢者手账) iOS — build 16 TestFlight 就位 + 语音/未来日排程",
+      "owner_profile": "pm-for-claude",
+      "description": "娃的任务/随从养成 iOS App，路线 M4b→M7 里程碑 + App Store Connect 上架 + 用户视角验收。",
+      "phase_emoji": "🚀",
+      "phase": "Deployed",
+      "active_status": "active",
+      "last_active": "2026-12-05",
+      "session_count": 6,
+      "progress": "本周 14+ commit：build 13 一键重排+子任务爱心+麦克风 crash 修复三连收口（5d4ded4 / 77197e6，739/739 测试 + Release 冒烟 PASS，Upload succeeded 00:21）；build 14/15 排程编辑与 build 16 合规三连全部 TestFlight 就位（ac8b948 / f27576e / 936eed2 / 7f42add）；12-01 语音功能上线，63 例全绿 TEST SUCCEEDED、build 11 已上传 TestFlight（22:07）；12-05 破案并修好「点明天日程没反应」——根因是旧设计 `canEdit = isToday` 静默拦截，commit ad0e1ea 已 push，未来日全部可操作。",
+      "problem": "✓ 真问题 — 12-04/12-05 连续两轮出现「语音按钮点下去闪退」的反馈，cc 调试两轮才定位到真根因其实是 `canEdit = isToday` 静默拦截（不是崩溃），但语音接口本身的稳定性仍只跑过 63 例 e2e，没有真机长时间回归。",
+      "solution": "(1) 用 iPhone 真机跑一轮 30 分钟连续语音交互，确认闪退是否彻底消失；(2) 把「未来日不可编辑」这类静默拦截改成显式 toast 提示，别再让用户以为按钮坏了；(3) 后续每轮 build 保留一次真机冒烟，不要只依赖 63 例模拟器 e2e。"
+    },
+    {
+      "name": "kiddo-scoreboard Fighter V2 — P1-5/P1-7 守卫与横屏修复收口",
+      "owner_profile": "pm-for-claude",
+      "description": "娃的奖励/惩罚 PWA（Cloudflare Workers + D1），Fighter V2 RPG 子模块是本周主要战场。",
+      "phase_emoji": "🧪",
+      "phase": "Testing",
+      "active_status": "active",
+      "last_active": "2026-12-06",
+      "session_count": 12,
+      "progress": "本周 fighter-v2 连续 6 个 commit（HEAD fbc686a）：P1-5 让视觉测试套件「在任何机器上可跑」（9e1548c）+ 修掉守卫误报自己的 fixture（7eb9254）；P1-7 修横屏下主菜单塞不进 iPhone（af4b60d）+ 状态文档 §G/§H/§J 更新（fbc686a）。跟上周比，e2e 从 18 failed 收敛到 42 green，孤儿改动风险仍在但 HEAD 每天都在动。",
+      "problem": "✓ 真问题 — 仓库里仍堆着 11 个未跟踪的 nightly Playwright config（playwright.nightly-1107~1128.config.ts）加 HANDOVER 备份和 VOCAB_DESIGN.md，`git status` 长期脏；上周提过的「HEAD 停更」这次没复现，但根因（nightly cron 生成的 config 没人清）没修。",
+      "solution": "(1) 在 kiddo-scoreboard-ops skill 里加一条 nightly cron 后置清理（删除 7 天前的 playwright.nightly-*.config.ts）；(2) HANDOVER-*.bak 和 VOCAB_DESIGN.md 归位到 docs/ 或加 .gitignore；(3) P1 清单继续推进时保持每晚 commit，不让 nightly 改动隔夜。"
+    },
+    {
+      "name": "BIS 出口管制深度调研 — 一手源精读 + A 股敞口 + 官方回应三线交付",
+      "owner_profile": "research-agent",
+      "description": "从 Federal Register 原文 + BIS 官网 + 商务部/外交部官网做可审计的出口管制拆解，并映射到 A 股上市公司敞口。",
+      "phase_emoji": "📋",
+      "phase": "Spec",
+      "active_status": "rolling",
+      "last_active": "2026-12-04",
+      "session_count": 4,
+      "progress": "12-04 三线并行：① Federal Register API 抓 4 份规则 raw_text（2026-11-25 Entity List 新增 / 11-19 Remote Access / 50% 穿透规则 /  Affiliates Rule），产出 59KB 可审计 Markdown 报告，逐条标注【事实】/【未核验】；② A 股敞口线产出阶段性报告 + 全量抓取脚本落盘 /Users/tidusmaomao/bis_research/；③ 官方回应线完成商务部/外交部/国务院站点连通性验证（mofcom.gov.cn / gov.cn HTTP 200）。报告已挂到 kb-review-board 生成 bis-export-controls-a-share.html（66KB，12-04 09:48）。",
+      "problem": "✓ 真问题 — HTML 报告这一环没落地：12-04 09:34 那轮的 last_assistant 明确写「内容已备齐，但文件尚未写入」，源报告 616 行读完了、参考模板 CSS/JS 也读完了，但 kb-review-board 上的 HTML 是 09:48 另一个 session 补的；A 股那条线则诚实标注了「Federal Register API 两次被审批超时拦截、2026-11-25 Entity List 原文未能直接核验」。",
+      "solution": "(1) 把 2026-11-25 Entity List 原文用 curl 单独落盘再解析，不要依赖被审批拦掉的 API 批量调用；(2) HTML 报告这轮改成「先写文件再宣告完成」的两段式，避免内容备齐但文件没写的中间态；(3) 把「未核验」清单单列成一节，作为下轮待办而不是散落在正文里。"
+    },
+    {
+      "name": "上海择校调研 — 三校资质/摇号/转学政策一手 PDF 核验",
+      "owner_profile": "pm-2",
+      "description": "给娃找小学/初中：安生、协和万源、尚德三家的资质、摇号招满情况、跨区转学政策与插班备考建议。",
+      "phase_emoji": "🔬",
+      "phase": "Discovery",
+      "active_status": "active",
+      "last_active": "2026-12-05",
+      "session_count": 11,
+      "progress": "本周做了 4 轮调研并全部落到一手 PDF：① 三校资质与班底对比（闵行/普陀官网 + 摇号结果 PDF 原件）——稳定性排序 尚德 > 协和万源 > 安生，且坐实「安生 2022 更名是政策性换牌（六不变公告），非易主」；② 浦东转学政策原文核完，结论是「浦东管进不管出，浦西公办转出去无障碍」；③ 小红书一手家长口碑挖掘，纠正了前一轮纯 web 搜索的结论，发现「摇号失败→自己考无中介上岸」等真实路径；④ 外籍子女学校 16 所学费全齐（德威 27-39 万/惠灵顿 29-39 万/哈罗 31-37 万等）。12-03 已拟好微信自我介绍话术用于咨询插班考。",
+      "problem": "✓ 真问题 — 小红书 CLI 通道 12-04 被风控封禁（搜约 10 次 + 4 次 read 后触发验证码），封的是 CLI 不是 CloakBrowser；当晚已挂 01:55 自动重试 job fe6af686a8a8，但该 job 状态为 disabled、只跑了一次，之后 12-05 转 CloakChrome 才把 16 所学费查全。",
+      "solution": "(1) xhs-login-recovery skill 已经沉淀了 SMS 登录恢复 + 解封 cron 编排，本周已落地到 pm-2；(2) 把风控阈值写进 xhs-browser skill（连续 10 次搜索 + 4 次 read 就该换通道，别硬扛）；(3) 后续「先扫后聊」的选校调研优先走 CloakChrome，CLI 只当轻量查询。"
+    },
+    {
+      "name": "KB Review Board — 延伸队列 cron + BIS/DRAM 报告双上线",
+      "owner_profile": "my-pm",
+      "description": "本地知识库的批注看板，部署在 kb-review-board.cenfeihao.workers.dev，消费延伸队列并托管技术报告 HTML。",
+      "phase_emoji": "🚀",
+      "phase": "Deployed",
+      "active_status": "active",
+      "last_active": "2026-12-06",
+      "session_count": 3,
+      "progress": "延伸队列 cron（0d44464c009a，每 120 分钟）本周稳定跑了 76 次，是 my-pm 会话的最大来源；12-06 06:43 最新一次返回 QUEUE-EMPTY，说明队列已消化完。看板侧新增两个报告页：dram-vs-nand.html（11-30，DDR vs LPDDR 协议对照）和 bis-export-controls-a-share.html（12-04，66KB），加上 mooncake-ssd-offload.html（12-02，KVCache.AI SSD Offloading）；11-30 还给 worker-proxy.js 加了按路径后缀显式 content-type 的加固修复。",
+      "problem": "✓ 真问题 — fei 12-01 23:50 反馈「kb dashboard 我好像不能基于文字内容做批注」，当轮给出的结论是「误报，无需处理」，但那轮其实审的是 WindowServer CPU 告警，跟批注功能无关 —— 批注功能本身这条诉求没有闭环验证。",
+      "solution": "(1) 让 fei 复现一次（打开某条笔记 → 选中一段文字 → 看批注按钮是否出现），用截图定性；(2) 看板有 822 篇笔记、707 篇未消化、已批注 0 篇，如果确实是「选中文本才出批注」，那已批注 0 篇本身就是异常的；(3) 把 knowowl-kb-dashboard skill 的批注契约（## 📝 批注 节）跟实际交互对齐后再改 skill。"
+    },
+    {
+      "name": "Z-Library 每日下载管线 — Young妈队列 37/37 全部完成",
+      "owner_profile": "research-agent",
+      "description": "每日自动下载 Z-Library 待办书目，做 Lexile/AR 分级查询与阈值过滤，产物进网盘。",
+      "phase_emoji": "✅",
+      "phase": "Implemented",
+      "active_status": "active",
+      "last_active": "2026-12-06",
+      "session_count": 3,
+      "progress": "本周管线跑通并收尾：Young妈英文队列 37/37 全部完成，离线全量复验 37 passed / 0 failed；Young妈中文 33 本复验通过；回归测试 test-verify-dl-queue.js 9 passed、test-verify.js 98 passed 全绿；网盘核对 Young妈英文原版 37 本 + 中文童书 34 本，老 5 系列审计 54/54 一一对应无 only_remote/only_local，两个目录均无跨书 MD5 重复。12-05 又新增 79 本 AR 2.9→6.6 爬坡书单和十一哥 30 本书单的归档笔记并加进下载队列。",
+      "problem": "✗ 不是真问题 — 「缺口清单复查 41/59 组」看着像缺口，实际是搜索端点 429 限流下的未完成查询，不是「书不在了」。管线自己已经按诚实边界处理：加了查询间隔 + 429 指数退避，且明确不把未完成查询的零命中写成「确实没有」；唯一表面命中 g08《中国的文化》命中史学论文集是已知假阳性。十一哥 30 本队列是 fei 明确要求暂停的，未下载也未消耗额度。",
+      "solution": "(1) 不需要动管线，现状正确；(2) 下轮 gap-recheck 跑完 59 组再下「无缺口」结论，避免半程归零；(3) 十一哥队列保持 paused，等 fei 明确解锁再动额度。"
     }
-   ],
-   "PM 项目管理": [
+  ],
+  "rolling_projects": [
     {
-     "skill": "communication-conventions",
-     "profile": "my-pm",
-     "mtime": "2026-11-23",
-     "desc": "PM Agent 通用回复规范 — fei 长期 format 偏好固化的 class-level skill. 适用于所有 PM-facing 文本 (status report / 进度汇报 / 答疑 / 委派反馈 / D 段新装 skill 总结 等). 当前规则 31, 含 末尾汇报完毕 / 多步预告 / fei 称呼 / 飞书 markdown 渲",
-     "category": "pm-execution"
+      "name": "my-pm kb-review-curiosity 延伸队列 cron — 队列已清空",
+      "owner_profile": "my-pm",
+      "description": "每 120 分钟消费 kb-review-board 延伸队列，写伴生笔记 + 回填原笔记批注节。",
+      "phase_emoji": "🔁",
+      "phase": "Rolling",
+      "active_status": "active",
+      "last_active": "2026-12-06",
+      "session_count": 76,
+      "progress": "本周跑了 76 次（占 my-pm 89 个会话的 85%），12-06 06:43 最新一次返回 QUEUE-EMPTY —— 队列里的 pending 项已全部消化完。11-30 那轮还修了 worker-proxy.js 的 content-type 透传加固。",
+      "problem": "✓ 真问题 — 空队列时每 120 分钟仍会消耗一次 agent 运行（本周 76 次里大部分是 QUEUE-EMPTY 空转），属于纯浪费。",
+      "solution": "(1) 把这个 cron 改成 no_agent 脚本模式：先读 board.json，有 pending 才唤醒 agent，没有就直接 exit 0；(2) 或者拉长间隔到 6 小时（延伸搜索本来就不是实时需求）；(3) 队列真被 fei 塞满时再临时切回 agent 模式。"
+    },
+    {
+      "name": "pm-2 health-vault hourly script cron — 本周噪声源",
+      "owner_profile": "pm-2",
+      "description": "pm-2 每小时跑的健康检查脚本，本周仍是 pm-2 会话的主要来源。",
+      "phase_emoji": "🔁",
+      "phase": "Rolling",
+      "active_status": "active",
+      "last_active": "2026-12-06",
+      "session_count": 7,
+      "progress": "pm-2 本周 23 个会话里 12 个是 cron，脚本版 health-vault-hourly-script（8cad003aa015）12-06 07:00 刚跑过，log 显示 silent（空输出，健康）；daily-agent-memory-health-check（bee3524ccf77）12-06 01:04 也正常跑过。",
+      "problem": "✗ 不是真问题 — 老版 agent 式 health-vault-hourly（4d251d853431）本周已经 enabled=False 手动下掉了，上周报的「停摆 4 天但 last_status 仍 ok」不再适用，脚本版替代后一直正常。",
+      "solution": "(1) 不需要处理，脚本版已在位；(2) 保留一条 cron 心跳监控（last_run 超过 2h 未更新就告警），这是上周提过的通用改进，还没做。"
+    },
+    {
+      "name": "pm-for-claude workbuddy-hourly-growth + Daily Memory Cleanup — 正常滚动",
+      "owner_profile": "pm-for-claude",
+      "description": "workbuddy 每小时成长值 + 每日 23:00 memory cleanup（50% 阈值）。",
+      "phase_emoji": "🔁",
+      "phase": "Rolling",
+      "active_status": "active",
+      "last_active": "2026-12-06",
+      "session_count": 13,
+      "progress": "workbuddy-hourly-growth（6227d898b337）12-06 07:00 刚跑过，每小时一轮稳定；Daily Memory Cleanup（5b2a5373ae2b）12-05 23:05 正常跑完。两者分别是 pm-for-claude 本周 20 个 cron 会话的主要构成。",
+      "problem": "✓ 真问题 — memory cleanup 依赖 pm-memory-management skill，但同 job 的 skills 列表里还有一个 `hermes-agent` 在被静默跳过（见 P1），本周已连续第 6 周。",
+      "solution": "(1) 在 my-pm/skills/ 顶层建软链指向 autonomous-ai-agents/hermes-agent/，让裸名解析命中；(2) 或把 cron job 的 skills 改成带 category 前缀的全名；(3) 修完从 session first_user 里 grep 「could not be found and were skipped」确认归零。"
+    },
+    {
+      "name": "research-agent Z-Library 每日下载 + 系列监控 — 每日在跑",
+      "owner_profile": "research-agent",
+      "description": "Z-Library 每日下载（30046dd874e8）+ 金价日度监控 + 公众号系列监控等常驻 cron。",
+      "phase_emoji": "🔁",
+      "phase": "Rolling",
+      "active_status": "active",
+      "last_active": "2026-12-06",
+      "session_count": 41,
+      "progress": "research-agent 本周 70 个会话里 41 个是 cron。Z-Library 每日下载 12-06 01:30 跑完（Young妈队列全清）；金价日度监控（1c163c1cafa7，工作日 09:30）12-04 09:30 跑过，000307 建议「加仓」；新股申购提醒 12-04 08:00 跑过（周五申购，周末不跑正常）；新股申购 QA+Hunt 12-04 12:03 跑过（周频正常）。",
+      "problem": "✓ 真问题 — 3 个 cron 处于 error 状态但都是被「unintended spend」保护跳过的：卫生棉条好价监控（075be4d10e10，enabled=False）、KIOXIA CM10 上线监控（a4e3097afa3e）、Bella 中章书单新文（3193bf1da1e4）；另有两个 once 型任务（672685be7ddb / 45d99fb3e584）last_status=None 还没跑过。",
+      "solution": "(1) a4e3097 / 3193bf1 里的 prompt 含花钱动作（API 订阅/购买），要么在 prompt 里改成只读不花，要么直接 disabled；(2) 672685be7ddb（CM10 12 月底复查）和 45d99fb3e584（Gen6 全市场跟踪）是 12 月要跑的一次性任务，本周还没触发，提前确认 run_at；(3) error 状态要修，别让它们一直挂着。"
+    },
+    {
+      "name": "Zelda 有声书每日批次 — 4/9 章完成，声线 QC 对齐中",
+      "owner_profile": "my-pm",
+      "description": "给娃的塞尔达 TotK 自制英文有声故事书，Gemini「Puck」男声 + 基频 QC 对齐。",
+      "phase_emoji": "🔁",
+      "phase": "Rolling",
+      "active_status": "active",
+      "last_active": "2026-12-05",
+      "session_count": 2,
+      "progress": "每日 16:00 跑（311be711faa7）。12-05 一轮把 Story01 重转到 102.6Hz、Story04 重转到 99.6Hz，对齐基准 Story02/03 的 103.0Hz，两章 PCM+mp3(128k) 均已落盘替换旧漂移版本；中途 Story04 首两次生成返回空音频（finishReason=OTHER），判定为分钟级 token 桶瞬时耗尽，冷却 3 分钟后成功。进度 4/9 章。",
+      "problem": "✗ 不是真问题 — 12-05 之后没有新 log 看着像停了，实际是每日一次、下一轮在 12-06 16:00（周报生成时还没到），且 12-04 fei 手动发过一版塞尔达小说 PDF 并修好了 TTS 音频（MiniMax t2a_v2 返回 hex 而非 base64，按 base64 解出来全是数字噪声）。",
+      "solution": "(1) 不需要处理，按计划每天 2 章，9 章齐且对齐后会自动拼接完整 Vol1 并删掉这个 cron；(2) 把 hex 解码这个坑固化进 tts-voice-audio skill（已收录）。"
     }
-   ],
-   "产出与交付链路": [
+  ],
+  "problems": [
     {
-     "skill": "agentmail-send-with-attachments",
-     "profile": "research-agent",
-     "mtime": "2026-11-25",
-     "desc": "Send mail with file attachments via AgentMail REST API.",
-     "category": "productivity"
+      "priority": "P0",
+      "project": "backup-hermes-weekly-baidu 周备份",
+      "issue": "连续第 8 周失败（10-17 / 10-24 / 10-31 / 11-07 / 11-14 / 11-21 / 11-28 / 12-05）。12-05 log 实锤同一行：backup-hermes-weekly-baidu.sh: line 76: /Users/tidusmaomao/.hermes/hermes-agent/venv/bin/python /Users/tidusmaomao/.hermes/profiles/pm-2/scripts/bypy_direct.py -s 419430400: No such file or directory。根因已完全坐实：line 47 把 BYPY 定义成一个含空格的整体变量，line 76 再用 \"$BYPY\" 展开成一个文件名 → bypy 压根没启动；日志里 'bypy token may have expired' 是脚本写死的误导性提示，跟 token 无关。本周本地归档涨到 667253896B（667MB），云端仍是 0 份，且 retention 4 已在本轮删掉 11-07 那份 —— 现在只剩 11-14 / 11-21 / 11-28 / 12-05 四份，全部未上传。",
+      "solution": "(1) 改 line 47 为 BYPY_PY=\"/Users/tidusmaomao/.hermes/hermes-agent/venv/bin/python\" 和 BYPY_SCRIPT=\"/Users/tidusmaomao/.hermes/profiles/pm-2/scripts/bypy_direct.py\"，line 76 改成 \"$BYPY_PY\" \"$BYPY_SCRIPT\" -s 419430400 upload ...；(2) 改完手动跑一次脚本确认输出 upload_ok=1；(3) 日志里 'token may have expired' 改成打印真实 exit code + stderr；(4) 修好后删 cron/todo/backup-hermes-weekly-baidu.md。",
+      "time": "2026-12-06"
+    },
+    {
+      "priority": "P1",
+      "project": "KB Review Board 文字批注",
+      "issue": "fei 12-01 23:50 反馈「kb dashboard 我好像不能基于文字内容做批注」，当轮结论写的是「误报，无需处理」，但那轮实际在审 WindowServer CPU 告警，跟批注功能毫无关系 —— 也就是说这条诉求没被验证过就结案了。旁证：看板 822 篇笔记、707 篇未消化、已批注 0 篇，「已批注 0 篇」本身就不正常。",
+      "solution": "(1) 请 fei 复现一次（打开笔记 → 选中一段文字 → 看批注按钮是否出现）并给截图；(2) 若确认「必须选中文本才出按钮」是设计，就把它写进 knowowl-kb-dashboard skill 的批注契约；(3) 若确认按钮根本不出现，排查前端事件绑定。",
+      "time": "2026-12-06"
+    },
+    {
+      "priority": "P1",
+      "project": "kb-review-curiosity 延伸队列 cron 空转",
+      "issue": "my-pm 的 kb-review-curiosity（0d44464c009a，每 120 分钟）本周跑了 76 次，占 my-pm 89 个会话的 85%，而 12-06 06:43 最新一次返回的是 QUEUE-EMPTY —— 意味着大部分运行都在空队列上空转消耗 agent。",
+      "solution": "(1) 改成 no_agent 脚本模式：先读 board.json，有 pending 才唤醒 agent，没有就 exit 0；(2) 或者间隔从 120 分钟拉到 6 小时（延伸搜索不是实时需求）；(3) 队列真被塞满时再临时切回 agent 模式。",
+      "time": "2026-12-06"
+    },
+    {
+      "priority": "P1",
+      "project": "cron skill 裸名解析静默跳过（第 6 周未修）",
+      "issue": "my-pm 的 PM Memory Weekly Cleanup（665164abcb5f）jobs.json 里 skills 写了 ['pm-memory-management','hermes-agent']，但 hermes-agent 实际只在 my-pm/skills/autonomous-ai-agents/hermes-agent/ 嵌套目录，cron 的 skills 列表按裸名解析不递归找 category → 每次跑都提示 skipped。12-06 本周唯一一条 skipped session 就是它（cron_665164abcb5f_20261130_030056），而该 job 的 last_error 仍是 null —— 静默跳过对 cron 状态完全不可见，只能从 session first_user 里 grep。",
+      "solution": "(1) 在 my-pm/skills/ 顶层建软链指向 autonomous-ai-agents/hermes-agent/；(2) 或把 job 的 skills 改成带 category 前缀的全名；(3) 修完从 first_user grep 'could not be found and were skipped' 确认归零。",
+      "time": "2026-12-06"
+    },
+    {
+      "priority": "P1",
+      "project": "research-agent 三个 cron 处于 error / 未跑状态",
+      "issue": "a4e3097afa3e（KIOXIA CM10 上线监控）和 3193bf1da1e4（Bella 中章书单新文）last_status=error，报 'Skipped to prevent unintended spend: global in...' —— prompt 里有花钱动作被安全策略拦下；075be4d10e10（卫生棉条好价监控）last_status=error 且已 enabled=False。另有 672685be7ddb（CM10 12 月底全网复查）和 45d99fb3e584（Gen6 全市场跟踪）两个 once 型任务 last_status=None、从未跑过。",
+      "solution": "(1) a4e3097 / 3193bf1 的 prompt 改成只读不花钱（或者直接 disabled，等 fei 点头再开）；(2) 672685be7ddb 和 45d99fb3e584 是 12 月要跑的一次性任务，提前确认 run_at 时间点；(3) 三个 error 别一直挂着，每周周报都点名一次。",
+      "time": "2026-12-06"
+    },
+    {
+      "priority": "P2",
+      "project": "kiddo-scoreboard 工作区长期脏",
+      "issue": "仓库里堆着 11 个未跟踪的 nightly Playwright config（playwright.nightly-1107~1128.config.ts）+ HANDOVER-fighter-v2.main.bak + HANDOVER-tower-defense-2026-07-14.md + docs/VOCAB_DESIGN.md + kid-play-fighter.mjs，git status 长期不干净。好消息是本周 HEAD 每天都在动（HEAD fbc686a），上周报的「HEAD 停在 11-15」没有复现。",
+      "solution": "(1) 在 kiddo-scoreboard-ops skill 里加 nightly cron 后置清理：删掉 7 天前的 playwright.nightly-*.config.ts；(2) HANDOVER 备份和 VOCAB_DESIGN.md 归位到 docs/ 或加 .gitignore；(3) 保持每晚 commit，别让 nightly 改动隔夜。",
+      "time": "2026-12-06"
+    },
+    {
+      "priority": "P2",
+      "project": "BIS 调研 HTML 报告落地断链",
+      "issue": "12-04 09:34 那轮的 last_assistant 明确写「内容已备齐，但文件尚未写入」—— 源报告 616 行读完了、参考模板 CSS/JS 也读完了，但会话在写文件前就结束了。kb-review-board 上的 bis-export-controls-a-share.html 是 09:48 另一个 session 补的。A 股敞口线那轮也诚实标注了「Federal Register API 两次被审批超时拦截，2026-11-25 Entity List 原文未能直接核验」。",
+      "solution": "(1) 2026-11-25 Entity List 原文改用 curl 单独落盘再解析，不依赖被审批拦掉的 API 批量调用；(2) HTML 报告改成两段式：先写文件、确认写入后再宣告完成；(3) 「未核验」清单单列成一节当下轮待办。",
+      "time": "2026-12-06"
+    },
+    {
+      "priority": "P2",
+      "project": "小红书 CLI 通道风控封禁",
+      "issue": "12-04 pm-2 反馈 xhs CLI 搜约 10 次 + 4 次 read 后触发验证码封禁，被封的是 CLI 逆向通道而不是 CloakBrowser；当晚挂了 01:55 自动重试 job fe6af686a8a8，但该 job 状态是 disabled 且只跑了一次。12-05 换 CloakChrome 后才把 16 所外籍学校学费查全。",
+      "solution": "(1) xhs-login-recovery skill 已沉淀 SMS 登录恢复 + 解封 cron 编排，本周已落地 pm-2；(2) 把风控阈值写进 xhs-browser skill（连续 10 次搜索 + 4 次 read 就换通道）；(3) 选校调研类任务默认走 CloakChrome，CLI 只当轻量查询。",
+      "time": "2026-12-06"
+    },
+    {
+      "priority": "P3",
+      "project": "kiddo-scoreboard PM 行动项（遗留）",
+      "issue": "kiddo 属于 fei 的个人项目，PM 不主动跟踪（fei 2026-06-14 明确「scoreboard 不是你的工作范围」）。本周 Fighter V2 的 P1-5/P1-7 推进由 pm-for-claude + code-agent 自行完成，PM 未开 issue、未提 PR。",
+      "solution": "不主动处理；等 fei specific request 展开时再按 3×3 格式跟进。",
+      "time": "2026-12-06"
+    },
+    {
+      "priority": "P3",
+      "project": "God's Eye View Cesium ion token（遗留）",
+      "issue": "writing-agent 的 Cesium ion token 配置 cron（104f4ce5e0c4）仍是 enabled=False，从未配通，God's Eye View 项目的 3D 地球因此停在等 token 的状态。",
+      "solution": "(1) fei 在 cesium.com/ion 申请一个 token；(2) 写进 writing-agent 的 .env 后把 cron 重新 enabled；(3) 配通后从 cron/todo/gods-eye-ion-token.md 移除。",
+      "time": "2026-12-06"
     }
-   ],
-   "协作流程规范": [
-    {
-     "skill": "agentmemory-usage-sop",
-     "profile": "_default_shared",
-     "mtime": "2026-11-23",
-     "desc": "SOP for any Hermes profile using [rohitg00/agentmemory](https://github.com/rohitg00/agentmemory) (24.8k⭐) via MCP. Forces explicit `project=<stable-slug>` + `agentId=<own-profile>`",
-     "category": "workflow"
-    },
-    {
-     "skill": "chinese-ecommerce-lookup",
-     "profile": "pm-2",
-     "mtime": "2026-11-24",
-     "desc": "Look up a Chinese e-commerce product (Taobao/天猫/京东/拼多多/1688) by URL, item_id, or title — get current price, cross-platform comparison, and \"is this a fair price\" judgment. Use when",
-     "category": "workflow"
-    },
-    {
-     "skill": "dsh-lark-bot-ops",
-     "profile": "pm-2",
-     "mtime": "2026-11-25",
-     "desc": "feihao 飞书 dsh bot 无反应/启动时用。诊断链与 settings 吞噬坑。",
-     "category": "workflow"
-    },
-    {
-     "skill": "health-vault",
-     "profile": "pm-2",
-     "mtime": "2026-11-25",
-     "desc": "Parse and archive personal health data exports (Apple Health, Garmin, Fitbit, etc.) AND medical PDF reports (体检报告/化验单) into a structured Obsidian vault — extract workouts, daily me",
-     "category": "workflow"
-    },
-    {
-     "skill": "hermes-provider-quota-failover",
-     "profile": "pm-2",
-     "mtime": "2026-11-25",
-     "desc": "Use when Hermes shows provider 429 rate-limit errors.",
-     "category": "workflow"
-    },
-    {
-     "skill": "multi-working-tree-management",
-     "profile": "pm-for-claude",
-     "mtime": "2026-11-24",
-     "desc": "管理同一 GitHub 仓库的多个本地 working tree（main / sandbox / test-isolation 三角色）— 严格职责分离 + shared remote + 隔离状态 + WORKSPACE-STRUCTURE.md 顶层文档 + CC 委派必须指定目录 + 6 大 pitfall（含 P12 临时 worktree 收口 ",
-     "category": "workflow"
-    },
-    {
-     "skill": "delegation-threshold-and-correction-checks",
-     "profile": "research-agent",
-     "mtime": "2026-11-23",
-     "desc": "Use when delegating or after a correction. 派活门槛+纠正固化检查",
-     "category": "workflow"
+  ],
+  "new_skills": {
+    "total_new": 47,
+    "total_patched": 0,
+    "bulk_events": [
+      {
+        "mtime": "2026-12-01",
+        "profile": "_default_shared",
+        "count": 4,
+        "purpose": "跨 profile 共享底座",
+        "skills": [
+          {
+            "skill": "agentmemory-integration"
+          },
+          {
+            "skill": "lark-todo"
+          },
+          {
+            "skill": "xhs-browser"
+          },
+          {
+            "skill": "xianyu-mcp-tools"
+          }
+        ],
+        "trigger": "同 profile 同日批量安装",
+        "impact": "_default_shared 本日新增 4 个 skill：AgentMemory 集成 / 飞书待办 / 小红书 / 闲鱼 四条跨 profile 底座"
+      },
+      {
+        "mtime": "2026-12-01",
+        "profile": "my-pm",
+        "count": 4,
+        "purpose": "PM 规范 + 平台登录态恢复",
+        "skills": [
+          {
+            "skill": "communication-conventions"
+          },
+          {
+            "skill": "login-state-recovery"
+          },
+          {
+            "skill": "xhs-login-recovery"
+          },
+          {
+            "skill": "xianyu-mcp-tools"
+          }
+        ],
+        "trigger": "同 profile 同日批量安装",
+        "impact": "my-pm 本日新增 4 个 skill：PM 回复规范 + 登录态恢复三件套"
+      },
+      {
+        "mtime": "2026-12-02",
+        "profile": "research-agent",
+        "count": 4,
+        "purpose": "调研主干 + 工具链可靠性",
+        "skills": [
+          {
+            "skill": "ai-memory-storage-tco-modeling"
+          },
+          {
+            "skill": "english-exam-prep-research"
+          },
+          {
+            "skill": "research"
+          },
+          {
+            "skill": "research-toolchain-reliability"
+          }
+        ],
+        "trigger": "同 profile 同日批量安装",
+        "impact": "research-agent 本日新增 4 个 skill：AI 存储 TCO / 英语备考 / 调研路由 / 搜索限流诊断"
+      },
+      {
+        "mtime": "2026-12-04",
+        "profile": "research-agent",
+        "count": 4,
+        "purpose": "一手源取证工作流",
+        "skills": [
+          {
+            "skill": "a-share-disclosure-research"
+          },
+          {
+            "skill": "conference-primary-source-hunt"
+          },
+          {
+            "skill": "nand-flash-research"
+          },
+          {
+            "skill": "ssd-performance-formulas"
+          }
+        ],
+        "trigger": "同 profile 同日批量安装",
+        "impact": "research-agent 本日新增 4 个 skill：A 股披露取证 / 会议资料 hunt / NAND 调研 / SSD 公式"
+      },
+      {
+        "mtime": "2026-12-04",
+        "profile": "my-pm",
+        "count": 5,
+        "purpose": "KB 看板契约 + TTS 量产",
+        "skills": [
+          {
+            "skill": "hermes-model-config"
+          },
+          {
+            "skill": "knowowl-kb-dashboard"
+          },
+          {
+            "skill": "project-history-recall"
+          },
+          {
+            "skill": "tts-audiobook"
+          },
+          {
+            "skill": "tts-audiobook-production"
+          }
+        ],
+        "trigger": "同 profile 同日批量安装",
+        "impact": "my-pm 本日新增 5 个 skill：看板批注契约 + 历史召回 + TTS 长文本量产"
+      },
+      {
+        "mtime": "2026-12-04",
+        "profile": "pm-2",
+        "count": 2,
+        "purpose": "电商比价 + SPA 抓取",
+        "skills": [
+          {
+            "skill": "chinese-ecommerce-lookup"
+          },
+          {
+            "skill": "web-spa-scraping-pitfalls"
+          }
+        ],
+        "trigger": "同 profile 同日批量安装",
+        "impact": "pm-2 本日新增 2 个 skill：全平台比价 + 现代 SPA 反爬坑"
+      },
+      {
+        "mtime": "2026-12-04",
+        "profile": "pm-for-claude",
+        "count": 3,
+        "purpose": "iOS 开发 + 派单诚实度",
+        "skills": [
+          {
+            "skill": "ios-swiftui-development"
+          },
+          {
+            "skill": "memory-cleanup"
+          },
+          {
+            "skill": "pm-dispatch-status-honesty"
+          }
+        ],
+        "trigger": "同 profile 同日批量安装",
+        "impact": "pm-for-claude 本日新增 3 个 skill：iOS 原生开发 + memory 清理 SOP + 派单状态诚实度"
+      },
+      {
+        "mtime": "2026-12-05",
+        "profile": "research-agent",
+        "count": 2,
+        "purpose": "二手采购 + 下载管线",
+        "skills": [
+          {
+            "skill": "cn-secondhand-marketplace-ops"
+          },
+          {
+            "skill": "zlibrary-daily-download"
+          }
+        ],
+        "trigger": "同 profile 同日批量安装",
+        "impact": "research-agent 本日新增 2 个 skill：闲鱼买家 SOP（含 fei 新增的两问规则）+ Z-Library 每日下载"
+      },
+      {
+        "mtime": "2026-12-05",
+        "profile": "my-pm",
+        "count": 2,
+        "purpose": "TTS 配方迭代",
+        "skills": [
+          {
+            "skill": "tts-voice-audio"
+          },
+          {
+            "skill": "tts-voice-narration"
+          }
+        ],
+        "trigger": "同 profile 同日批量安装",
+        "impact": "my-pm 本日新增 2 个 skill：TTS 配方第三/四代（Gemini 直连 + MiniMax 兜底）"
+      },
+      {
+        "mtime": "2026-12-06",
+        "profile": "research-agent",
+        "count": 2,
+        "purpose": "分级核验迭代",
+        "skills": [
+          {
+            "skill": "reading-level-verification"
+          },
+          {
+            "skill": "memory-standards-research"
+          }
+        ],
+        "trigger": "同 profile 同日批量安装",
+        "impact": "research-agent 本日新增 2 个 skill：Lexile/AR 分级核验 v1.16 + 存储协议标准核查"
+      },
+      {
+        "mtime": "2026-12-06",
+        "profile": "pm-for-claude",
+        "count": 2,
+        "purpose": "主力 App 运维手册",
+        "skills": [
+          {
+            "skill": "kiddo-scoreboard-ops"
+          },
+          {
+            "skill": "questlog-ai-ops"
+          }
+        ],
+        "trigger": "同 profile 同日批量安装",
+        "impact": "pm-for-claude 本日新增 2 个 skill：kiddo-scoreboard + QuestLog 两套运维手册"
+      },
+      {
+        "mtime": "2026-12-06",
+        "profile": "pm-2",
+        "count": 2,
+        "purpose": "择校调研 + 小红书恢复",
+        "skills": [
+          {
+            "skill": "shanghai-school-research"
+          },
+          {
+            "skill": "xhs-login-recovery"
+          }
+        ],
+        "trigger": "同 profile 同日批量安装",
+        "impact": "pm-2 本日新增 2 个 skill：上海择校官方信源路径 + 小红书封禁恢复 cron 编排"
+      }
+    ],
+    "all_skills_by_category": {
+      "🌐 KB 看板 / 知识库运维": [
+        {
+          "skill": "html-event-report",
+          "profile": "research-agent",
+          "cat": "🌐 KB 看板 / 知识库运维",
+          "mtime": "2026-11-30",
+          "desc": "HTML event report with embedded photos + tab nav."
+        },
+        {
+          "skill": "kb-data-integrity-audit",
+          "profile": "research-agent",
+          "cat": "🌐 KB 看板 / 知识库运维",
+          "mtime": "2026-11-30",
+          "desc": "Audit a SQLite KB on archive; verify archive completeness."
+        },
+        {
+          "skill": "kb-review-board-deployment",
+          "profile": "research-agent",
+          "cat": "🌐 KB 看板 / 知识库运维",
+          "mtime": "2026-12-02",
+          "desc": "Deploy KB Review Board with a stable public URL."
+        },
+        {
+          "skill": "knowowl-kb-dashboard",
+          "profile": "my-pm",
+          "cat": "🌐 KB 看板 / 知识库运维",
+          "mtime": "2026-12-04",
+          "desc": "kb dashboard/消化看板/kb-review-board 的架构运维批注契约."
+        },
+        {
+          "skill": "knowowl-kb-search",
+          "profile": "my-pm",
+          "cat": "🌐 KB 看板 / 知识库运维",
+          "mtime": "2026-12-02",
+          "desc": "查 fei 本地 knowowl 知识库。Use when 查本地 kb / kb 有没有 X / 搜 kb."
+        },
+        {
+          "skill": "wechat-mp-extraction",
+          "profile": "my-pm",
+          "cat": "🌐 KB 看板 / 知识库运维",
+          "mtime": "2026-12-04",
+          "desc": "从微信文章URL提取公众号biz/昵称/列表链接。Use when 公众号/微信文章/biz/历史文章."
+        },
+        {
+          "skill": "wechat-mp-fetch",
+          "profile": "my-pm",
+          "cat": "🌐 KB 看板 / 知识库运维",
+          "mtime": "2026-12-04",
+          "desc": "抓微信公众号文章/找某号其他文章时用: 单篇curl可抓, 列表走搜狗m.sogou, profile_ext不可达."
+        }
+      ],
+      "🛒 二手电商 / 采购工作流": [
+        {
+          "skill": "chinese-ecommerce-lookup",
+          "profile": "pm-2",
+          "cat": "🛒 二手电商 / 采购工作流",
+          "mtime": "2026-12-04",
+          "desc": ">-"
+        },
+        {
+          "skill": "cn-secondhand-marketplace-ops",
+          "profile": "research-agent",
+          "cat": "🛒 二手电商 / 采购工作流",
+          "mtime": "2026-12-05",
+          "desc": "Use when 找闲鱼/二手货源、按成色价格地区筛选、问卖家在售。"
+        },
+        {
+          "skill": "web-spa-scraping-pitfalls",
+          "profile": "pm-2",
+          "cat": "🛒 二手电商 / 采购工作流",
+          "mtime": "2026-12-05",
+          "desc": "Hard pitfalls when scraping modern web SPA travel sites (Booking.com / Ctrip.com / Trip.com / Agoda / etc.) — PIPL consent wall, URL params stripped b"
+        },
+        {
+          "skill": "xianyu-buying-candidates",
+          "profile": "research-agent",
+          "cat": "🛒 二手电商 / 采购工作流",
+          "mtime": "2026-12-01",
+          "desc": "闲鱼采购候选清单管理。记录 itemId+报价+距离,分批约谈。"
+        },
+        {
+          "skill": "xianyu-mcp-tools",
+          "profile": "_default_shared",
+          "cat": "🛒 二手电商 / 采购工作流",
+          "mtime": "2026-12-01",
+          "desc": "闲鱼/GOOFISH mtop 协议 + xianyu-bot MCP server 工作流。涵盖 GoofishRuntime + Playwright + mtop reverse engineering 模式 + 已发现端点索引 + 卖家常见操作 (登录态/拉消息/发消息/商品 CRUD/卖家"
+        },
+        {
+          "skill": "xianyu-mcp-tools",
+          "profile": "my-pm",
+          "cat": "🛒 二手电商 / 采购工作流",
+          "mtime": "2026-12-05",
+          "desc": "闲鱼/GOOFISH mtop 协议 + xianyu-bot MCP server 工作流。涵盖 GoofishRuntime + Playwright + mtop reverse engineering 模式 + 已发现端点索引 + 卖家常见操作 (登录态/拉消息/发消息/商品 CRUD/卖家"
+        }
+      ],
+      "🧠 PM / Agent 协作基础设施": [
+        {
+          "skill": "agentmemory-integration",
+          "profile": "_default_shared",
+          "cat": "🧠 PM / Agent 协作基础设施",
+          "mtime": "2026-12-06",
+          "desc": "Install + integrate + verify + migrate to [rohitg00/agentmemory](https://github.com/rohitg00/agentmemory) (22.7k⭐, Apache 2.0, npm `@agentmemory/mcp` "
+        },
+        {
+          "skill": "communication-conventions",
+          "profile": "my-pm",
+          "cat": "🧠 PM / Agent 协作基础设施",
+          "mtime": "2026-12-01",
+          "desc": "PM Agent 通用回复规范 — fei 长期 format 偏好固化的 class-level skill. 适用于所有 PM-facing 文本 (status report / 进度汇报 / 答疑 / 委派反馈 / D 段新装 skill 总结 等). 当前规则 32, 含 末尾汇报完毕 /"
+        },
+        {
+          "skill": "lark-todo",
+          "profile": "_default_shared",
+          "cat": "🧠 PM / Agent 协作基础设施",
+          "mtime": "2026-12-01",
+          "desc": "飞书待办任务管理 — 通过 lark-cli 创建任务、清单、管理待办。含 user 身份 Device Flow OAuth 授权（7 天 token 维护）、--assignee 必传、\"我负责的\"页可见性等关键陷阱。"
+        },
+        {
+          "skill": "memory-cleanup",
+          "profile": "pm-for-claude",
+          "cat": "🧠 PM / Agent 协作基础设施",
+          "mtime": "2026-12-05",
+          "desc": "PM memory 自动清理 SOP (50% 阈值 cron 模式) — 5 步流程 (kill switch + 阈值 → 备份 → 删 A 类 → 简 B 类 → 报告) + 硬性 facts 保留清单 + 飞书报告模板. Run by cron job 每日 23:00 (0 23 * * "
+        },
+        {
+          "skill": "pm-dispatch-status-honesty",
+          "profile": "pm-for-claude",
+          "cat": "🧠 PM / Agent 协作基础设施",
+          "mtime": "2026-12-02",
+          "desc": "Verify evidence before reporting dispatch status as done."
+        },
+        {
+          "skill": "project-history-recall",
+          "profile": "my-pm",
+          "cat": "🧠 PM / Agent 协作基础设施",
+          "mtime": "2026-12-04",
+          "desc": ">"
+        }
+      ],
+      "🔬 存储 / AI 基础设施调研": [
+        {
+          "skill": "a-share-disclosure-research",
+          "profile": "research-agent",
+          "cat": "🔬 存储 / AI 基础设施调研",
+          "mtime": "2026-12-04",
+          "desc": "A股公司一手披露取证与管制影响核实工作流。"
+        },
+        {
+          "skill": "ai-memory-storage-tco-modeling",
+          "profile": "research-agent",
+          "cat": "🔬 存储 / AI 基础设施调研",
+          "mtime": "2026-12-02",
+          "desc": "Model AI memory/storage TCO across HBM/DDR/SSD/HBF media."
+        },
+        {
+          "skill": "conference-primary-source-hunt",
+          "profile": "research-agent",
+          "cat": "🔬 存储 / AI 基础设施调研",
+          "mtime": "2026-12-04",
+          "desc": "Find conference slides, papers, spec PDFs, and corporate-roadshow decks."
+        },
+        {
+          "skill": "memory-standards-research",
+          "profile": "research-agent",
+          "cat": "🔬 存储 / AI 基础设施调研",
+          "mtime": "2026-11-30",
+          "desc": "Use when 核查 DDR/LPDDR/HBM 协议标准状态与现行版本。"
+        },
+        {
+          "skill": "nand-flash-research",
+          "profile": "research-agent",
+          "cat": "🔬 存储 / AI 基础设施调研",
+          "mtime": "2026-12-04",
+          "desc": "NAND Flash 调研采集工作流 — Samsung/KIOXIA/Hynix/Micron/WD/Solidigm SSD 与 Die 级参数、HBM/SSD 论文、A 股存储芯片板块映射"
+        },
+        {
+          "skill": "ssd-performance-formulas",
+          "profile": "research-agent",
+          "cat": "🔬 存储 / AI 基础设施调研",
+          "mtime": "2026-11-30",
+          "desc": "Use when computing or sanity-checking SSD/NAND performance: IOPS↔bandwidth, Little's Law QD, write amplification, OP, TBW/DWPD, UBER, Arrhenius data r"
+        }
+      ],
+      "🔴 小红书登录 / 反封禁": [
+        {
+          "skill": "login-state-recovery",
+          "profile": "my-pm",
+          "cat": "🔴 小红书登录 / 反封禁",
+          "mtime": "2026-12-01",
+          "desc": "Use when 平台 CLI 报权限错/登录态存疑/需要重扫码 — status 假活诊断 + QR 重登工作流."
+        },
+        {
+          "skill": "xhs-browser",
+          "profile": "_default_shared",
+          "cat": "🔴 小红书登录 / 反封禁",
+          "mtime": "2026-12-01",
+          "desc": "用 Playwright + CloakBrowser Chromium 持久化配置文件打开小红书，保持登录态不丢失。支持搜索结果抓取和帖子详情提取。"
+        },
+        {
+          "skill": "xhs-login-recovery",
+          "profile": "my-pm",
+          "cat": "🔴 小红书登录 / 反封禁",
+          "mtime": "2026-12-01",
+          "desc": "当出现小红书登录/-104没有权限/需重新扫码时使用。诊断+恢复SOP。"
+        },
+        {
+          "skill": "xhs-login-recovery",
+          "profile": "pm-2",
+          "cat": "🔴 小红书登录 / 反封禁",
+          "mtime": "2026-12-06",
+          "desc": "xhs 封禁或掉登录时用: SMS 登录恢复 + 解封 cron 编排."
+        }
+      ],
+      "🔧 Hermes 运行时 / 系统诊断": [
+        {
+          "skill": "cli-output-stream-pitfalls",
+          "profile": "my-pm",
+          "cat": "🔧 Hermes 运行时 / 系统诊断",
+          "mtime": "2026-12-01",
+          "desc": "Use when CLI JSON lands on stderr or gateway blocks scripts."
+        },
+        {
+          "skill": "hermes-model-config",
+          "profile": "my-pm",
+          "cat": "🔧 Hermes 运行时 / 系统诊断",
+          "mtime": "2026-12-04",
+          "desc": "Use when 改 Hermes aux 副模型、aux 静默失败、同步 provider key."
+        },
+        {
+          "skill": "macos-process-management",
+          "profile": "my-pm",
+          "cat": "🔧 Hermes 运行时 / 系统诊断",
+          "mtime": "2026-12-03",
+          "desc": "macOS 进程管理 — inspect / identify / kill 运行吃资源的 GUI app、Electron helper、系统 daemon。覆盖 macOS ps BSD 语法（无 --sort）、Load Average 滑动均值滞后、GUI app kill 升级链 (osa"
+        },
+        {
+          "skill": "xiaomi-cloud-devices",
+          "profile": "my-pm",
+          "cat": "🔧 Hermes 运行时 / 系统诊断",
+          "mtime": "2026-12-03",
+          "desc": "小米生态设备云接入. Use when 米家/miservice/米兔手表/xunkids/小米账号登录/MIoT."
+        }
+      ],
+      "🔊 TTS / 有声书生产线": [
+        {
+          "skill": "tts-audiobook",
+          "profile": "my-pm",
+          "cat": "🔊 TTS / 有声书生产线",
+          "mtime": "2026-12-04",
+          "desc": "长文本转音频/audiobook/男声 — gemini TTS 直连绕 60s 坑."
+        },
+        {
+          "skill": "tts-audiobook-production",
+          "profile": "my-pm",
+          "cat": "🔊 TTS / 有声书生产线",
+          "mtime": "2026-12-04",
+          "desc": "整本书/长文批量转有声书时用：Gemini 直连配方、声线漂移 QC、逐章断点、ffmpeg 交付。"
+        },
+        {
+          "skill": "tts-voice-audio",
+          "profile": "my-pm",
+          "cat": "🔊 TTS / 有声书生产线",
+          "mtime": "2026-12-04",
+          "desc": "Use when 文本转语音/TTS配音/有声书. Gemini超时绕过+MiniMax直连+批量续传+混音."
+        },
+        {
+          "skill": "tts-voice-narration",
+          "profile": "my-pm",
+          "cat": "🔊 TTS / 有声书生产线",
+          "mtime": "2026-12-05",
+          "desc": "Use when 转音频/有声书/朗读, TTS 超时没key或配额墙, 声线不一致. 整章级生产走直连API."
+        }
+      ],
+      "🍎 iOS / QuestLog 开发运维": [
+        {
+          "skill": "ios-swiftui-development",
+          "profile": "pm-for-claude",
+          "cat": "🍎 iOS / QuestLog 开发运维",
+          "mtime": "2026-12-04",
+          "desc": "iOS native app dev — Xcode, Simulator runtime, signing, CC."
+        },
+        {
+          "skill": "kiddo-scoreboard-ops",
+          "profile": "pm-for-claude",
+          "cat": "🍎 iOS / QuestLog 开发运维",
+          "mtime": "2026-12-06",
+          "desc": "kiddo-scoreboard 生产诊断/D1 查询/CC worktree 准备/本地 dev seed + 免审批起停/readiness 探针/视觉验收/e2e 库隔离 (state-e2e)/admin 登录 UX 修法。"
+        },
+        {
+          "skill": "questlog-ai-ops",
+          "profile": "pm-for-claude",
+          "cat": "🍎 iOS / QuestLog 开发运维",
+          "mtime": "2026-12-06",
+          "desc": "Use when questlog/随从/令牌/起服务. QuestLog AI 项目运维全套."
+        }
+      ],
+      "📚 育儿阅读分级与英语备考": [
+        {
+          "skill": "english-exam-prep-research",
+          "profile": "research-agent",
+          "cat": "📚 育儿阅读分级与英语备考",
+          "mtime": "2026-12-02",
+          "desc": "查英语认证考试官方备考资料（格式/评分/范文/真题）。"
+        },
+        {
+          "skill": "reading-level-verification",
+          "profile": "research-agent",
+          "cat": "📚 育儿阅读分级与英语备考",
+          "mtime": "2026-12-06",
+          "desc": "Archiving a book list? Verify Lexile/AR/RAZ levels first."
+        },
+        {
+          "skill": "zlibrary-daily-download",
+          "profile": "research-agent",
+          "cat": "📚 育儿阅读分级与英语备考",
+          "mtime": "2026-12-05",
+          "desc": "Z-Library 每日自动下载任务 — 读取 zlibrary_pending.txt，对所有 status=pending 的书目执行下载、Lexile/AR 查询、阈值过滤、重命名、更新队列。触发场景：「Z-Library 每日下载 / 自动下载 pending 书籍 / zlibrary_d"
+        }
+      ],
+      "🔬 通用调研工具链": [
+        {
+          "skill": "research",
+          "profile": "research-agent",
+          "cat": "🔬 通用调研工具链",
+          "mtime": "2026-12-02",
+          "desc": "Class-level research router for evidence-first web research, academic literature and manuscript work, market/domain investigation, difficult-source ac"
+        },
+        {
+          "skill": "research-toolchain-reliability",
+          "profile": "research-agent",
+          "cat": "🔬 通用调研工具链",
+          "mtime": "2026-12-02",
+          "desc": "Web search returning 401/timeout? Diagnose DNS+VPN+key."
+        }
+      ],
+      "🎓 上海择校调研": [
+        {
+          "skill": "shanghai-school-research",
+          "profile": "pm-2",
+          "cat": "🎓 上海择校调研",
+          "mtime": "2026-12-06",
+          "desc": "上海择校调研 (摇号/学费/跨区政策/招生计划) 用 — 官方一手信源优先, 公示 PDF 解析套路与已验证信源路径."
+        }
+      ],
+      "🛡 隐私与合规": [
+        {
+          "skill": "user-privacy-rules",
+          "profile": "research-agent",
+          "cat": "🛡 隐私与合规",
+          "mtime": "2026-12-01",
+          "desc": "Use when messaging anyone on user's behalf. 隐私红线。"
+        }
+      ]
     }
-   ],
-   "开发与工程实践": [
-    {
-     "skill": "ios-app-development",
-     "profile": "pm-for-claude",
-     "mtime": "2026-11-23",
-     "desc": "iOS/SwiftUI: Xcode env, SwiftData pitfalls, CC dev loop.",
-     "category": "software-development"
-    },
-    {
-     "skill": "ios-simulator-ops",
-     "profile": "pm-for-claude",
-     "mtime": "2026-11-26",
-     "desc": "Build or verify iOS apps headless with xcodebuild+simctl; DeviceHub GUI UX-test driving; Xcode Apple-ID/Team discovery + GUI inspection via computer_use.",
-     "category": "software-development"
-    },
-    {
-     "skill": "existing-codebase-implementation",
-     "profile": "research-agent",
-     "mtime": "2026-11-23",
-     "desc": "Implement TODO stubs in existing codebases.",
-     "category": "software-development"
-    }
-   ],
-   "数据与知识库完整性": [
-    {
-     "skill": "kb-data-integrity-audit",
-     "profile": "research-agent",
-     "mtime": "2026-11-28",
-     "desc": "Audit a SQLite KB on archive; verify archive completeness.",
-     "category": "data-science"
-    }
-   ],
-   "调研方法与来源核查": [
-    {
-     "skill": "knowowl-kb-search",
-     "profile": "my-pm",
-     "mtime": "2026-11-26",
-     "desc": "查 fei 本地 knowowl 知识库。Use when 查本地 kb / kb 有没有 X / 搜 kb.",
-     "category": "research"
-    },
-    {
-     "skill": "xhs-poster-ocr-workflow",
-     "profile": "research-agent",
-     "mtime": "2026-11-23",
-     "desc": "小红书书单/海报型笔记的逐行 OCR 与书名核实流程",
-     "category": "research"
-    },
-    {
-     "skill": "ir-webcast-slides-extraction",
-     "profile": "research-agent",
-     "mtime": "2026-11-24",
-     "desc": "Use when 需要拿上市公司 IR 路演的原始 PPT slides。",
-     "category": "research"
-    },
-    {
-     "skill": "meeting-transcript-archival",
-     "profile": "research-agent",
-     "mtime": "2026-11-25",
-     "desc": "归档厂商/客户会议录音转录（会议纪要）—— 一手件保存 + 官网交叉验证 + DB 入库 + 冲突标注",
-     "category": "research"
-    },
-    {
-     "skill": "technical-transcript-research",
-     "profile": "research-agent",
-     "mtime": "2026-11-25",
-     "desc": "技术会议录音转写、术语校订与调研归档工作流.",
-     "category": "research"
-    },
-    {
-     "skill": "conference-primary-source-hunt",
-     "profile": "research-agent",
-     "mtime": "2026-11-26",
-     "desc": "Find conference slides, papers, spec PDFs, and corporate-roadshow decks.",
-     "category": "research"
-    },
-    {
-     "skill": "image-pdf-triage",
-     "profile": "research-agent",
-     "mtime": "2026-11-26",
-     "desc": "Map image-only sources via contact sheets + vision: image-only PDFs, WeChat infographic carousels, PPT-photo sets.",
-     "category": "research"
-    },
-    {
-     "skill": "reading-level-verification",
-     "profile": "research-agent",
-     "mtime": "2026-11-26",
-     "desc": "Archiving a book list? Verify Lexile/AR/RAZ levels first.",
-     "category": "research"
-    },
-    {
-     "skill": "nand-flash-research",
-     "profile": "research-agent",
-     "mtime": "2026-11-28",
-     "desc": "NAND Flash 调研采集工作流 — Samsung/KIOXIA/Hynix/Micron/WD/Solidigm SSD 与 Die 级参数、HBM/SSD 论文、A 股存储芯片板块映射",
-     "category": "research"
-    },
-    {
-     "skill": "ssd-performance-formulas",
-     "profile": "research-agent",
-     "mtime": "2026-11-28",
-     "desc": "Use when computing or sanity-checking SSD/NAND performance: IOPS↔bandwidth, Little's Law QD, write amplification, OP, TBW/DWPD, UBER, Arrhenius data retention, FTL map size, tail l",
-     "category": "research"
-    },
-    {
-     "skill": "zlibrary-daily-download",
-     "profile": "research-agent",
-     "mtime": "2026-11-29",
-     "desc": "Z-Library 每日自动下载任务 — 读取 zlibrary_pending.txt，对所有 status=pending 的书目执行下载、Lexile/AR 查询、阈值过滤、重命名、更新队列。触发场景：「Z-Library 每日下载 / 自动下载 pending 书籍 / zlibrary_daily.py / 批量下载绘本 / Lexile 分级过滤",
-     "category": "research"
-    }
-   ],
-   "运维与系统守护": [
-    {
-     "skill": "local-services-deployment",
-     "profile": "my-pm",
-     "mtime": "2026-11-26",
-     "desc": "Use when launchd 任务读 ~/Documents 得 0 条或 PermissionError.",
-     "category": "devops"
-    },
-    {
-     "skill": "macos-background-services",
-     "profile": "my-pm",
-     "mtime": "2026-11-26",
-     "desc": "给 fei 跑 launchd 常驻服务/看板时用。TCC 拦 ~/Documents, 换 venv python.",
-     "category": "devops"
-    },
-    {
-     "skill": "xiaomi-cloud-devices",
-     "profile": "my-pm",
-     "mtime": "2026-11-29",
-     "desc": "小米生态设备云接入. Use when 米家/miservice/米兔手表/xunkids/小米账号登录/MIoT.",
-     "category": "devops"
-    },
-    {
-     "skill": "cronjob-management",
-     "profile": "pm-for-claude",
-     "mtime": "2026-11-28",
-     "desc": "Register, update, trigger, and debug Hermes cron jobs. Covers schedule changes, path quirks, and known tool bugs.",
-     "category": "devops"
-    }
-   ],
-   "通用能力包": [
-    {
-     "skill": "cn-ecommerce-search",
-     "profile": "_default_shared",
-     "mtime": "2026-11-23",
-     "desc": "|",
-     "category": "skills"
-    },
-    {
-     "skill": "subagent-workflow-pattern",
-     "profile": "_default_shared",
-     "mtime": "2026-11-23",
-     "desc": "Pattern for working with subagents - always verify file creation, don't trust reported status",
-     "category": "skills"
-    },
-    {
-     "skill": "agentmemory-integration",
-     "profile": "_default_shared",
-     "mtime": "2026-11-29",
-     "desc": "Install + integrate + verify + migrate to [rohitg00/agentmemory](https://github.com/rohitg00/agentmemory) (22.7k⭐, Apache 2.0, npm `@agentmemory/mcp` + `@agentmemory/agentmemory`) ",
-     "category": "skills"
-    },
-    {
-     "skill": "cc-infrastructure-troubleshooting",
-     "profile": "my-pm",
-     "mtime": "2026-11-24",
-     "desc": "Diagnose and pick a fallback when `claude -p` CC dispatch fails with infrastructure errors (502, api_error, context_management kvarg mismatch, /v1/messages reject). Covers 3-layer ",
-     "category": "skills"
-    },
-    {
-     "skill": "hermes-approvals-allowlist",
-     "profile": "pm-for-claude",
-     "mtime": "2026-11-23",
-     "desc": "Use when 审批打扰/只给 allow once/想设 allowlist. Hermes 免批机制全解.",
-     "category": "skills"
-    },
-    {
-     "skill": "kiddo-scoreboard-ops",
-     "profile": "pm-for-claude",
-     "mtime": "2026-11-29",
-     "desc": "kiddo-scoreboard 生产诊断/D1 查询/CC worktree 准备/本地 dev seed + 免审批起停/readiness 探针/视觉验收/e2e 库隔离 (state-e2e)/admin 登录 UX 修法。",
-     "category": "skills"
-    },
-    {
-     "skill": "research-toolchain-reliability",
-     "profile": "research-agent",
-     "mtime": "2026-11-25",
-     "desc": "Web search returning 401/timeout? Diagnose DNS+VPN+key.",
-     "category": "skills"
-    }
-   ],
-   "项目追踪": [
-    {
-     "skill": "questlog-ai-ops",
-     "profile": "pm-for-claude",
-     "mtime": "2026-11-29",
-     "desc": "Use when questlog/随从/令牌/起服务. QuestLog AI 项目运维全套.",
-     "category": "project-tracking"
-    }
-   ]
-  }
- },
- "hot_topics": [
-  "🚨 百度网盘周备份连续第 7 周失败（10-17 → 11-28），本周本地归档涨到 659MB 但云端仍 0 份，retention 4 已把 10-17 / 10-24 / 10-31 三份本地副本全部轮换掉 — 根因已完全坐实（line 47 BYPY 变量把整条命令塞进一个引号，line 76 \"$BYPY\" 展开成单个文件名），改一行就能修，要不要 PM 直接动手改 + 手动跑一次确认 upload_ok=1？",
-  "🚨 kiddo 上周的『连续 3 晚孤儿工作』本周彻底自愈：HEAD 从 11-15 的 3d56720 推到 11-29 的 f016ffc，5 个战斗 bug 修完并加了单测守卫，3 个 e2e spec 重锚后 18 failed → 42 green，P0-1 世界进度也实现了 — 这是本周最大的产出。",
-  "🚨 但新的孤儿风险从别处冒出来：cc-3feat-watch 报 followup 任务 max-turns 60 用满被 178 轮打断，4 个文件未提交 — 要不要把 CC 的 max-turns 统一提到 120+，或者强制『修 bug / 加测试 / 写文档』拆成三个任务？",
-  "🛠 本周 my-pm 被 provider 兜底缺失反噬：fallback_providers 是空的（pm-2 不是），ZAI 1310 配额耗尽时 my-pm 直接挂而不是降级，research-agent 的 SSL 断连还连带打断长任务 — 要不要本周就把 fallback 配齐？",
-  "📈 真实工作量本周大涨：substantive sessions 从上周 24 涨到 73（+204%），总会话 205 里 132 是 hourly cron 噪声 — 周对比一律看 substantive_sessions，别看总数。",
-  "🎁 QuestAdventure 本周一口气做完日历撑破 bug 修复、build 5 上架收尾三连、用户视角 UX 验收报告（docs/UX-REPORT-2026-11-26.md）、M7 拖拽排序 + 未来日翻页 — 只差 fei 一个 Apple 应用专用密码就能进 TestFlight，要不要顺手生成一下？",
-  "📚 ATOS 分级派单连续 3 次被打断（9-11 本一批必挂），46 本书等级至今空着；research-agent 的 NVMe/闪存调研本周反而产出很猛（元储科技纪要 + ISSCC 2027 官方 PDF + 美光公式沉淀成 skill）— 要不要把派单颗粒度直接固定成 ≤3 本一批？",
-  "🔧 米兔 C7A 本周有实质进展：微信登录协议完全闭环（账号/密码/接口三者可复刻），但 fei 在 App 里加的是『亲情号』不是『家人管理』成员，所以权限 0 变化 — 改一个入口就能继续。",
-  "📦 本周 37 个新 skill 里 7 个 bulk 事件（research-agent 4 次、pm-2 1 次、my-pm 1 次、_default_shared 1 次），方向很集中：调研方法论 + transcript 归档 + dsh-lark 运维 + provider 兜底 — 配套性安装的比例是不是偏高？",
-  "⚪ kiddo-scoreboard、xianyu-bot 等 fei 个人项目本周无 PM 侧主动动作，不展开。"
- ]
+  },
+  "hot_topics": [
+    "🚨 百度网盘周备份连续第 8 周失败（10-17 → 12-05），本周本地归档涨到 667MB 但云端仍 0 份，retention 4 已把 11-07 那份也轮换掉 —— 根因已完全坐实（line 47 BYPY 变量把整条命令塞进一个引号，line 76 \"$BYPY\" 展开成单个文件名），改两行就能修，要不要 PM 直接动手改 + 手动跑一次确认 upload_ok=1？",
+    "🤔 QuestLog 这周是真高产：build 13→14→15→16 连续四版全部 TestFlight 就位，语音上线、「未来日不可编辑」静默拦截也定位修好了（commit ad0e1ea）—— 值得在 kiddo 或别的 App 上试试这个「先复现再派 cc」的验收纪律吗？",
+    "🔍 kb dashboard 的「不能基于文字内容做批注」这条反馈上周被当成误报关掉了，其实压根没验过；看板 822 篇笔记里已批注 0 篇 —— 要不要本周做个真机复现截图？",
+    "⚪ 47 个新 skill 一周装完，覆盖 TTS 量产 / 小红书反封禁 / 存储调研 / iOS 运维四条主线 —— 其中 xhs 登录恢复、wechat-mp-fetch、shanghai-school-research 都是踩坑后立刻固化的，skill 库膨胀但多数有实战背书，值不值得做一次 skill 库瘦身？",
+    "⚪ 闲鱼 Hape 采购的 3 个追踪 cron（4f723a / 81e86cb / c7651d95）12-02 后是 fei 自己暂停的（等登录码 + 不自动 resume），不是故障 —— 但 TORY_lin 的「具体哪个小区」和「¥80 怎么落单」两问还悬着，要不要本周顺手推一下？"
+  ]
 }
