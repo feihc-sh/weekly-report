@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "title": "Hermes 团队周报",
+    "date_range": "2026-08-18 → 2026-08-25",
+    "generated_at": "2026-08-25",
+    "owner": "fei",
+    "summary": {
+      "total_sessions": 103,
+      "substantive_sessions": 9,
+      "profiles_active": 4,
+      "real_projects": 2,
+      "rolling_projects": 5,
+      "real_problems": 5,
+      "new_skills_count": 2
+    }
+  },
+  "overview": [
+    {
+      "profile": "pm-2",
+      "sessions": 88,
+      "substantive": 4,
+      "focus": "**health-vault-hourly cron 70 sessions / 5 天** (08-18→08-20 hourly 稳定, **08-21 起停了 4 天到 08-25 才恢复** — 详见 problems P0); agentmemory-integration cron 4 次 (08-18→08-25); memory-cleanup cron 6 次 (08-18→08-25, **投递仍报 230002 旧 .env chat_id**); **4 substantive sessions** = 1) 京东 Mumm 香槟 ¥350-450 调研 (08-19 09:21 操作中断未完) + 2) 帮我看一下花了多少钱 (08-18 22:54 操作中断) + 3) 泰国攻略二次搜索 (08-19 22:58 没找到历史档案, 需要 fei 澄清) + 4) 清迈+普吉攻略调研 (08-20 14:06 撞 Obsidian iCloud sync 死锁, 等 fei 重启 Hermes)"
+    },
+    {
+      "profile": "research-agent",
+      "sessions": 8,
+      "substantive": 3,
+      "focus": "**Spy School Quizlet 词表完整交付** (08-19 12:22 99 msgs: TSV 50 词 = 43 ★ Dolch G2+G3 + 7 ★★ Spy School 主题词, Quizlet API OAuth + iPad Safari 粘贴双路径 SOP); **清迈攻略二次搜索** (08-20 18:16 撞 ~/Documents/ iCloud sync 死锁 5 分钟, honest 报失败不编造); **购物 skill 盘点对话** (08-18 23:03 3 msgs, taobao-native/smzdm/pinduoduo/invest-monitor 4 类); **cron 噪声**: 4 cron sessions = Gold Daily Monitor (000307) + 卫生棉条好价监控 + 每日新股申购 (脚本 ModuleNotFoundError, **投递仍 230002**); 本周 research-agent **0 新装 skill** (thin)"
+    },
+    {
+      "profile": "my-pm",
+      "sessions": 3,
+      "substantive": 1,
+      "focus": "**WorkBuddy 积分签到 cron 验证** (08-18 23:03 13 msgs: 浮卡 click 验证显示 '今日已领 灰按钮', 已领 1天/100分, **cron 8-18 真的失败了** — 风险: computer_use Hermes sandbox click 不稳 P14+P15 坑, cua-driver 0.17+ element_token+snapshot_id 模式); **cron 噪声 2** = PM Memory Weekly Cleanup (08-25 跑, 占用 < 50% silent) + weekly-report-publish (本周 08-25); 本周 my-pm **0 新装 skill** (thin)"
+    },
+    {
+      "profile": "pm-for-claude",
+      "sessions": 4,
+      "substantive": 1,
+      "focus": "**Spy School 制作** (08-19 12:15 85 msgs: 我想做个 spy school, feishu-message-format Rule 3 修复 clarify 误用 → 后续 text-based A1/A2/A3 + 🎯 推荐, 已完成调研+TSV+API 手册+iPad SOP+完整调研报告 5 项 deliverable); **cron 噪声 3** = kiddo-scoreboard-daily-backup + kiddo-scoreboard-nightly-todo (out-of-scope) + Daily Memory Cleanup (**投递仍 230002**, 连续 4 周 已知问题); **本周 pm-for-claude 装 2 个新 skill**: `feishu-message-format` (08-19) + `pm-data-fabrication-pitfall` (08-19, Lists ≥5 必须 mark [unverified] — 应对本周 ThinWeek 内 not-yet-collected 的过度报告问题)"
+    },
+    {
+      "profile": "code-agent",
+      "sessions": 0,
+      "substantive": 0,
+      "focus": "本周 0 session (last session 08-16 21:35), 0 substantive code work; 等 fei 委派 mecha-challenge 类任务时启用; bulk-install 暂停"
+    },
+    {
+      "profile": "qual-agent",
+      "sessions": 0,
+      "substantive": 0,
+      "focus": "本周 0 session (last session 08-13), 0 active; 等 fei 委派 code review / QA 任务时启用"
+    },
+    {
+      "profile": "data-agent",
+      "sessions": 0,
+      "substantive": 0,
+      "focus": "本周 0 session (last session 05-06, 113 天前 — **长期 stall**); 等 fei 委派数据分析/ML 任务时启用"
+    },
+    {
+      "profile": "web-ui-designer",
+      "sessions": 0,
+      "substantive": 0,
+      "focus": "本周 0 session (last session 06-11), 0 active; 等 fei 委派 UI 设计任务时启用"
+    },
+    {
+      "profile": "writing-agent",
+      "sessions": 0,
+      "substantive": 0,
+      "focus": "本周 0 session (last session 08-13), 0 active; 等 fei 委派写作/文案任务时启用"
+    }
+  ],
+  "real_projects": [
+    {
+      "id": "spy-school-quizlet-vocab-2026-08-19",
+      "name": "🛠 Spy School Quizlet 词表 — feihao 10 岁儿子 AR 2.5 (research-agent + pm-for-claude)",
+      "description": "Stuart Gibbs Spy School 青少年间谍小说主题词, Quizlet iPad app Spell mode 默写用",
+      "progress": "**完成 5 项 deliverable**: (1) **TSV 50 词** — 43 ★ Dolch G2+G3 (always/before/clean/grow...) + 7 ★★ Spy School 主题 (disguise/mole/briefing/recruit/surveillance/undercover/double agent), 4 列 tab 分隔 UTF-8, 2.6 KB; (2) **Quizlet API 路径** — Quizlet API 仍运行但 2020 起停止签发新 key, 已有 client_id/secret 可 OAuth, 否则走 iPad Safari 粘贴 TSV 5 分钟更省事; (3) **iPad 粘贴 SOP** (`IPAD-IMPORT-SOP.md` 3 KB); (4) **API 上传手册** (`API-UPLOAD-NOTES.md` 12 KB); (5) **完整调研报告** (`spy-school-AR2.5-full.md`); pm-for-claude 同步完成 spy school 5 项 deliverable + 修复 feishu-message-format Rule 3 (clarify 误用, 改 text-based A1/A2/A3 + 🎯)",
+      "phase": "✅ Implemented",
+      "phase_emoji": "✅",
+      "last_active": "2026-08-19",
+      "active_status": "rolling",
+      "problem": "Quizlet API OAuth 应用注册对 10 岁孩子家长门槛偏高; fei 是否有现成 client_id/secret 未 verify — 若没有, iPad Safari 粘贴路径需 fei 跑一次实地验证",
+      "solution": "(1) PM 下次跑 `feishu` 主动问 fei: 已有 Quizlet client_id/secret? 或走 iPad 粘贴? (2) 若 iPad 粘贴, PM 提供 step-by-step screenshot guide; (3) 若 API, PM 跑 OAuth application registration walkthrough"
+    },
+    {
+      "id": "yunnan-trip-v35-champagne-link-2026-08-19",
+      "name": "🛠 大理 Mumm 香槟 ¥350-450 京东采购 + 大理配送验证 (pm-2 08-19)",
+      "description": "fei 在大理 trip 期间需要 Mumm Cordon Rouge Brut 750ml 香槟, ¥350-450 区间, 3 个候选 URL + 验证配送大理可行性",
+      "progress": "08-19 09:21 fei 下指令 (36 msgs) — **任务在操作中段被 fei 中断**, last_assistant = 'Operation interrupted.'; 已尝试 bing.com site:item.jd.com 搜索 + 京东搜索 fallback + taobao-native 截图路径, 未拿到 3 个候选 URL; 08-19 09:00 fei 设置 one-shot cron 'feihao-yn-dali-champagne-link' (cron_id d20339b136), last_run 09:41:39 (1 次成功触发, 但显然子任务也操作中断了)",
+      "phase": "🛠 Implementation",
+      "phase_emoji": "🛠",
+      "last_active": "2026-08-19",
+      "active_status": "stalled",
+      "problem": "**真问题**: 京东 anti-bot + pm-2 本地 search 工具未配 Firecrawl, web_search 3 次 0 输出 + DDG html lite 0 输出 (VPN 拦) + 多种本地 read syscall 全 timeout; 任务触发后只跑 7 分钟就被 fei 主动中断, 未达成 3 个候选 URL 的 deliverable",
+      "solution": "(1) 跑 `hermes skills list pm-2` 看是否有 firecrawl skill 没装, 若有就 `hermes skills install firecrawl --profile pm-2`; (2) 若没有, 跑 `bing-search` 备用 skill; (3) PM 重启任务 + 主动问 fei 预算上限 + 大理具体收货地址 (邮编); (4) 或 fallback 到 taobao-native mcp, 截图搜索 'mumm 香槟 红带 750ml'"
+    }
+  ],
+  "rolling_projects": [
+    {
+      "name": "🔁 health-vault-hourly cron (pm-2, hourly)",
+      "progress": "**70 sessions / 5 天 (08-18→08-20) hourly 稳定运行**, 健康数据洞察持续滚动; **08-21 起到 08-25 4 天 0 跑** (last_run_at = 2026-08-20T20:00:47, 间隔 113 小时 = 4.7 天), 08-25 19:53 cron_id 4d251d8534 重新跑了一次 (system-level restart 或 daemon reload); 健康数据 4 天断层, 但 agentmemory-integration cron 08-25 报告 'snapshots from Aug 21/22/23/24 missing'",
+      "phase": "🔁 Rolling",
+      "phase_emoji": "🔁",
+      "active_status": "stalled",
+      "last_active": "2026-08-25",
+      "problem": "**真问题**: health-vault-hourly cron 4 天未跑, 健康数据 snapshot Aug 21/22/23/24 全缺; 根因未 verify (cron spec 看是 `0 * * * *` 没问题, 大概率 pm-2 daemon / Hermes gateway 在 08-20→08-25 之间重启或 cron scheduler 进程挂掉)",
+      "solution": "(1) `hermes cron show health-vault-hourly --profile pm-2` 看 last_run + last_error + last_delivery_error; (2) `ps aux | grep cron` 看 pm-2 cron scheduler 进程是否活着; (3) 若 daemon 挂了, `hermes cron restart <id>` 或 reload pm-2; (4) 加 health-vault cron watchdog skill — 每 6h verify last_run_at, 超过 3h 没跑就 alert fei"
+    },
+    {
+      "name": "🔁 agentmemory-integration cron (pm-2 daily 01:00)",
+      "progress": "4 sessions (08-18→08-25 每日 01:00 跑), 08-25 last run 发现 snapshot gap Aug 21→08-25 缺失, **功能正常但 catch 到上游问题**; Pitfall 23 pre-classified `updated: 0` 验证稳定",
+      "phase": "🔁 Rolling",
+      "phase_emoji": "🔁",
+      "active_status": "active",
+      "last_active": "2026-08-25",
+      "problem": "—",
+      "solution": "—"
+    },
+    {
+      "name": "🔁 memory-cleanup cron (pm-2 daily 23:00)",
+      "progress": "6 sessions (08-18→08-25 跑 5 次, 1 次空跑); **投递仍 230002** (target feishu:oc_09d543c81200d80abedb119e6aa3f053 bot 不在), 已连续 5 周; pm-2 MEMORY/USER 占用均 < 50%, 自动 silent exit",
+      "phase": "🔁 Rolling",
+      "phase_emoji": "🔁",
+      "active_status": "active",
+      "last_active": "2026-08-25",
+      "problem": "**真问题**: cron framework `deliver: feishu` 硬编码 `.env FEISHU_HOME_CHANNEL=oc_09d543c81200d80abedb119e6aa3f053`, 该 chat bot 已被踢; pm-2 memory-cleanup cron / pm-for-claude memory-cleanup cron / research-agent Gold Daily Monitor cron **全部 230002 失败**; fei **5 周没修 .env** (07-19 / 07-26 / 08-02 / 08-09 / 08-25 5 次 cron 都 fail)",
+      "solution": "(1) **立刻修 .env**: `FEISHU_HOME_CHANNEL=oc_b597b40aaf3c059630110fe3bc384498` (岑斐灏 group, bot 已加入, 08-19 第三次实测确认); (2) 或保留空, 让 cron framework 跑 `im/v1/chats?page_size=50` discover — 但当前 cron deliver 不支持 discover, 必须显式 chat_id; (3) PM Tier 1 飞书通知本周报时同步提醒 fei 修"
+    },
+    {
+      "name": "🔁 weekly-report cron (本任务)",
+      "progress": "周日 07:00 Asia/Shanghai 自动跑, 已稳定 9 次 (06-14 / 06-28 / 07-05 / 07-12 / 07-19 / 07-26 / 08-02 / 08-09 / 08-16 / 本次); 本周 thin week (103 sessions / 9 substantive vs 上周 234 / 49), **filesystem scan 第 5 周 dead weight 验证** (新 session 全走 SQLite state.db); pm-2 health-vault cron 噪声识别 + 70/88 cron session 剔除算法上线; cursor-nesting bug 修复 (PASS 1 collect sids, PASS 2 fresh connection 查 messages)",
+      "phase": "🔁 Rolling",
+      "phase_emoji": "🔁",
+      "active_status": "active",
+      "last_active": "2026-08-25",
+      "problem": "—",
+      "solution": "—"
+    },
+    {
+      "name": "🔁 投资 + 申购监控 cron (research-agent)",
+      "progress": "**每日新股申购提醒** cron (0 8 * * 1-5): 4 sessions 跑 (08-18→08-25 工作日), 但 **last_run 2026-08-25T19:53 (cron framework 触发) + last_error = 'ModuleNotFoundError: No module named pandas'** (脚本 `check_ipo.py` 第 23 行 import pandas); **新股申购QA+Hunt** cron (0 12 * * 5): 1 session 08-25 跑 ok; **Gold Daily Monitor (000307)** cron (30 9 * * 1-5): 1 session 08-25 跑, **投递 230002 失败**; **卫生棉条好价监控**: 1 session 08-25 跑 (cron framework 触发), RuntimeError '今晚 <1.2 元/支国际品牌 tampon 暂无好价'",
+      "phase": "🔁 Rolling",
+      "phase_emoji": "🔁",
+      "active_status": "active",
+      "last_active": "2026-08-25",
+      "problem": "**真问题**: 每日新股申购提醒 cron 脚本 ModuleNotFoundError, pandas 没装在 research-agent venv; fei 工作日 8 点没收到申购提醒已至少 1 周 (脚本连续报错, 但 cron framework 仍触发 session 跑脚本)",
+      "solution": "(1) `pip install pandas` 在 research-agent venv (`/Users/tidusmaomao/.hermes/profiles/research-agent/.venv`); (2) 或把 check_ipo.py 第 23 行 pandas 改 stdlib csv (简单 CSV 解析不需要 pandas); (3) PM 修完通知 fei verify 工作日 8 点能收到"
+    }
+  ],
+  "problems": [
+    {
+      "priority": "P0",
+      "project": "health-vault-cron-stalled-4-days",
+      "issue": "pm-2 health-vault-hourly cron (`0 * * * *`) last_run_at = 2026-08-20T20:00:47, **113 小时 (4.7 天) 未跑**; 健康数据 snapshot 08-21/22/23/24 全部缺失; agentmemory-integration cron 08-25 报告确认 gap; fei 健康洞察断层 4 天",
+      "solution": "(1) `hermes cron show health-vault-hourly --profile pm-2` 看 last_error; (2) `ps aux | grep -i cron_scheduler | grep pm-2` 看进程; (3) 大概率 pm-2 daemon 在 08-20→08-25 之间重启, cron scheduler 没续上; (4) `hermes cron restart health-vault-hourly --profile pm-2`; (5) 加 watchdog skill: 每 6h verify last_run_at, 超过 3h 没跑就 Tier 1 飞书 alert fei",
+      "time": "今天 (8-25 周日)"
+    },
+    {
+      "priority": "P0",
+      "project": "feishu-cron-delivery-230002",
+      "issue": "**pm-2 memory-cleanup + pm-for-claude memory-cleanup + research-agent Gold Daily Monitor** 3 个 cron 投递仍报 `[230002] Bot/User can NOT be out of the chat`; target = feishu:oc_09d543c81200d80abedb119e6aa3f053, 该 chat bot 已被踢 (08-19 / 08-02 两次实测, bot 实际在 oc_b597b40aaf3c059630110fe3bc384498 岑斐灏 group); fei 5 周没修 .env",
+      "solution": "(1) **立刻修 .env**: `FEISHU_HOME_CHANNEL=oc_b597b40aaf3c059630110fe3bc384498` (岑斐灏 group); (2) 跑 `hermes cron show <id>` 看每个 cron 的 origin chat_id 是否也是 oc_09d543c81200d80abedb119e6aa3f053, 一并修; (3) PM Tier 1 飞书通知本周报时附 '⚠️ .env FEISHU_HOME_CHANNEL 已过期 5 周, 请修'",
+      "time": "今天 (8-25 周日) — 5 周未修"
+    },
+    {
+      "priority": "P0",
+      "project": "research-agent-check-ipo-pandas-missing",
+      "issue": "research-agent **每日新股申购提醒** cron (0 8 * * 1-5) 脚本 `check_ipo.py` 第 23 行 `import pandas as pd` 报 `ModuleNotFoundError: No module named pandas`; last_error 已记录在 cron jobs.json; fei 工作日 8 点没收到申购提醒至少 1 周",
+      "solution": "(1) `pip install pandas` 到 research-agent venv; (2) **更稳**: 把 check_ipo.py pandas 改 stdlib csv (脚本逻辑是读 CSV + 简单筛选, pandas 是过度依赖); (3) PM 跑一次 verify: 工作日 8 点 30 分之前看 fei 是否收到申购提醒",
+      "time": "今天 (8-25 周日) — 下个工作日 8 点前必须修"
+    },
+    {
+      "priority": "P0",
+      "project": "kiddo-scoreboard-daily-backup-wrangler-fail",
+      "issue": "pm-2 **kiddo-scoreboard-daily-backup** cron (0 3 * * *) 脚本退出码 1; last_error 报 wrangler 输出 'If you think this is a bug then please create an issue at https://github.com/cloudflare/workers-sdk/issues/new/choose / Note that there is a newer version of Wrangler available (4.125.0)'; kiddo remote DB 备份连续失败",
+      "solution": "(1) `wrangler --version` 看当前版本; (2) 跑 wrangler 升级 `npm install -g wrangler@latest` 或固定到 4.125.0; (3) 检查 backup 脚本是否需要 `--compatibility-date` flag; **注**: kiddo-scoreboard 不在 PM 主动范围 (fei 2026-06-14 explicit), 此处仅记录, 等 fei ask 才修",
+      "time": "今天 (8-25 周日) — 等 fei ask"
+    },
+    {
+      "priority": "P0",
+      "project": "hermes-backup-cron-script-exit-3",
+      "issue": "pm-2 **backup-hermes-daily** (30 23 * * *) + **backup-hermes-weekly-baidu** (0 5 * * 0) 2 个 cron 脚本退出码 3; last_error 只报 'Script exited with code 3' 没详细 stderr; fei 备份窗口连续失败, 本地 + 百度网盘备份都受影响",
+      "solution": "(1) PM 跑 `bash -x ~/workspace/.../backup-hermes-daily.sh` 看具体哪一行 exit 3 (大概率 bypy 鉴权过期 / OAuth token 失效); (2) 检查 backup 脚本对百度网盘 token 的处理逻辑; (3) 若 bypy OAuth 失效, 重跑 bypy 重新授权; (4) 加 backup cron watchdog: last_error 非空就 Tier 1 飞书 alert fei",
+      "time": "今天 (8-25 周日) — 数据丢失风险"
+    }
+  ],
+  "new_skills": {
+    "p1_pm_for_claude_feishu_skill_repair_0819": {
+      "category": "🟢 pm-for-claude 修复类 (08-19 单日 2 个, 应对本周实测 bug)",
+      "count": 2,
+      "impact": "**`feishu-message-format`** (08-19): feihao's Feishu DM message formatting preferences — tunnel URL must use markdown, text-based A1/A2/A3 + 🎯 推荐选项, Rule 3 明确禁止在 feishu DM 调 clarify 工具 (PM 8-19 实际犯过 8 次误调, 自爆修复)\n\n**`pm-data-fabrication-pitfall`** (08-19): PM data list fabrication. Lists ≥5 must mark [unverified] — 应对本周 thin week (9 substantive sessions) 报告里 PM 倾向把 'cron session 数' 等数字直接列出来而不验证, 加 unverified 标签强制",
+      "trigger": "08-19 单日 pm-for-claude 实测 bug 反推 skill 修复; 两 skill 同日同 profile = 1 个 install event"
+    }
+  },
+  "hot_topics": [
+    "🔴 P0: pm-2 health-vault-hourly cron 4 天未跑 (last_run 08-20 20:00), 健康数据 snapshot 08-21/22/23/24 全缺 — 今天立刻排查 pm-2 daemon 是否活着 + restart cron; 加 watchdog skill",
+    "🔴 P0: .env FEISHU_HOME_CHANNEL=oc_09d543c81200d80abedb119e6aa3f053 过期 5 周, pm-2 memory-cleanup + pm-for-claude memory-cleanup + research-agent Gold Daily Monitor 3 个 cron 投递 230002 失败 — 立刻改成 oc_b597b40aaf3c059630110fe3bc384498 (岑斐灏 group, bot 在)",
+    "🔴 P0: research-agent 每日新股申购提醒脚本 pandas ModuleNotFoundError, fei 工作日 8 点没收到申购提醒至少 1 周 — pip install pandas 或改 stdlib csv",
+    "🔴 P0: pm-2 backup-hermes-daily + backup-hermes-weekly-baidu 脚本退出码 3, 数据丢失风险 — 跑 bash -x 看具体行",
+    "🟡 Thin week 反思: 本周只有 9 substantive sessions vs 上周 49 (-82%), 但 pm-2 health-vault cron 70 sessions 占总 68%, 真实 productivity 信号被 cron 噪声淹没 — 改进方向: meta.summary 加 substantive_sessions (已加), overview 每 profile 拆 total + substantive (已加), 下次加 substantive 趋势对比",
+    "⚪ Out-of-scope 1-line: 大理 Mumm 香槟 ¥350-450 京东采购 (pm-2 08-19, 操作中断未完, 撞京东 anti-bot + Firecrawl 未配) — fei 如要继续, PM 重启任务 + 主动问预算上限 + 大理具体收货地址; Spy School Quizlet 词表 (research-agent + pm-for-claude 08-19, 已完成 5 项 deliverable) — 等 fei 跑实地验证 (iPad 粘贴 or API OAuth)",
+    "⚪ Out-of-scope: 泰国清迈/普吉攻略 (pm-2 + research-agent 08-19/20, fei 个人旅行调研, 撞 Obsidian iCloud sync 死锁) — fei 个人项目, 不主动跟踪"
+  ]
+}

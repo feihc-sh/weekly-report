@@ -1,0 +1,259 @@
+{
+  "meta": {
+    "title": "Hermes 团队周报",
+    "date_range": "2026-07-26 → 2026-08-02",
+    "generated_at": "2026-08-02",
+    "owner": "fei",
+    "summary": {
+      "total_sessions": 22,
+      "profiles_active": 6,
+      "real_projects": 4,
+      "rolling_projects": 6,
+      "real_problems": 3,
+      "new_skills_count": 56
+    }
+  },
+  "overview": [
+    {
+      "profile": "research-agent",
+      "sessions": 8,
+      "focus": "本周最活跃 — Firecrawl 调研 + 安装 (8-1) + OpenMini Android 调研 + skill 固化 (8-1) + 英伟达 VeRoBERTa 架构调研 (7-31) + 新股申购 QA cron 周度化 (7-31) + Z-Library 每日下载 cron (7 天) + 新股申购 QA cron (7-27, 7-30); 同时承担本周 8 个 devops skill 大批量安装 (07-30)"
+    },
+    {
+      "profile": "my-pm",
+      "sessions": 5,
+      "focus": "weekly-report cron (本任务 8-2 + 上次 7-26) + headroom-context-compression cron 每日跑 (7-27~8-1, 6 天) + memory-cleanup cron (7-27) + 飞书 channel 全 down 排查 (7-27 21:11, 当晚恢复) + agentmemory health check (8-1) + headroom cron 手动 pause (8-1 12:44); 本周 my-pm 装 12 个新 skill (07-26 mlops 9 + 07-28 headroom/coding-agent 2 + 08-01 communication-conventions 1)"
+    },
+    {
+      "profile": "pm-2",
+      "sessions": 4,
+      "focus": "agentmemory-integration cron 每日 (7-26~8-2, 7 天) + NIGHTLY-TODO cron 每日 (7 天 0 pending 干净) + memory-cleanup cron 每日 (07-30 触发 USER 99.8% cleanup) + 旅行愿望清单 skill 体系化 (8-1) + 8月17日 度假规划 (7-31) + AgentMemory unassigned review cron (7-26 22:00 跑通) + agentmemory-usage-sop cron (7-26 22:00); 本周 pm-2 装 2 个旅行 skill (08-01)"
+    },
+    {
+      "profile": "pm-for-claude",
+      "sessions": 3,
+      "focus": "memory-cleanup cron 每日 (7-26~8-1, 7 天) + kiddo-scoreboard → 微信小程序迁移 (8-1 23:12, 8 决策点待拍板); 本周 0 新 skill"
+    },
+    {
+      "profile": "data-agent",
+      "sessions": 1,
+      "focus": "本周 1 session, 详情由 fs scan 拿到 (SQLite 0 命中); 跨 profile image-gen 装 2 个 (07-29)"
+    },
+    {
+      "profile": "web-ui-designer",
+      "sessions": 1,
+      "focus": "本周 1 session, 详情由 fs scan 拿到; 跨 profile image-gen 装 2 个 (07-29)"
+    },
+    {
+      "profile": "code-agent",
+      "sessions": 0,
+      "focus": "本周 0 session (after 7-27 全 profile 飞书 channel incident 排查); 但 grok-image-to-video + apikey-image-gen 跨 profile 装 2 个 (07-29)"
+    },
+    {
+      "profile": "qual-agent",
+      "sessions": 0,
+      "focus": "本周 0 session; grok-image-to-video + apikey-image-gen 跨 profile 装 2 个 (07-29)"
+    },
+    {
+      "profile": "writing-agent",
+      "sessions": 0,
+      "focus": "本周 0 session; 但 07-30 一次性 bulk install 9 个 umbrella skill (research-umbrella / humanizer / kanban / audiocraft / github-repo-management / creative-design-suite / coding-cli-agents / productivity / media-and-ai-music), 等 fei 委派内容创作任务"
+    }
+  ],
+  "real_projects": [
+    {
+      "id": "firecrawl-toolkit-landing",
+      "name": "🔥 Firecrawl 工具落地 (research-agent 08-01)",
+      "description": "fei 让 research-agent 调研 github.com/firecrawl/ 并安装 + 写使用说明发飞书; firecrawl 是 158K 星的 web scraper + AI 联网服务",
+      "progress": "1 个 session 跑通 (08-01 12:43): (1) 三角定位 firecrawl org 100 个 repo 找到 3 个核心 (firecrawl/firecrawl 主仓库 AGPL + CLI + MCP server); (2) 安装 firecrawl skill (08-01 跨 _default_shared 落地); (3) 写完整使用说明 (含 3 种入口: MCP server / CLI / API) 通过飞书发给 fei",
+      "phase": "🚀 Deployed",
+      "phase_emoji": "🚀",
+      "last_active": "2026-08-01",
+      "active_status": "active",
+      "problem": "P2: firecrawl skill 装好了但还没真正被调用验证 (e2e scrape 一个真实网页看输出格式)",
+      "solution": "(1) PM 跑 1 个 smoke test (用 firecrawl 抓 hermes docs 站); (2) 验证 MCP server 入口能用 (比 CLI 更适合 agent 内嵌); (3) 写 1 个 firecrawl vs jina-reader vs web-acquisition 对比表"
+    },
+    {
+      "id": "openmini-android-research-skill",
+      "name": "📱 OpenMini Android 调研 + Skill 固化 (research-agent 08-01)",
+      "description": "fei 调研 github.com/OpenMinis — 想知道 Android 怎么安装这个项目",
+      "progress": "1 session 跑通 (08-01 12:38): 调研 OpenMini (Android 客户端) 仓库结构 + 安装方式; 按 fei 4 个选择 (1A 关键词触发 / 2C / 3A / 4D) 落地为 SKILL.md, 含 frontmatter description 关键词 盯 X repo / release",
+      "phase": "✅ Implemented",
+      "phase_emoji": "✅",
+      "last_active": "2026-08-01",
+      "active_status": "active",
+      "problem": "—",
+      "solution": "—"
+    },
+    {
+      "id": "nvidia-veroberta-architecture-research",
+      "name": "🔬 英伟达 VeRoBERTa 架构深度调研 (research-agent 07-31)",
+      "description": "fei 学到一个新洞察: 英伟达当前产品是基于 2 年前的论文做的, 未来规划跟论文方向直接相关; 想了解 VeRoBERTa 推理和训练架构来推演未来产品方向",
+      "progress": "1 session 跑通 (07-31 07:23): 完成 VeRoBERTa 推理 + 训练架构调研; 3 份产出: (1) 调研报告 (md); (2) 论文推送; (3) 配套 skill (Hermes skill 库) 复制到 Obsidian vault; 通过飞书双发 (链接 + 附件)",
+      "phase": "🚀 Deployed",
+      "phase_emoji": "🚀",
+      "last_active": "2026-07-31",
+      "active_status": "rolling",
+      "problem": "—",
+      "solution": "—"
+    },
+    {
+      "id": "ipo-subscription-qa-weekly",
+      "name": "📊 新股申购 QA cron 周度化 (research-agent 07-31)",
+      "description": "fei 让把新股申购 QA cron 从每日 (工作日 8:30) 改成每周五 12:00 一次 — 检查整周是否有出入, 减少日报噪音",
+      "progress": "1 session 跑通 (07-31 09:02): cron job 0f7edca2fc2c 改 schedule 30 8 * * 1-5 → 0 12 * * 5; 周度 QA 报告框架调整 (基线日期 = 周五, 覆盖周一~周五 5 天日报, 检查数据漂移); W31 (07-27~31) 周报已出 (周二/三外部 API 失败已识别)",
+      "phase": "🧪 Testing",
+      "phase_emoji": "🧪",
+      "last_active": "2026-08-01",
+      "active_status": "rolling",
+      "problem": "P2: 07-28/07-29 两天日报因外部 API 连接错误缺失 (CNInfo / 东方财富), 周报里只标失败但没真正恢复 — 外部 API 不稳定是长期问题, 不是 1 周偶发",
+      "solution": "(1) 周报里加 外部 API 健康 子项 (失败天数占比); (2) 加 fallback 数据源 (东方财富 → 同花顺); (3) 30 天统计后决定是否换主源"
+    }
+  ],
+  "rolling_projects": [
+    {
+      "name": "weekly-report cron (本任务)",
+      "progress": "周日 07:00 自动跑, 已稳定跑通 7 次 (06-14 / 06-28 / 07-05 / 07-12 / 07-19 / 07-26 / 本次); 4 源 union 模板 (filesystem + sessions.json + state.db + SKILL.md mtime) 稳定",
+      "phase": "🔁 Rolling",
+      "phase_emoji": "🔁",
+      "active_status": "rolling",
+      "problem": "—",
+      "solution": "—"
+    },
+    {
+      "name": "headroom-context-compression cron (my-pm daily)",
+      "progress": "my-pm profile 每日 02:00 跑 (07-27~08-01 已稳定 6 天), context 压缩层 v1 健康; 08-01 12:44 cron 被手动 paused (fei 操作)",
+      "phase": "🔁 Rolling",
+      "phase_emoji": "🔁",
+      "active_status": "rolling",
+      "problem": "P2: 08-01 12:44 cron 被 paused, 需要 fei 确认是临时调试还是长期停用",
+      "solution": "(1) PM 在下次 session 里 ask fei 确认; (2) 如果长期停用, 移除 cron job 而不是只 paused; (3) 如果临时, 跑完即可恢复"
+    },
+    {
+      "name": "memory-cleanup cron + agentmemory-integration (3 profiles daily)",
+      "progress": "memory-cleanup cron 每日 23:00 跑 (my-pm + pm-2 + pm-for-claude 3 profile 稳定 7 天); 07-30 pm-2 触发 USER 99.8% cleanup (从 99.8% 砍到 29.2%); 07-27 my-pm 跑通 (USER 34.3% → 29.2%); agentmemory-integration cron 每日 01:00 跑 (pm-2 全 OK, my-pm 07-31 WARN)",
+      "phase": "🔁 Rolling",
+      "phase_emoji": "🔁",
+      "active_status": "rolling",
+      "problem": "P1: agentmemory-usage-sop cron (07-26 22:00 pm-2) 跑完后报告 persistent failures detected, no auto-fix possible — 4 profiles 都 correctly configured 但 daemon health 仍有遗留问题; 不是 memory % 问题, 是 daemon 子系统问题",
+      "solution": "(1) 跑 memory_diagnose categories=daemon,leases,sessions 看具体哪个 subsystem 卡; (2) 如果 daemon 重启可解, 写 daemon health auto-restart SOP"
+    },
+    {
+      "name": "NIGHTLY-TODO cron (pm-2 daily 00:00)",
+      "progress": "pm-2 profile 每日 00:00 跑 (07-26~08-02 已稳定 7 天); 扫描 docs/NIGHTLY-TODO.md 全部 item Status 字段; 本周全部 0 done / 0 blocked / 0 pending — 清单干净, 系统健康",
+      "phase": "🔁 Rolling",
+      "phase_emoji": "🔁",
+      "active_status": "rolling",
+      "problem": "—",
+      "solution": "—"
+    },
+    {
+      "name": "Z-Library 每日下载 cron (research-agent daily 00:00)",
+      "progress": "research-agent 每日 00:00 跑, Lexile ≤ 500L 且 AR ≤ 3.0 (幼儿园~1 年级); 本周 7 天 0 本成功 (免费账户每日配额未消耗)",
+      "phase": "🔁 Rolling",
+      "phase_emoji": "🔁",
+      "active_status": "rolling",
+      "problem": "P2: cron 跑但 7 天 0 本成功 — 是 cron 配置问题还是账户配额问题? 需要 zlibrary session 状态验证",
+      "solution": "(1) PM 跑一次 hermes status zlibrary 看 session 是否登录; (2) 如果账户无配额, 改阈值或换源; (3) cron 加 skip-empty 标记"
+    },
+    {
+      "name": "AgentMemory unassigned review cron (weekly)",
+      "progress": "pm-2 每周日 22:00 跑 (07-26 22:00 跑通); 扫描 97 条 memory → 40 条 triage (Tier 1 hard-coded 6 + Tier 2 无 prefix 34)",
+      "phase": "🔁 Rolling",
+      "phase_emoji": "🔁",
+      "active_status": "rolling",
+      "problem": "—",
+      "solution": "—"
+    }
+  ],
+  "problems": [
+    {
+      "priority": "P1",
+      "project": "feishu-channel-incident-0727",
+      "issue": "07-27 21:11 fei 报 所有 Profile 的飞书 Channel 都不通了, my-pm 跑全 9 profile 重启排查 — 根因不是 daemon 死, 是 Home channel 无效 配置冲突 (my-pm + research-agent 都配了同一个 oc_09d543, 后者反注册); 07-27 当晚重启后全 connected",
+      "solution": "(1) PM 跑全 profile im/v1/chats discover 确认各 profile 当前可达 chat 列表; (2) .env FEISHU_HOME_CHANNEL 字段已 7 周未更新, 必须 discover 不能信; (3) 写 feishu channel conflict SOP — 跨 profile 不能共用同一个 home channel",
+      "time": "1 天"
+    },
+    {
+      "priority": "P1",
+      "project": "skill-library-bloat-r3",
+      "issue": "3 周累计 246 个新 skill (上周 80 + 上上周 55 + 本周 56) — 实战验证窗口严重滞后, 装了但没人调用 占比可能 >60%; 本周新增 56 个全是 bulk install (my-pm 9 个 mlops/inference + research-agent 8 个 devops + writing-agent 9 个 umbrella skills), 没有任何 skill 被 read 验证",
+      "solution": "(1) PM 跑全 profile skill 调用率 统计 (grep session 日志里 skill_view 调用); (2) 30 天 0 调用的 skill 标 归档候选; (3) 写 skill 安装 SOP — 单 profile 单日 ≤3 硬上限",
+      "time": "3-5 天"
+    },
+    {
+      "priority": "P0",
+      "project": "agentmemory-persistent-failures",
+      "issue": "07-26 pm-2 agentmemory-integration cron 跑完报告 persistent failures detected, no auto-fix possible — 4 profiles 全部 correctly configured 但 daemon health 仍有遗留问题; 不是 memory % cap 问题, 是 daemon 子系统 (leases / sentinels / sessions 之一) 卡死",
+      "solution": "(1) PM 跑 memory_diagnose categories=daemon,leases,sessions 看具体哪个卡; (2) 如果 leases 卡, 跑 memory_heal categories=leases; (3) 写 agentmemory daemon health auto-recovery skill",
+      "time": "1 小时"
+    },
+    {
+      "priority": "P2",
+      "project": "nand-flash-nan-display-fix",
+      "issue": "07-27 research-agent 自查发现 CNInfo 侧新股申购 nan 万股 NaN 显示问题, 当日修复 (CRITICAL 倒计时单源 + 数据漂移检查全过)",
+      "solution": "已自愈, 不算问题",
+      "time": "—"
+    }
+  ],
+  "new_skills": {
+    "p1_my_pm_mlops_inference_0726": {
+      "category": "🧠 my-pm MLOps 推理/视觉 bulk 套装 (07-26 一次性装 9 个)",
+      "count": 9,
+      "trigger": "my-pm 07-26 单次 bulk install — 形成完整 LLM 推理 + 视觉模型 + 部分创意工具链",
+      "impact": "**LLM 推理** (4):\n- `vllm` · `llama-cpp` · `lm-evaluation-harness` · `segment-anything-model` (SAM)\n\n**创意 + 邮件 + 周报** (5):\n- `design-and-mockup-tools` · `interactive-visual-coding` · `weekly-report` (本任务) · `email-tools` · `media-content-tools`\n\n**实战**: `weekly-report` (本任务 cron) 已实战; 其余 8 个待启用"
+    },
+    "p2_devops_research_agent_0730": {
+      "category": "🛠 research-agent devops 全栈基础 (07-30 一次性装 8 个)",
+      "count": 8,
+      "trigger": "research-agent 07-30 bulk install — dev / github / mcp / media 全栈基础设施",
+      "impact": "- `apple` (macOS automation) · `software-development` (engineering practices) · `mcp` (MCP client) · `github` (gh CLI workflow) · `autonomous-ai-agents` (subagent orchestration) · `gaming` · `email` (IMAP/SMTP) · `media` (YouTube/GIF/音乐)\n\n**实战**: research-agent 8-1 firecrawl 调研 + OpenMini 调研这 2 个 session 已经间接用了 `github` + `mcp` skill"
+    },
+    "p3_writing_agent_umbrella_0730": {
+      "category": "🎨 writing-agent 内容/创意/生产力 umbrella 套装 (07-30 一次性装 9 个)",
+      "count": 9,
+      "trigger": "writing-agent 07-30 bulk install — 内容创作 + 创意 + 生产力工具集",
+      "impact": "- `research-umbrella` · `humanizer` · `kanban` · `audiocraft` · `github-repo-management` · `creative-design-suite` · `coding-cli-agents` · `productivity` · `media-and-ai-music`\n\n**实战**: writing-agent 这周 0 session, 等 fei 委派内容创作任务时启用"
+    },
+    "p4_cross_profile_image_gen_0729": {
+      "category": "🖼️ 跨 profile image-gen 工具 (07-29 一次性装 20 个, 10 profile × 2 skill)",
+      "count": 20,
+      "trigger": "07-29 全 10 profile 同时装 grok-image-to-video + apikey-image-gen (Hermes Web UI 图像生成入口)",
+      "impact": "**20 个安装事件**:\n- `grok-image-to-video`: 10 profile (my-pm / pm-2 / pm-for-claude / research-agent / data-agent / code-agent / qual-agent / web-ui-designer / writing-agent / _default_shared)\n- `apikey-image-gen`: 10 profile 同上\n\n**实战**: 这周 fei 没显式 trigger image 生成, 但 hermes Web UI 后端现在支持 grok + 自定义 API key"
+    },
+    "p5_my_pm_small_installs": {
+      "category": "🔧 my-pm 单点补充 (07-28 + 08-01 装 3 个)",
+      "count": 3,
+      "trigger": "my-pm 单点 install, 跟 07-26 bulk 配套",
+      "impact": "- `headroom-context-compression` (07-28, 跟 my-pm cron 对应) · `coding-agent-clis` (07-28, 委派 Claude Code / Codex) · `communication-conventions` (08-01, PM Agent 回复规范)"
+    },
+    "p6_research_agent_research_tools": {
+      "category": "🔬 research-agent 调研工具 (07-31 + 08-01 装 2 个)",
+      "count": 2,
+      "trigger": "research-agent 单点 install, 服务本周 2 个调研 session",
+      "impact": "- `nvidia-roadmap-prediction` (07-31, 英伟达论文 → 产品预测, 直接服务 VeRoBERTa 调研 session) · `release-tracker` (08-01, repo release 监控)"
+    },
+    "p7_pm2_travel_sop": {
+      "category": "✈️ pm-2 旅行 wishlist + preferences (08-01 装 2 个)",
+      "count": 2,
+      "trigger": "fei 8-1 启动旅行愿望清单体系, pm-2 落地为 2 个 skill",
+      "impact": "- `feihao-travel-wishlist` (5 个目的地: 东极岛/北海道/埃及/肯尼亚/美国西部, 已写 Obsidian 归档) · `feihao-travel-preferences` (4 项偏好: 新奇/不热/3 人/自然奇景)"
+    },
+    "p8_shared_infrastructure": {
+      "category": "🔧 _default_shared 跨 profile 基础 (07-30 + 08-01 装 3 个)",
+      "count": 3,
+      "trigger": "memory + 联网基础工具跨 profile 落地",
+      "impact": "- `memory-cleanup` (07-30, my-pm + pm-2 + pm-for-claude 已实战) · `agentmemory-integration` (08-01) · `firecrawl` (08-01, research-agent 8-1 已实战)"
+    }
+  },
+  "hot_topics": [
+    "🔴 P0: agentmemory persistent failures (07-26 pm-2 cron 报告) — 4 profiles daemon health 仍有遗留问题, 不是 memory % cap 卡, 跑 memory_diagnose categories=daemon,leases,sessions 立刻可查",
+    "🟠 P1: 3 周累计 246 个新 skill (80+55+56), 实战验证窗口严重滞后 — bulk install 事件 5 个 (my-pm 9 / research-agent 8 / writing-agent 9 / 全 profile image-gen 20 / my-pm creative 9), 大量 skill 装了 0 调用",
+    "🟠 P1: feishu channel conflict (07-27 21:11 incident, 已恢复) — my-pm + research-agent 配同一个 oc_09d543 导致反注册; 写 feishu channel conflict SOP",
+    "🟡 P2: headroom-context-compression cron 08-01 12:44 被手动 paused, 需 fei 确认是临时调试还是长期停用",
+    "🟡 P2: Z-Library cron 7 天 0 本成功 — 是 cron 配置问题还是账户配额问题待 verify",
+    "🟡 P2: 新股申购 QA 07-28/29 两天日报因外部 API 失败缺失, 周报框架需加 外部 API 健康 子项",
+    "⚪ kiddo-scoreboard → 微信小程序迁移 (pm-for-claude 08-01, 8 决策点待拍板) — fei 个人项目, 不在 PM 主动范围 (2026-06-14 explicit)",
+    "⚪ 8 月 17 日 度假规划 + 旅行愿望清单 (pm-2 07-31 + 08-01) — fei 个人项目, 不在 PM 主动范围"
+  ]
+}

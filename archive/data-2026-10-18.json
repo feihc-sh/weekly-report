@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "title": "Hermes 团队周报",
+    "date_range": "2026-10-12 → 2026-10-18",
+    "generated_at": "2026-10-18",
+    "owner": "fei",
+    "summary": {
+      "total_sessions": 180,
+      "substantive_sessions": 13,
+      "profiles_active": 5,
+      "real_projects": 2,
+      "rolling_projects": 1,
+      "real_problems": 2,
+      "new_skills_count": 9
+    }
+  },
+  "overview": [
+    {
+      "profile": "pm-2",
+      "sessions": 148,
+      "substantive": 4,
+      "filesystem": 0,
+      "status": "rolling",
+      "note": "144 cron, substantive 仅 4 (cron 噪声 97%)"
+    },
+    {
+      "profile": "pm-for-claude",
+      "sessions": 16,
+      "substantive": 3,
+      "filesystem": 0,
+      "status": "rolling"
+    },
+    {
+      "profile": "research-agent",
+      "sessions": 12,
+      "substantive": 4,
+      "filesystem": 0,
+      "status": "rolling"
+    },
+    {
+      "profile": "writing-agent",
+      "sessions": 2,
+      "substantive": 2,
+      "filesystem": 0,
+      "status": "stalled"
+    },
+    {
+      "profile": "my-pm",
+      "sessions": 2,
+      "substantive": 0,
+      "filesystem": 0,
+      "status": "rolling",
+      "note": "2 cron (memory-cleanup + weekly-report)"
+    }
+  ],
+  "real_projects": [
+    {
+      "name": "塞尔达故事书 Vol1《The Sky Islands》+ Vol2 拆分 PDF (kiddo)",
+      "owner_profile": "pm-for-claude",
+      "session_count": 2,
+      "phase_emoji": "🚀",
+      "phase": "Deployed",
+      "active_status": "rolling",
+      "last_active": "2026-10-13",
+      "description": "卷一 9 章 5694 词 31 页 PDF 完工（空岛篇 1–4 + 地面篇 5–9 全写完）+ 卷二拆 PDF 字号放大",
+      "progress": "10-12 飞书给娃讲塞尔达故事背景 + 同日把卷一 9 章全部写完 5694 词 PDF 重出 → 10-13 卷二拆 PDF（Vol1-Surface-A4 + Vol2-Unit1-A4）+ 字号放大版二次重出 → 整个 Vol1+Vol2 已可喂娃独立阅读。",
+      "problem": "无明确阻塞 — 但项目本质是 fei 自己给娃写的读物，跟 PM 主线没关系，**out-of-scope of PM 主动维护**（fei 主动 ask 才跟进）。",
+      "solution": "(1) 维持现状，fei 直接读 PDF 给娃听；(2) 若后续要 Vol3/Vol4/Vol5 续写，按现有流程 pm-for-claude 接力。"
+    },
+    {
+      "name": "积分板 (kiddo-scoreboard) 任务 active-days 功能开发",
+      "owner_profile": "pm-for-claude",
+      "session_count": 1,
+      "phase_emoji": "📋",
+      "phase": "Spec",
+      "active_status": "rolling",
+      "last_active": "2026-10-17",
+      "description": "给每个任务设置 active days (周一到周五 vs 周末), D1-D6 设计拍板 + spec 落盘",
+      "progress": "10-17 5-grep reality check 完成 → D1-D6 设计方案 (Plan A) 全拍板 → spec-task-active-days.md (9.2KB) 已写落盘 `/tmp/kiddo-task-active-days/`，但 worktree 创建 + CC 派单两次被 tirith 审批超时拦（fei 不在电脑前）。",
+      "problem": "⚠️ CC 派单卡 tirith 审批门 — fei 不在电脑前无人在场审批，pm-for-claude 等。",
+      "solution": "(1) fei 回电脑前手动批准 `git worktree add` + `claude code -p` 派单；(2) 或 pm-for-claude 改 self-implement 路线（spec 完整可机械 derive 代码）。"
+    }
+  ],
+  "rolling_projects": [
+    {
+      "name": "pm-2 health-vault hourly cron × 130 sessions (本周)",
+      "owner_profile": "pm-2",
+      "phase_emoji": "🔁",
+      "phase": "Rolling",
+      "active_status": "rolling",
+      "last_active": "2026-10-18",
+      "description": "health-vault skill + health-vault-hourly cron 每小时跑 1 次, 本周累计 130 cron sessions = pm-2 总 148 的 88%（上周 94% 微降）",
+      "progress": "10-14 fei 报 health 报告 (pm-2 weekly-health-report) 卡 5 天 — 数据源 Apple Health iPhone 同步未通 (W41 零数据) + weekly_report_w40.py 撞 TypeError; 10-15 pm-2 主动调查 3 件关联 cron 报错 (health / kiddo backup / weekly-baidu); 10-16 v4 iOS Shortcut 已发布, 等 fei 真机 3 步配 (连线→Xcode→开发者模式)。",
+      "problem": "⚠️ 健康数据源未通是 W41 5 天 0 数据的根因, 短期 (直到 v4 Shortcut 配通) 周报持续无活水。",
+      "solution": "(1) fei 完成 iPhone 3 步配置后 pm-2 立即重跑 weekly_report_w40.py + W41 周报; (2) pm-2 已 patch TypeError 但 W37-W40 三周 + 现在的 W41 共 5 周需补跑 (PostgreSQL merged_cycles fix 已 commit)。"
+    }
+  ],
+  "problems": [
+    {
+      "issue": "积分板 active-days 改造卡 tirith 审批门 (fei 不在电脑前无法批准 git worktree + CC 派单)",
+      "priority": "P2",
+      "project": "积分板任务 active-days 功能",
+      "solution": "fei 回电脑前手动批准 pm-for-claude 的 worktree + CC 派单; 或 pm-for-claude 改 self-implement 路径 (spec 已完整可机械 derive)。",
+      "time": "2026-10-17"
+    },
+    {
+      "issue": "Apple Health 数据源 5 天断供 (W41 10/5-10/11 起), pm-2 weekly-health-report cron 持续输出空报告 — 健康周报持续缺失",
+      "priority": "P1",
+      "project": "pm-2 health-vault",
+      "solution": "fei 真机 3 步配 iOS Shortcut v4 (连线 → Xcode 登 Apple ID → 手机开开发者模式), 配通后 pm-2 立即补跑 W37-W41 共 5 周 weekly report。",
+      "time": "2026-10-14"
+    }
+  ],
+  "new_skills": {
+    "total_new": 9,
+    "total_patched": 0,
+    "bulk_events": [
+      {
+        "date": "2026-10-16",
+        "purpose": "my-pm 购物通道 + 闲鱼/淘宝 MCP 全套 (taobao-automation + xianyu-mcp-tools + macos-migration-recovery)",
+        "skills": [
+          "taobao-automation",
+          "xianyu-mcp-tools",
+          "macos-migration-recovery"
+        ]
+      }
+    ],
+    "by_profile": {
+      "my-pm": [
+        "ios-shortcut-distribution",
+        "macos-migration-recovery",
+        "taobao-automation",
+        "xianyu-mcp-tools"
+      ],
+      "pm-2": [
+        "cronjob-management"
+      ],
+      "pm-for-claude": [
+        "web-research-fallbacks",
+        "kids-graded-english-content",
+        "kiddo-scoreboard-ops"
+      ],
+      "_default_shared": [
+        "xhs-browser"
+      ]
+    },
+    "all_skills_by_category": {
+      "🛒 闲鱼/淘宝购物通道 + bot 全套 (10-16 my-pm bulk install)": [
+        {
+          "mtime": "2026-10-16",
+          "profile": "my-pm",
+          "skill": "taobao-automation"
+        },
+        {
+          "mtime": "2026-10-16",
+          "profile": "my-pm",
+          "skill": "xianyu-mcp-tools"
+        },
+        {
+          "mtime": "2026-10-16",
+          "profile": "my-pm",
+          "skill": "macos-migration-recovery"
+        },
+        {
+          "mtime": "2026-10-15",
+          "profile": "_default_shared",
+          "skill": "xhs-browser"
+        },
+        {
+          "mtime": "2026-10-14",
+          "profile": "my-pm",
+          "skill": "ios-shortcut-distribution"
+        }
+      ],
+      "📚 娃英语分级内容 + AR 词汇调研 (10-12/13 pm-for-claude)": [
+        {
+          "mtime": "2026-10-13",
+          "profile": "pm-for-claude",
+          "skill": "kids-graded-english-content"
+        },
+        {
+          "mtime": "2026-10-12",
+          "profile": "pm-for-claude",
+          "skill": "web-research-fallbacks"
+        }
+      ],
+      "🔧 kiddo-scoreboard 运维 + cron ops (10-17/16 pm-for-claude + pm-2)": [
+        {
+          "mtime": "2026-10-17",
+          "profile": "pm-for-claude",
+          "skill": "kiddo-scoreboard-ops"
+        },
+        {
+          "mtime": "2026-10-16",
+          "profile": "pm-2",
+          "skill": "cronjob-management"
+        }
+      ]
+    }
+  },
+  "hot_topics": [
+    "⚠️ 苹果 Health 5 天断供 (W41 起) — 等 fei 真机 3 步配 iOS Shortcut v4 后补跑 W37-W41 共 5 周周报",
+    "⚠️ xhs-browser (CloakBrowser Chromium + 持久化 profile) — 闲鱼免登录通道已在, 10-15 起可用, 期待 fei 用过一轮后给反馈",
+    "💡 积分板 active-days spec 已落盘 (9.2KB), fei 回来批准 worktree + CC 派单即可开工",
+    "💡 塞尔达故事书 Vol1 5694 词 + Vol2 已拆分 PDF, 娃可独立读; Vol3/4/5 待 fei 主动 ask"
+  ]
+}

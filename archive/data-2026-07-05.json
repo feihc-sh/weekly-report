@@ -1,0 +1,247 @@
+{
+  "meta": {
+    "title": "Hermes 团队周报",
+    "date_range": "2026-06-28 → 2026-07-05",
+    "generated_at": "2026-07-05",
+    "owner": "fei",
+    "summary": {
+      "total_sessions": 50,
+      "profiles_active": 6,
+      "real_projects": 6,
+      "rolling_projects": 6,
+      "real_problems": 6,
+      "new_skills_count": 12
+    }
+  },
+  "overview": [
+    {
+      "profile": "my-pm",
+      "sessions": 1,
+      "focus": "weekly-report cron (本任务) — 5 步流程跑通, data.json 推送 GH Pages, Feishu 通知"
+    },
+    {
+      "profile": "pm-2",
+      "sessions": 20,
+      "focus": "forge cron job 关闭 (06-29) + Thailand 行程修改 (07-04, 205 msgs) + NIGHTLY-TODO cron (0 pending) + Daily Memory Cleanup (49% 阈值) + skill-promotion-scanner 周跑"
+    },
+    {
+      "profile": "pm-for-claude",
+      "sessions": 8,
+      "focus": "gateway 崩溃诊断 + restart (07-02, 24 msgs) + CC unable-to-connect 调研 (07-02 旧 session 重启, 140 msgs) + CURATOR consolidation (07-01)"
+    },
+    {
+      "profile": "research-agent",
+      "sessions": 17,
+      "focus": "新股申购 cron 修 bug (07-02~04, 113+141 msgs, check_ipo.py 未改) + WeChat 公众号归档 3 次 (NAND/SSD/AI) + Z-Library 每日下载 + CURATOR"
+    },
+    {
+      "profile": "qual-agent",
+      "sessions": 2,
+      "focus": "CURATOR consolidation 跑通"
+    },
+    {
+      "profile": "writing-agent",
+      "sessions": 2,
+      "focus": "CURATOR consolidation 跑通"
+    }
+  ],
+  "real_projects": [
+    {
+      "id": "gateway-429-crash",
+      "name": "My-pm/pm-for-claude gateway 崩溃 (P0)",
+      "description": "07-02 早 8 点 my-pm 挂掉, fei 在 pm-for-claude 求助 restart, 根因是 Token Plan 耗尽",
+      "progress": "07-02 08:13 pm-for-claude session_bg_081238: 找到 pm-for-claude PID 79068 退码 -9 (SIGKILL) + 飞书 WebSocket 断开 + HTTP 429 Token Plan 用量耗尽; pm-2 也被波及退码 -15; fei restart gateway 后 WebSocket 重连但 429 仍可能挡消息; 触发 hermes-agent-gateway-launchd skill 同日升级 (07-04 1.1.0+, 加入 429 诊断 + 多 profile recovery SOP)",
+      "phase": "🔧 Maintenance → 🛠 Implementation",
+      "phase_emoji": "🛠",
+      "last_active": "2026-07-04",
+      "active_status": "active",
+      "problem": "P0: Token Plan 用量耗尽 (HTTP 429) 根因没修 — gateway 重启只是临时救火, 下一个 429 还会再挂; 同一晚上 pm-2 + my-pm + pm-for-claude 都被波及说明无全局 budget/rate-limit 护栏",
+      "solution": "(1) free-cc proxy 加 per-profile daily budget ($5/d 之类) + 429 时 throttle 而不是 SIGKILL; (2) PM 加 daily token-budget-advisor skill 主动报告用量; (3) hermes-agent-gateway-launchd skill §'recovery SOP' 段加 429-aware restart (先降并发再 restart, 不要直接 respawn)"
+    },
+    {
+      "id": "check-ipo-bond",
+      "name": "新股申购 cron 修 bug (可转债 + 双信源)",
+      "description": "fei 反馈每日新股申购 cron 缺可转债, 应该有 2 个信源 (东方财富 + CNInfo/akshare) 但少了 1 个",
+      "progress": "07-02 08:31 research-agent session_20260702_083140 (113 msgs) + 07-04 09:15 session_20260704_091505 (141 msgs) 排查完毕: (a) Eastmoney 可转债 API `RPTA_APP_BONDAPPLY`/`RPTA_APP_CBAPPLY`/`RPTA_APP_KZZAPPLY` 全部下线 code=9501; (b) akshare `bond_zh_cov` 可用 (1030 行历史, 2007-2026/7); (c) 当前 CNInfo 验证源 (akshare `stock_new_ipo_cninfo`) 仍 OK, 没新股时也能跑倒计时; (d) 7-3 实际有可转债申购『科博达』, 但脚本没查到; 但 **check_ipo.py 文件 mtime 仍是 2026-06-09, 没有 commit 改动** — 诊断→实现 链断了",
+      "phase": "🔬 Discovery → 📋 Spec (fix 设计有, 但 check_ipo.py 未改)",
+      "phase_emoji": "📋",
+      "last_active": "2026-07-04",
+      "active_status": "stalled",
+      "problem": "P1: 诊断结论已有但 check_ipo.py 未改 (mtime 2026-06-09, 4 周没动) — fei 反馈当天跑了 2 个 session 没产出 fix; 根因: 2 个 session 中途被新需求打断 (07-02 中途切到『6 张图书图片 OCR』, 07-04 中途切到 mp.weixin.qq.com 归档), image-text-extraction skill 倒是 patch 了, IPO 没修",
+      "solution": "(1) Code Agent 接 session_20260704_091505 上下文 (第 27-28 行的诊断结论) 直接改 check_ipo.py: 加 bond_zh_cov 数据源 + akshare 兼容 + 输出段加『可转债』分隔; (2) 测 7-3 数据『科博达』应能查到; (3) commit 进 workspace/hermes-backup 让下次 cron 自动生效"
+    },
+    {
+      "id": "forge-cron-closed",
+      "name": "Forge weekly-audit cron 关闭",
+      "description": "fei 6-29 决定停掉 cc-forge-weekly-audit, 转 headroom 路线",
+      "progress": "06-29 19:54 pm-2 session_bg_195419_5ba337 删 cron job (job_id `0e7d5fc472d2`, schedule 周一 10:00); 同日 10:00 最后一次 audit 输出: Forge 23,863 POST (lifetime) / 11,564 (last 7d) / 1,248 错误 (含 502 BackendError) / main log 仅 25 行 banner (stderr 分离异常); my-pm profile `.claude/settings.json` ANTHROPIC_BASE_URL 已切 `http://localhost:8788` (headroom), pm-2 还在 `:8082` (free-cc 直连) — 半迁移态",
+      "phase": "🪦 Closed",
+      "phase_emoji": "🪦",
+      "last_active": "2026-06-29",
+      "active_status": "closed",
+      "problem": "— 主动关闭, 不算问题",
+      "solution": "—"
+    },
+    {
+      "id": "headroom-upgrade-030",
+      "name": "headroom v0.30.0 升级 + daily-audit cron",
+      "description": "headroom-ai 0.27.0 → 0.30.0 升级 + 0 流量 idle 11 天实测 + 每日 audit cron 启动",
+      "progress": "07-04 16:52 ONNX load confirmed fresh (predecessor 6/24 warning 已 stale); 07-05 02:01 headroom-daily-audit cron 首次跑 (job_id `2213b29bf9b2`, schedule `0 2 * * *`, no_agent false): proxy PID 54447 up 9h, RSS 22 MB, v0.30.0, listener 127.0.0.1:8788 alive, upstream :8082 healthy, Kompress ENABLED (ModernBERT ONNX), CCR cache 0/1000, budget $0/$10 daily, lifetime 15 reqs / 37,614 tokens / $0.19 spent / 0 saved — **WARN** 状态但全是因为 11 天没真 CC 流量 (上一次 PERF 行 6/24); devops/headroom-context-compression skill 7-4/05 创建到位",
+      "phase": "✅ Implemented",
+      "phase_emoji": "✅",
+      "last_active": "2026-07-05",
+      "active_status": "active",
+      "problem": "P1: headroom 流量链拓扑 (a/b/c) 仍未拍板 — fei 6/25 拍板走 headroom 替代 forge 但 a/b/c 路由选择未决; 当前 my-pm 已切 `:8788`, pm-2 还走 `:8082` 直连 free-cc, 11 天 0 流量导致无法验证 token 节省效果",
+      "solution": "fei 1 分钟决策 a/b/c → PM 改 pm-2/.claude/settings.json ANTHROPIC_BASE_URL 同步切 :8788; 跑 1 次 5KB+ smoke test 看 savings% 实测; 如 ONNX 在 macOS sandbox 跑得动, 等 daily-audit cron 自动报绿"
+    },
+    {
+      "id": "image-text-extraction-patch",
+      "name": "image-text-extraction skill patch (实战驱动)",
+      "description": "公众号文章图片 OCR 实战暴露 skill 缺口 → patch 决策树 + 常见坑",
+      "progress": "07-04 research-agent 公众号 mp.weixin.qq.com 文章正文仅图片, 6 张图书封面拼图 OCR 多 psm 阈值 (psm 6 + threshold 120-160 实测最佳) 救出大部分书名; 同 session 末 patch image-text-extraction skill: 决策树 STEP 0 新增『先扫本地 KB』分支 (本次 KB 已有 action item 直接复用); WeChat MP 特判新增 5 步工作流 (alt 提取 → data-src → 下载 → OCR → 整理); C 路径新增『激进增强』小节 (艺术字体/封面拼图); 常见坑 +2 (#9 mmbiz 子图 243 字节拒服, #10 execute_code 沙箱 /tmp 隔离)",
+      "phase": "✅ Implemented",
+      "phase_emoji": "✅",
+      "last_active": "2026-07-04",
+      "active_status": "active",
+      "problem": "P2: skill patched 但 research-agent 没把 image-text-extraction 显式列在 active skill list — 下次跑同类任务可能没 load (本周实战驱动修, 但驱动力是 session 内的『读图失败』信号, 不是 skill discovery)",
+      "solution": "research-agent SKILL.md §'default skills' 段加 image-text-extraction; 或 PM 加 weekly skill-promotion-scanner 规则: 实战驱动 patch 后自动 promote"
+    },
+    {
+      "id": "5-new-skills-batch",
+      "name": "5 个新 skill 批量安装 (6-28 batch)",
+      "description": "周末一次性装 5 个新 skill, 全部 first_seen = 2026-06-28, 跨 PM/agent 通用能力",
+      "progress": "06-28 21:11~21:31 装 5 个 net-new skill: `apple/macos-native-integration` (5285B), `autonomous-ai-agents/coding-agent-clis` (5766B), `github/github-workflows` (6315B), `messaging/feishu-messaging` (6588B), `red-teaming/jailbreak-methods` (5309B); 同时 pm-execution/weekly-report 自身 patch (parent 6-14, last_mod 6-28); 全部走 external_dirs 共享, 5 profile 都可见; hermes-skill-architecture skill 06-29 22:06 装上, 跨 profile skill 共享规范明确",
+      "phase": "✅ Implemented",
+      "phase_emoji": "✅",
+      "last_active": "2026-06-29",
+      "active_status": "rolling",
+      "problem": "— 5 个 skill 都装好, 跟 6-25 un-archive agentmemory-integration 加起来 6 个 net-new, 跨 PM 维护边界 OK",
+      "solution": "—"
+    }
+  ],
+  "rolling_projects": [
+    {
+      "name": "memory-cleanup cron (multi-profile, 滚动涨回 ≥75%)",
+      "progress": "本周 my-pm/pm-2/pm-for-claude/research-agent 共跑 ~10 次 memory-cleanup cron (06-28~07-04); pm-2 06-29 23:00 实测 49.2% 触发阈值 NOT_CLEAN, 涨得慢; my-pm 涨回 ≥75% 频次仍高 (上周报 P1 标记延续)",
+      "active_status": "rolling",
+      "problem": "P1: 涨回 ≥75% 根因未根治 (上周报标记延续 2 周); memory-auto-decay skill (6-20 装) LRU 自动降权验证 1 周, cron 每周一 03:00 跑, 但本周末 07-06 才到第 1 次验证窗口",
+      "solution": "等 07-06 周一 memory-auto-decay 验证结果; 如 1 周后仍 ≥75%, 上 manual cleanup 二次 (上周 78.6%→62.7% 套路)"
+    },
+    {
+      "name": "CURATOR consolidation (multi-profile)",
+      "progress": "本周 5 个 profile 跑 CURATOR (pm-2 07-01 87 msgs, pm-for-claude 07-01 12 msgs, research-agent 07-02 12 msgs, qual-agent 07-02 23 msgs, writing-agent 07-02 9 msgs); pm-2 输出 8 个 candidate skills 全部 class-level umbrella, 无 overlap",
+      "active_status": "rolling",
+      "problem": "— 跑通, 监控中",
+      "solution": "—"
+    },
+    {
+      "name": "weekly-report cron (本任务)",
+      "progress": "cron job `weekly-report-publish` 周日 07:00 自动跑; 上周日 (06-28) 跑通 push; 本周日 (07-05) 第 2 次自动跑, 流程跟上次一致 (5 步)",
+      "active_status": "rolling",
+      "problem": "— cron 跑通, 3-tier feishu notify 持续验证中",
+      "solution": "—"
+    },
+    {
+      "name": "Z-Library 每日下载 (research-agent)",
+      "progress": "07-04 00:00 cron 跑: 0 本下载 / 0 失败 / pending.txt 空 / 30 天重搜仍 4 本找不到 (National Geographic Robots / Who Was Armstrong / Who Was Cady Stanton / 等)",
+      "active_status": "rolling",
+      "problem": "— 跑通, 4 本真找不到 (zlib 索引缺), 已知 issue",
+      "solution": "—"
+    },
+    {
+      "name": "xianyu-daily-check (my-pm)",
+      "progress": "07-04 09:00 cron 跑通 (no_agent script); 本周 6 次跑 (06-29~07-04 跳过周末 + 节日); 数据源 goofish mtop 协议稳定",
+      "active_status": "rolling",
+      "problem": "— 跑通",
+      "solution": "—"
+    },
+    {
+      "name": "disk-space-daily-3am (my-pm)",
+      "progress": "07-05 03:00 cron 跑通 (32 次 repeat); no_agent bash 脚本, 报告磁盘余量",
+      "active_status": "rolling",
+      "problem": "— 跑通",
+      "solution": "—"
+    }
+  ],
+  "problems": [
+    {
+      "priority": "P0",
+      "project": "gateway-429-crash",
+      "issue": "Token Plan 用量耗尽 (HTTP 429) → my-pm + pm-for-claude + pm-2 三 profile 07-02 同早上挂 — 根因没修, 下次 429 还会再挂",
+      "solution": "free-cc proxy 加 per-profile daily budget ($5/d) + 429 throttle (而非 SIGKILL) + PM token-budget-advisor skill 主动报告",
+      "time": "1-2 天"
+    },
+    {
+      "priority": "P1",
+      "project": "check-ipo-bond",
+      "issue": "新股申购可转债 + akshare 整合 fix 设计有 (session 27-28 行结论), 但 check_ipo.py 未改 (mtime 06-09, 4 周没动) — 诊断→实现 链断了",
+      "solution": "Code Agent 接 session_20260704_091505 上下文直接改 check_ipo.py + 测 7-3 科博达 + commit 进 workspace/hermes-backup",
+      "time": "30 min"
+    },
+    {
+      "priority": "P1",
+      "project": "headroom-upgrade-030",
+      "issue": "headroom 流量链拓扑 a/b/c 仍未拍板 (上周报 P0 延续, 11 天 0 流量导致无法验证 token 节省效果)",
+      "solution": "fei 1 分钟选 a/b/c → 改 pm-2/.claude/settings.json ANTHROPIC_BASE_URL 切 :8788 → 跑 5KB+ smoke test 看 savings%",
+      "time": "5 min"
+    },
+    {
+      "priority": "P1",
+      "project": "baidu-netdisk-backup",
+      "issue": "首次全量 done 16 天, 周日增量 cron 没建 — 新数据丢失风险 (上周报 P1 延续)",
+      "solution": "fei 拍板: 接受手动 / 建 cron (jobs.json 加 weekly-bypy-incremental 周日 03:00)",
+      "time": "1 min"
+    },
+    {
+      "priority": "P2",
+      "project": "github-backup-repo",
+      "issue": "hermes-backup 私有 repo handoff ready 12 天, fei 没回 \"go\" — 闲置 (上周报 P2 延续)",
+      "solution": "fei 一字 \"go\" 跑; 或放弃 (用 iCloud / bypy 替代)",
+      "time": "1 min"
+    },
+    {
+      "priority": "P2",
+      "project": "memory-self-maintenance",
+      "issue": "memory 涨回 ≥75% 仍未根治 (上周 P1 延续 2 周) — memory-auto-decay 验证窗口 07-06 才到",
+      "solution": "等 07-06 周一验证; 如不行, manual cleanup + 调阈值",
+      "time": "等观察"
+    }
+  ],
+  "new_skills": {
+    "p2_pm_misc": {
+      "category": "🟣 PM / 维护能力套件 (5 skills, 6-28 batch 一次性装)",
+      "count": 5,
+      "trigger": "06-28 21:11~21:31 批量装, 跨 PM/agent 通用",
+      "impact": "- `apple/macos-native-integration` (5285B) · macOS 原生 app 自动化\n- `autonomous-ai-agents/coding-agent-clis` (5766B) · 外部 AI CLI 委派\n- `github/github-workflows` (6315B) · gh CLI / PR / issue 全套\n- `messaging/feishu-messaging` (6588B) · Feishu bot-mode 收发\n- `red-teaming/jailbreak-methods` (5309B) · 安全研究"
+    },
+    "headroom_skill": {
+      "category": "🟢 devops/headroom-context-compression (新建, 7-04)",
+      "count": 1,
+      "trigger": "headroom-ai 0.27.0 → 0.30.0 升级 + daily-audit cron 7-05 首次跑需要 SOP 文档",
+      "impact": "headroom-context-compression skill (~9KB) — 覆盖 install / CC routing / daemon lifecycle / usage stats / 'savings=0' 决策树"
+    },
+    "hermes_arch": {
+      "category": "🟠 hermes-skill-architecture (6-29 装)",
+      "count": 1,
+      "trigger": "5 个新 skill 装到 my-pm + external_dirs 共享, 需要跨 profile skill 架构规范",
+      "impact": "hermes-skill-architecture skill (~5KB) — 三层 skill 目录模型 (全 profile 共享 / profile 私有 / cross-profile write guard)"
+    },
+    "patch_events": {
+      "category": "🟠 实战驱动 patch (4 skills)",
+      "count": 4,
+      "trigger": "本周 session 内实战暴露缺口, 同 session 末 patch",
+      "impact": "- `pm-execution/weekly-report` (06-28 patch, self-referential)\n- `pm-execution/communication-conventions` (07-02 patch)\n- `hermes/pm-memory-management` (07-04 patch)\n- `hermes/hermes-agent-gateway-launchd` (07-04 patch, 加 429 诊断 + multi-profile recovery SOP)\n- `devops/claude-code-infrastructure` (07-04 patch)\n- `coding-agent-memory` (07-04 patch)\n- `image-text-extraction` (07-04 patch, research-agent 实战驱动, 加 KB 优先 / WeChat MP 特判 / psm 6+threshold 120-160)"
+    }
+  },
+  "hot_topics": [
+    "🔴 P0: 07-02 早上 my-pm + pm-for-claude + pm-2 三 profile gateway 同挂, 根因是 Token Plan 用量耗尽 (HTTP 429) — 不是偶发, 是无护栏的必然; gateway restart 是临时救火",
+    "🔴 P0 延续: headroom 流量链拓扑 (a/b/c) 仍未拍板, headroom 0.30.0 升级完了但 11 天 0 流量, token 节省效果没法实测; 上报 P1 标记升级到 P1 (跟 gateway 429 同根因)",
+    "🟠 P1: 新股申购 cron 修 bug — 2 个 session 跑出诊断结论但 check_ipo.py 4 周没改, 中途被新需求打断 (图书 OCR + 公众号归档); 实战驱动 patch 都打到 image-text-extraction skill, IPO fix 漏了",
+    "🟢 进展: headroom-daily-audit cron 7-05 首次跑通, proxy v0.30.0 健康 (Kompress ONNX enabled, 6 subsystems 全 ok); 11 天 0 流量 = WARN 但非 ALERT",
+    "🟢 进展: 5 个新 skill 批量装好 (6-28), 加上 hermes-skill-architecture 跨 profile 共享规范明确 — my-pm 247 active skills (上周 241, +6)",
+    "🟡 滚存: 4 个 stalled 等 fei 决策 — 百度网盘周日增量 cron (建/不建) / hermes-backup repo (go/放弃) / headroom 流量链 a/b/c (选哪个) / 新股申购 akshare 整合 (接 30min fix)",
+    "🟡 滚存: memory 涨回 ≥75% 仍未根治 (2 周), 等 07-06 memory-auto-decay LRU 验证窗口",
+    "⚪ 1 sentence: Thailand 行程修改 (pm-2 07-04, 205 msgs) — fei 个人, 不在 PM 范围",
+    "⚪ 1 sentence: kiddo-scoreboard cron (daily-backup + nightly-todo) 持续跑, 0 pending, 不在 PM 主动跟踪"
+  ]
+}

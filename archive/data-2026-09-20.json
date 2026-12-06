@@ -1,0 +1,404 @@
+{
+  "meta": {
+    "title": "Hermes 团队周报",
+    "date_range": "2026-09-13 → 2026-09-20",
+    "generated_at": "2026-09-20",
+    "owner": "fei",
+    "summary": {
+      "total_sessions": 244,
+      "substantive_sessions": 16,
+      "profiles_active": 5,
+      "real_projects": 7,
+      "rolling_projects": 2,
+      "real_problems": 2,
+      "new_skills_count": 12
+    }
+  },
+  "overview": [
+    {
+      "profile": "my-pm",
+      "sessions": 4,
+      "substantive": 1,
+      "filesystem": 0,
+      "status": "active"
+    },
+    {
+      "profile": "pm-2",
+      "sessions": 204,
+      "substantive": 4,
+      "filesystem": 0,
+      "status": "rolling"
+    },
+    {
+      "profile": "pm-for-claude",
+      "sessions": 20,
+      "substantive": 4,
+      "filesystem": 0,
+      "status": "active"
+    },
+    {
+      "profile": "research-agent",
+      "sessions": 15,
+      "substantive": 6,
+      "filesystem": 0,
+      "status": "active"
+    },
+    {
+      "profile": "web-ui-designer",
+      "sessions": 1,
+      "substantive": 1,
+      "filesystem": 0,
+      "status": "active"
+    },
+    {
+      "profile": "data-agent",
+      "sessions": 0,
+      "substantive": 0,
+      "filesystem": 0,
+      "status": "dormant"
+    },
+    {
+      "profile": "qual-agent",
+      "sessions": 0,
+      "substantive": 0,
+      "filesystem": 0,
+      "status": "dormant"
+    },
+    {
+      "profile": "writing-agent",
+      "sessions": 0,
+      "substantive": 0,
+      "filesystem": 0,
+      "status": "dormant"
+    },
+    {
+      "profile": "code-agent",
+      "sessions": 0,
+      "substantive": 0,
+      "filesystem": 0,
+      "status": "dormant"
+    }
+  ],
+  "real_projects": [
+    {
+      "name": "Computer Use 锁屏可行性 + WorkBuddy 锁屏失败救援",
+      "owner_profile": "pm-for-claude",
+      "session_count": 4,
+      "phase": "🔍 调研中",
+      "active": "active",
+      "progress": "fei 09-13 提问「锁屏下 Computer Use 不可用怎么远程点按钮」，09-16 WorkBuddy 每日积分领取锁屏中重试 3 次全部失败，原因是 focus_app 前台化 3 次都不能验证生效、capture 返 AX 树空。",
+      "problem": {
+        "title": "Mac 锁屏后 Computer Use 无法验证输入生效",
+        "real": "✓ 真问题（结构性）",
+        "evidence": "09-16 first_user 完整陈述 focus_app 前台化 3 次失效 + capture 3 次 AX 树空，cron response 汇报「Mac 锁屏中，无法点击」",
+        "impact": "WorkBuddy 每日积分 cron 被预案终止，fei 三日未领到积分",
+        "solution": "(1) WorkBuddy 加入开机自动启动 + 锁屏后提醒输入密码的 fallback; (2) Computer Use 探索「开机后远程输入」方案（VNC / Wake-on-LAN / SSH）"
+      }
+    },
+    {
+      "name": "健康档案 vault + 身体参数抽取 (pm-2 主线)",
+      "owner_profile": "pm-2",
+      "session_count": 4,
+      "phase": "📦 Spec → 🛠 Implementation",
+      "active": "rolling",
+      "progress": "09-13 归档健康公众号、「Fat Max 运动区间」训练心率调研、「体检报告 PDF」解读三条进度同步推进；feihao-health-research + health-vault 两个 skill 于 09-17 同日上线。",
+      "problem": {
+        "title": "PDF 体检报告 + 截图上传识别模式未统一",
+        "real": "✓ 真问题（人手高）",
+        "evidence": "09-19 first_user 提供体检 PDF，09-17 另一会话上传截图，两路径都需要手动处理",
+        "impact": "每次体检 / 身体变化记录需额外手动复制粘贴，长期可能误差",
+        "solution": "(1) 拓展 health-vault 接入健康公众号存档 + 健身器输出自动抓取; (2) PDF / 截图路径统一走 docling / vision API"
+      }
+    },
+    {
+      "name": "QLC eSSD 产品调研 + Micron datasheet 检索",
+      "owner_profile": "research-agent",
+      "session_count": 2,
+      "phase": "🔌 Discovery",
+      "active": "rolling",
+      "progress": "09-16 research-agent 检索 Micron QLC eSSD 产品 datasheet，同日启动 5 家厂商（Solidigm / Samsung / Kioxia / Micron / Sandisk）QLC eSSD Gen4/Gen5 产品调研，重点拓进序读 / 顺序写 / 随机读 / 随机写 / Idle 功耗数据。",
+      "problem": {
+        "title": "Sandisk Gen5 QLC 产品线未公开，datasheet 只能拿到厂商 PR 描述",
+        "real": "✗ 不是问题（需要另路径）",
+        "evidence": "仅公众号报道作为参考，产品页详情要等发布",
+        "impact": "调研会滞留在动态例行报告，不影响主要调研结论",
+        "solution": "(1) 继续跟踪 Sandisk QLC eSSD roadmap 发布动态; (2) 完成后输出 Obsidian Markdown 报告"
+      }
+    },
+    {
+      "name": "友商参数提取 + 语音启蒙 B 站链接检索",
+      "owner_profile": "research-agent",
+      "session_count": 2,
+      "phase": "📦 Spec",
+      "active": "active",
+      "progress": "09-18 归档友商参数微信公众号，09-17 归档英语启蒙公众号 + 去 B 站找对应视频链接：flash-kb-ingestion skill 跨进使用。",
+      "problem": {
+        "title": "友商参数表格化提取准确率不高",
+        "real": "✓ 真问题（调研通病）",
+        "evidence": "两次会话都是「查找 / 检索 / 归档」型，提取准确率依赖 LLM 语义判断",
+        "impact": "需人工核对重点参数（如产品型号 / 价格 / 发布日）",
+        "solution": "(1) 结合 flash-kb-ingestion skill 原型输出结构化 Markdown; (2) 语义实体提取后用 Qwen / DeepSeek 后处理作为二次校验"
+      }
+    },
+    {
+      "name": "GitHub context-mode (mksglu) 项目调研",
+      "owner_profile": "my-pm",
+      "session_count": 1,
+      "phase": "🔌 Discovery",
+      "active": "stalled",
+      "progress": "fei 09-15 提供 https://github.com/mksglu/context-mode 项目地址，跟进该项目是否支持 Hermes；gihub-project-recon skill 应用本场景。",
+      "problem": {
+        "title": "项目调研完成后未见后续代码嵌入 / skill 定制动作",
+        "real": "✓ 真问题（未闭环）",
+        "evidence": "09-15 唯一一次 first_user 调研该项目，后续 5 天零 session",
+        "impact": "如果调研输出为「不适合」则未浪费资源；如适合需推进 skill 定制",
+        "solution": "fei 看调研输出后决定是否继续推进，如推进则委派 code-agent 跟进"
+      }
+    },
+    {
+      "name": "zlibrary API 中文下载能力验证",
+      "owner_profile": "pm-for-claude",
+      "session_count": 1,
+      "phase": "🧪 Testing",
+      "active": "active",
+      "progress": "fei 09-17 要求下载《吴军的见识》验证 zlibrary API 路径；预期 zlibrary / zlibrary-downloader skill 能直接使用。",
+      "problem": {
+        "title": "中文书籍检索准确率与 API rate limit",
+        "real": "✗ 不是问题（未走到该步）",
+        "evidence": "仅 1 次会话，未报错",
+        "impact": "不影响主流使用场景",
+        "solution": "如出现误差再调研 MD5 匹配 / ISBN 查找差异"
+      }
+    },
+    {
+      "name": "NVIDIA G3.5 报告调用 + chrome-devtools-mcp skill 安装",
+      "owner_profile": "research-agent + web-ui-designer",
+      "session_count": 2,
+      "phase": "✅ Implemented",
+      "active": "active",
+      "progress": "fei 09-15 要求发送「NVIDIA G3.5 报告」（上周 research-agent 产出）；web-ui-designer 同日安装 chrome-devtools-mcp skill，为未来网页 UI 自动验证体系准备。",
+      "problem": {
+        "title": "无重大问题，仅存档调用",
+        "real": "✗ 不是问题",
+        "evidence": "两连不走的事务性会话",
+        "impact": "N/A",
+        "solution": "后续以 chrome-devtools 为基础推进 UI 验证自动化"
+      }
+    }
+  ],
+  "rolling_projects": [
+    {
+      "name": "feihao-health-research + health-vault 系统化健康档案",
+      "owner_profile": "pm-2",
+      "session_count": 4,
+      "phase": "🔄 Rolling",
+      "active": "rolling",
+      "progress": "09-13 到 09-19 连续 4 次健康主题会话（归档 / Fat Max / PDF / 截图），feihao-health-research + health-vault 两个 skill 同步上线，进入周期化运行状态。",
+      "problem": {
+        "title": "PDF / 截图多路径输入未统一",
+        "real": "✓ 真问题",
+        "evidence": "09-17 调用截图、、、、09-19 使用 PDF",
+        "impact": "二者存档模型不一致",
+        "solution": "拓展 health-vault 接入 docling 统一 PDF，截图走 vision API"
+      }
+    },
+    {
+      "name": "中文微信公众号存档 + 友商参数提取管线",
+      "owner_profile": "research-agent",
+      "session_count": 3,
+      "phase": "🔄 Rolling",
+      "active": "rolling",
+      "progress": "本周 3 次微信公众号存档（健康 / 友商参数 / 英语启蒙），走 flash-kb-ingestion 管线输出 Markdown 。",
+      "problem": {
+        "title": "参数表提取准确率依赖 LLM 语义判断",
+        "real": "✗ 调研通病，不算问题",
+        "evidence": "多次调用同一管线都运行良好",
+        "impact": "N/A",
+        "solution": "续接 flash-kb-ingestion 原型输出"
+      }
+    }
+  ],
+  "problems": [
+    {
+      "title": "WorkBuddy 锁屏失败 3 次重试 + Computer Use 远程点击无解",
+      "severity": "P0",
+      "real": "✓ 真问题",
+      "evidence": "pm-for-claude 09-16 cron response 「3 次锁屏重试全部失败」 + fei 09-13 first_user 提问「锁屏下如何远程点击」。",
+      "impact": "WorkBuddy 每日积分 cron 被预案终止，fei 三日未领到积分；远程输入未解决前所有需要人在场点击的场景都受限。",
+      "solution": "(1) WorkBuddy 加入开机自动启动 + 锁屏后提醒输入密码 fallback；(2) Computer Use 探索 VNC / Wake-on-LAN / SSH 远程输入方案。"
+    },
+    {
+      "title": "pm-2 cron 200 / 204 = 98% 严重迫在 sqlite_count",
+      "severity": "P1",
+      "real": "✓ 真问题（计数误导）",
+      "evidence": "pm-2 09-13 到 09-20 总记录 204 会话，其中 200 为 cron 会话，真实 substantive 仅 4 个，实际周比「244 sessions 」不具可比性。",
+      "impact": "周报总数调用者看不到真实项目进度；如未列 substantive 分开会与上周 36 substantive 产生误差。",
+      "solution": "data.json 已用 substantive_sessions=16 作为总数参考；如未来 pm-2 cron 持续超过阈值考虑阈值警告。"
+    },
+    {
+      "title": "filesystem scan 连续 3 周 0 命中",
+      "severity": "P2",
+      "real": "✗ dead weight，不是问题",
+      "evidence": "sessions/*.jsonl 是 4 月份老归档，新会话全部走 SQLite；连续 3 周 fs=0。",
+      "impact": "N/A",
+      "solution": "继续保留 filesystem scan 作为兑底（少于 1s 代价）。"
+    }
+  ],
+  "new_skills": {
+    "total_new": 12,
+    "total_patched": 0,
+    "bulk_events": [
+      {
+        "date": "2026-09-13",
+        "profile": "my-pm",
+        "skills": [
+          "restricted-egress-research",
+          "communication-conventions",
+          "weekly-report",
+          "agent-status-summary"
+        ],
+        "purpose": "🚀 周报生产线 + PM 协作规范 + 出海网络"
+      },
+      {
+        "date": "2026-09-15",
+        "profile": "web-ui-designer",
+        "skills": [
+          "mcp",
+          "chrome-devtools"
+        ],
+        "purpose": "🌐 Chrome DevTools MCP UI 验证"
+      },
+      {
+        "date": "2026-09-16",
+        "profile": "pm-for-claude",
+        "skills": [
+          "native-app-automation",
+          "session-replay-automation"
+        ],
+        "purpose": "📱 本地 App 自动化 + 会话回放"
+      },
+      {
+        "date": "2026-09-17",
+        "profile": "pm-2",
+        "skills": [
+          "feihao-health-research",
+          "health-vault"
+        ],
+        "purpose": "🏥 健康档案 vault + 身体参数抽取"
+      },
+      {
+        "date": "2026-09-19",
+        "profile": "my-pm",
+        "skills": [
+          "github-project-recon",
+          "disk-bloat-rootcause"
+        ],
+        "purpose": "🔗 GitHub 调研 + 磁盘诊断"
+      }
+    ],
+    "all_skills_by_category": {
+      "🔊 Sandbox 出海 + 网络与沙盒调研": [
+        {
+          "skill": "restricted-egress-research",
+          "profile": "my-pm",
+          "mtime": "2026-09-13"
+        }
+      ],
+      "📣 PM 协作规范 + 周报生产线": [
+        {
+          "skill": "communication-conventions",
+          "profile": "my-pm",
+          "mtime": "2026-09-13"
+        },
+        {
+          "skill": "weekly-report",
+          "profile": "my-pm",
+          "mtime": "2026-09-13"
+        },
+        {
+          "skill": "agent-status-summary",
+          "profile": "my-pm",
+          "mtime": "2026-09-13"
+        }
+      ],
+      "🔗 GitHub 项目调研与资源监控": [
+        {
+          "skill": "github-project-recon",
+          "profile": "my-pm",
+          "mtime": "2026-09-19"
+        }
+      ],
+      "💾 磁盘与资源问题诊断": [
+        {
+          "skill": "disk-bloat-rootcause",
+          "profile": "my-pm",
+          "mtime": "2026-09-19"
+        }
+      ],
+      "🌐 Chrome DevTools / MCP 集成": [
+        {
+          "skill": "mcp",
+          "profile": "web-ui-designer",
+          "mtime": "2026-09-15"
+        },
+        {
+          "skill": "chrome-devtools",
+          "profile": "web-ui-designer",
+          "mtime": "2026-09-15"
+        }
+      ],
+      "📱 本地 App 自动化 + 会话回放": [
+        {
+          "skill": "native-app-automation",
+          "profile": "pm-for-claude",
+          "mtime": "2026-09-16"
+        },
+        {
+          "skill": "session-replay-automation",
+          "profile": "pm-for-claude",
+          "mtime": "2026-09-16"
+        }
+      ],
+      "🏥 健康 / 医疗档案与身体参数抽取": [
+        {
+          "skill": "feihao-health-research",
+          "profile": "pm-2",
+          "mtime": "2026-09-17"
+        },
+        {
+          "skill": "health-vault",
+          "profile": "pm-2",
+          "mtime": "2026-09-17"
+        }
+      ]
+    },
+    "by_profile": {
+      "my-pm": [
+        "restricted-egress-research",
+        "communication-conventions",
+        "weekly-report",
+        "agent-status-summary",
+        "github-project-recon",
+        "disk-bloat-rootcause"
+      ],
+      "web-ui-designer": [
+        "mcp",
+        "chrome-devtools"
+      ],
+      "pm-for-claude": [
+        "native-app-automation",
+        "session-replay-automation"
+      ],
+      "pm-2": [
+        "feihao-health-research",
+        "health-vault"
+      ]
+    }
+  },
+  "hot_topics": [
+    "🚨 WorkBuddy 锁屏 3 次重试失败，fei 三日未领积分——Computer Use 远程点击方案（VNC / WoL）该推进了？",
+    "📾 pm-2 cron 200 会话超过阈值——是否需要阈值警告 + 周期化 substantive 计数作为主指标？",
+    "🏥 健康档案 vault 进入周期化运行——PDF / 截图 / 健身器多路径统一接入 docling + vision API 是否推进？",
+    "🚀 12 个新 skill其中 4 个走周报生产线（weekly-report / agent-status-summary / communication-conventions）——这是周报 cron 能够稳定输出的底层基础。"
+  ]
+}

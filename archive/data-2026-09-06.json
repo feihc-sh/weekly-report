@@ -1,0 +1,438 @@
+{
+  "meta": {
+    "title": "Hermes 团队周报",
+    "date_range": "2026-08-31 → 2026-09-06",
+    "generated_at": "2026-09-06",
+    "owner": "fei",
+    "summary": {
+      "total_sessions": 197,
+      "substantive_sessions": 21,
+      "profiles_active": 5,
+      "real_projects": 9,
+      "rolling_projects": 2,
+      "real_problems": 5,
+      "new_skills_count": 18
+    }
+  },
+  "overview": [
+    {
+      "profile": "code-agent",
+      "sessions": 1,
+      "substantive": 1,
+      "filesystem": 2,
+      "status": "active"
+    },
+    {
+      "profile": "data-agent",
+      "sessions": 0,
+      "substantive": 0,
+      "filesystem": 0,
+      "status": "idle"
+    },
+    {
+      "profile": "my-pm",
+      "sessions": 4,
+      "substantive": 2,
+      "filesystem": 2,
+      "status": "active"
+    },
+    {
+      "profile": "pm-2",
+      "sessions": 167,
+      "substantive": 8,
+      "filesystem": 8,
+      "status": "active"
+    },
+    {
+      "profile": "pm-for-claude",
+      "sessions": 9,
+      "substantive": 3,
+      "filesystem": 1,
+      "status": "active"
+    },
+    {
+      "profile": "qual-agent",
+      "sessions": 0,
+      "substantive": 0,
+      "filesystem": 0,
+      "status": "idle"
+    },
+    {
+      "profile": "research-agent",
+      "sessions": 16,
+      "substantive": 7,
+      "filesystem": 0,
+      "status": "active"
+    },
+    {
+      "profile": "web-ui-designer",
+      "sessions": 0,
+      "substantive": 0,
+      "filesystem": 0,
+      "status": "idle"
+    },
+    {
+      "profile": "writing-agent",
+      "sessions": 0,
+      "substantive": 0,
+      "filesystem": 0,
+      "status": "idle"
+    }
+  ],
+  "real_projects": [
+    {
+      "name": "Firecrawl account credentials 记录",
+      "owner_profile": "pm-2",
+      "session_count": 1,
+      "phase": "🛠 Implementation",
+      "active": "active",
+      "progress": "把 firecrawl 注册的账号密码写到 .private 下的 md 文件",
+      "problem": {
+        "title": "firecrawl 账号凭证未规范化",
+        "real": "✓ 真问题",
+        "evidence": "fei 在 09-05 session 明确要求 '注册的账号密码写在 private 文件夹下的新的 md 文件里去'",
+        "impact": "账号凭证散落在 session 历史里，下次用时找不到",
+        "solution": "(1) 确认 .private/firecrawl.md 已建; (2) 把账号密码脱敏写进去; (3) skill 化复用流程"
+      }
+    },
+    {
+      "name": "Kioxia XLFlash + NVIDIA BlueField 联合调研",
+      "owner_profile": "research-agent",
+      "session_count": 1,
+      "phase": "🔬 Discovery",
+      "active": "active",
+      "progress": "调研 Kioxia XLFlash SSD 100M IOPS 性能场景 + 是否适配 NVIDIA BlueField DPU 高 IOPS 读需求",
+      "problem": {
+        "title": "需求场景未明确",
+        "real": "✗ 不是真问题 (调研阶段)",
+        "evidence": "first_user 在问 '是否需要这样子高 IOPS 的读', 还没收敛到具体 use case",
+        "impact": "暂无 — 调研阶段可以宽口径",
+        "solution": "继续收口到 1-2 个具体 use case (e.g. KV cache / 数据预处理)"
+      }
+    },
+    {
+      "name": "Awesome MCP Servers 选型",
+      "owner_profile": "research-agent",
+      "session_count": 1,
+      "phase": "🔬 Discovery",
+      "active": "stalled",
+      "progress": "浏览 punkpeye/awesome-mcp-servers 仓库，过滤可能用到的 MCP server (没下载)",
+      "problem": {
+        "title": "选型没收敛",
+        "real": "✓ 真问题 (但低优先)",
+        "evidence": "09-05 14:41 first_user '先不要下到本地' — 浏览阶段, 没产出短名单",
+        "impact": "MCP 能力未增量",
+        "solution": "(1) 跑一次 awesome-mcp-servers 短名单 (按 Hermes 用得上过滤); (2) 挑 1-2 个试用"
+      }
+    },
+    {
+      "name": "30 分钟燃脂运动排名调研",
+      "owner_profile": "pm-2",
+      "session_count": 3,
+      "phase": "✅ Implemented",
+      "active": "rolling",
+      "progress": "fei 两次 ask (09-04 07:01 + 08:20) — 跑了 Harvard/Mayo/ACSM/NHS 抓取，给出跑步机爬坡 (4x4 改良版) + 减重研究 (71 人肥胖受试者 24 周 -10 斤) 双重输出",
+      "problem": {
+        "title": "无",
+        "real": "✗ 不是问题",
+        "evidence": "2 个 session 完成调研, 输出结构化方案",
+        "impact": "—",
+        "solution": "—"
+      }
+    },
+    {
+      "name": "Nars 大白粉饼 干皮/油皮适配",
+      "owner_profile": "pm-2",
+      "session_count": 1,
+      "phase": "✅ Implemented",
+      "active": "active",
+      "progress": "09-05 22:51 fei 问 Nars 大白粉饼干皮/油皮哪个更好用 — 一次性 quick research",
+      "problem": {
+        "title": "无",
+        "real": "✗ 不是问题",
+        "evidence": "一次会话 quick lookup",
+        "impact": "—",
+        "solution": "—"
+      }
+    },
+    {
+      "name": "kiddo-scoreboard-nightly-todo cron Feishu 投递修复",
+      "owner_profile": "pm-2",
+      "session_count": 2,
+      "phase": "🛠 Implementation",
+      "active": "stalled",
+      "progress": "09-01 00:25 pm-2 fix cron d100dbff4107 — 投递到错的 chat, 改 chat_id",
+      "problem": {
+        "title": "投递通道未确认已修",
+        "real": "✓ 真问题",
+        "evidence": "09-01 fix session 写了变更, 但 09-04 pm-for-claude session 提到 '暑假作业 disable' 暗示 cron 可能在跑但通道仍有问题",
+        "impact": "kiddo nightly todo 推不到 fei",
+        "solution": "(1) `hermes cron show kiddo-scoreboard-nightly-todo` 看当前 chat_id; (2) 跑一次 `hermes cron trigger` 验证推送; (3) 看 fei 飞书是否真的收到"
+      }
+    },
+    {
+      "name": "Codex 做游戏的 skill 排行榜 (小红书)",
+      "owner_profile": "pm-for-claude",
+      "session_count": 1,
+      "phase": "🔬 Discovery",
+      "active": "active",
+      "progress": "09-05 pm-for-claude 抓 https://xhslink.cn/o/8jqdl6JNxQ6 小红书 'codex 做游戏的 skill 排行榜' 笔记",
+      "problem": {
+        "title": "无",
+        "real": "✗ 不是问题",
+        "evidence": "一次性调研采集",
+        "impact": "—",
+        "solution": "—"
+      }
+    },
+    {
+      "name": "新股申购 cron fail (08-31)",
+      "owner_profile": "research-agent",
+      "session_count": 1,
+      "phase": "🪦 Closed",
+      "active": "closed",
+      "progress": "08-31 20:45 research-agent session 报 '新股 cron fail 了' — 上周已知问题 (08-25 weekly-report 也提过 pandas ModuleNotFoundError)",
+      "problem": {
+        "title": "pandas ModuleNotFoundError 持续",
+        "real": "✓ 真问题 (但跨周)",
+        "evidence": "08-25 weekly-report 已记 + 08-31 仍 fail, 没看到 fix commit",
+        "impact": "新股申购 cron 周五化失效, fei 漏通知",
+        "solution": "(1) `pip install pandas` 到 research-agent venv; (2) 重跑 cron 验证; (3) 写进 cron-management skill SOP"
+      }
+    },
+    {
+      "name": ".private GLM ZAI Key 查找",
+      "owner_profile": "my-pm",
+      "session_count": 1,
+      "phase": "✅ Implemented",
+      "active": "rolling",
+      "progress": "09-04 08:49 my-pm '找一下 .private 文件下是不是有个 glm zai key'",
+      "problem": {
+        "title": "无",
+        "real": "✗ 不是问题",
+        "evidence": "quick lookup 完成",
+        "impact": "—",
+        "solution": "—"
+      }
+    }
+  ],
+  "rolling_projects": [
+    {
+      "name": "微信公众号文章归档 (3 篇)",
+      "owner_profile": "research-agent",
+      "session_count": 3,
+      "phase": "🔁 Rolling",
+      "active": "rolling",
+      "progress": "本周归档 3 篇: 09-03 CZG7heTYHSlSTkZjUDR27Q + 09-02 lPKgMCddVTloS9fH5JMkow (Micron HBM) + 09-01 健身 vault (小宇宙)",
+      "problem": {
+        "title": "无",
+        "real": "✗ 不是问题",
+        "evidence": "归档流程顺畅, 3 篇 3 天",
+        "impact": "—",
+        "solution": "—"
+      }
+    },
+    {
+      "name": "weekly-report (本 cron 自身)",
+      "owner_profile": "my-pm",
+      "session_count": 1,
+      "phase": "🔁 Rolling",
+      "active": "active",
+      "progress": "本周 cron 已触发 + 即将完成",
+      "problem": {
+        "title": "thin week — substantive 仅 21 个",
+        "real": "✓ 真问题 (结构性)",
+        "evidence": "197 total / 21 substantive (-57% vs 上周 49)",
+        "impact": "周报项目密度低",
+        "solution": "— (薄周正常, 不强求)"
+      }
+    }
+  ],
+  "problems": [
+    {
+      "project": "Firecrawl account credentials 记录",
+      "title": "firecrawl 账号凭证未规范化",
+      "real": "✓ 真问题",
+      "evidence": "fei 在 09-05 session 明确要求 '注册的账号密码写在 private 文件夹下的新的 md 文件里去'",
+      "impact": "账号凭证散落在 session 历史里，下次用时找不到",
+      "solution": "(1) 确认 .private/firecrawl.md 已建; (2) 把账号密码脱敏写进去; (3) skill 化复用流程"
+    },
+    {
+      "project": "Awesome MCP Servers 选型",
+      "title": "选型没收敛",
+      "real": "✓ 真问题 (但低优先)",
+      "evidence": "09-05 14:41 first_user '先不要下到本地' — 浏览阶段, 没产出短名单",
+      "impact": "MCP 能力未增量",
+      "solution": "(1) 跑一次 awesome-mcp-servers 短名单 (按 Hermes 用得上过滤); (2) 挑 1-2 个试用"
+    },
+    {
+      "project": "kiddo-scoreboard-nightly-todo cron Feishu 投递修复",
+      "title": "投递通道未确认已修",
+      "real": "✓ 真问题",
+      "evidence": "09-01 fix session 写了变更, 但 09-04 pm-for-claude session 提到 '暑假作业 disable' 暗示 cron 可能在跑但通道仍有问题",
+      "impact": "kiddo nightly todo 推不到 fei",
+      "solution": "(1) `hermes cron show kiddo-scoreboard-nightly-todo` 看当前 chat_id; (2) 跑一次 `hermes cron trigger` 验证推送; (3) 看 fei 飞书是否真的收到"
+    },
+    {
+      "project": "新股申购 cron fail (08-31)",
+      "title": "pandas ModuleNotFoundError 持续",
+      "real": "✓ 真问题 (但跨周)",
+      "evidence": "08-25 weekly-report 已记 + 08-31 仍 fail, 没看到 fix commit",
+      "impact": "新股申购 cron 周五化失效, fei 漏通知",
+      "solution": "(1) `pip install pandas` 到 research-agent venv; (2) 重跑 cron 验证; (3) 写进 cron-management skill SOP"
+    },
+    {
+      "project": "weekly-report (本 cron 自身)",
+      "title": "thin week — substantive 仅 21 个",
+      "real": "✓ 真问题 (结构性)",
+      "evidence": "197 total / 21 substantive (-57% vs 上周 49)",
+      "impact": "周报项目密度低",
+      "solution": "— (薄周正常, 不强求)"
+    }
+  ],
+  "new_skills": {
+    "total_new": 18,
+    "total_patched": 0,
+    "bulk_events": [
+      {
+        "date": "2026-09-05",
+        "profile": "pm-for-claude",
+        "skills": [
+          "pm-data-fabrication-pitfall",
+          "hermes-update-reload",
+          "minimax-image-to-video"
+        ]
+      },
+      {
+        "date": "2026-09-05",
+        "profile": "research-agent",
+        "skills": [
+          "research",
+          "mcp-server-curation",
+          "minimax-image-to-video"
+        ]
+      }
+    ],
+    "all_skills": [
+      "minimax-image-to-video",
+      "minimax-image-to-video",
+      "macos-process-management",
+      "minimax-image-to-video",
+      "cronjob-management",
+      "health-vault",
+      "minimax-image-to-video",
+      "pm-tunnel-verify-checklist",
+      "pm-data-fabrication-pitfall",
+      "hermes-update-reload",
+      "minimax-image-to-video",
+      "minimax-image-to-video",
+      "research",
+      "mcp-server-curation",
+      "minimax-image-to-video",
+      "minimax-image-to-video",
+      "minimax-image-to-video",
+      "minimax-image-to-video"
+    ],
+    "by_profile": {
+      "code-agent": [
+        {
+          "skill": "minimax-image-to-video",
+          "mtime": "2026-09-05"
+        }
+      ],
+      "data-agent": [
+        {
+          "skill": "minimax-image-to-video",
+          "mtime": "2026-09-05"
+        }
+      ],
+      "my-pm": [
+        {
+          "skill": "macos-process-management",
+          "mtime": "2026-09-02"
+        },
+        {
+          "skill": "minimax-image-to-video",
+          "mtime": "2026-09-05"
+        }
+      ],
+      "pm-2": [
+        {
+          "skill": "cronjob-management",
+          "mtime": "2026-09-01"
+        },
+        {
+          "skill": "health-vault",
+          "mtime": "2026-09-05"
+        },
+        {
+          "skill": "minimax-image-to-video",
+          "mtime": "2026-09-05"
+        }
+      ],
+      "pm-for-claude": [
+        {
+          "skill": "pm-tunnel-verify-checklist",
+          "mtime": "2026-09-04"
+        },
+        {
+          "skill": "pm-data-fabrication-pitfall",
+          "mtime": "2026-09-05"
+        },
+        {
+          "skill": "hermes-update-reload",
+          "mtime": "2026-09-05"
+        },
+        {
+          "skill": "minimax-image-to-video",
+          "mtime": "2026-09-05"
+        }
+      ],
+      "qual-agent": [
+        {
+          "skill": "minimax-image-to-video",
+          "mtime": "2026-09-05"
+        }
+      ],
+      "research-agent": [
+        {
+          "skill": "research",
+          "mtime": "2026-09-05"
+        },
+        {
+          "skill": "mcp-server-curation",
+          "mtime": "2026-09-05"
+        },
+        {
+          "skill": "minimax-image-to-video",
+          "mtime": "2026-09-05"
+        }
+      ],
+      "web-ui-designer": [
+        {
+          "skill": "minimax-image-to-video",
+          "mtime": "2026-09-05"
+        }
+      ],
+      "writing-agent": [
+        {
+          "skill": "minimax-image-to-video",
+          "mtime": "2026-09-05"
+        }
+      ],
+      "_default_shared": [
+        {
+          "skill": "minimax-image-to-video",
+          "mtime": "2026-09-05"
+        }
+      ]
+    }
+  },
+  "hot_topics": [
+    "thin week — 197 total / 21 substantive (-57% vs 上周 49), pm-2 cron 167 占 85% 噪声",
+    "新股申购 cron pandas ModuleNotFoundError 仍未修 (跨周 2 周)",
+    "kiddo-scoreboard cron 投递通道 — 09-01 pm-2 fix 后未明确 verify",
+    "8 真实项目分布在 5 个 profile — project density 健康",
+    "18 新 skill — 2 个小批量 bulk (pm-for-claude + research-agent 各 3)"
+  ]
+}

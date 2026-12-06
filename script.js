@@ -2,9 +2,77 @@
 // Loads data.json, renders 6 sections. Vanilla JS, no deps.
 
 async function loadData() {
+  // ?week=<end-date> → load that week's archive snapshot; any failure → fall back to latest
+  const params = new URLSearchParams(location.search);
+  const week = params.get('week');
+  if (week) {
+    try {
+      const res = await fetch(`archive/data-${week}.json`, { cache: 'no-store' });
+      if (res.ok) return res.json();
+      console.warn(`archive for ${week} not found (HTTP ${res.status}), falling back to latest`);
+    } catch (e) {
+      console.warn('archive fetch failed, falling back to latest:', e);
+    }
+  }
   const res = await fetch('data.json', { cache: 'no-store' });
   if (!res.ok) throw new Error(`data.json fetch failed: ${res.status}`);
   return res.json();
+}
+
+// ===== Archive week navigation (2026-12-06: 历史周报可查) =====
+// URL: ?week=2026-12-06 → load archive/data-<week>.json instead of data.json
+const ARCHIVE_INDEX_URL = 'archive/index.json';
+
+async function initWeekNav(currentEnd) {
+  const sel = document.getElementById('week-select');
+  const banner = document.getElementById('archive-banner');
+  let weeks = [];
+  try {
+    const res = await fetch(ARCHIVE_INDEX_URL, { cache: 'no-store' });
+    if (res.ok) weeks = await res.json();
+  } catch (e) { /* archive not available — leave selector empty */ }
+  if (!Array.isArray(weeks) || weeks.length === 0) { sel.closest('.week-nav').style.display = 'none'; return; }
+
+  const params = new URLSearchParams(location.search);
+  const asked = params.get('week');
+
+  for (const w of weeks) {
+    const opt = document.createElement('option');
+    opt.value = w.end;
+    opt.textContent = w.range;
+    sel.appendChild(opt);
+  }
+
+  // isArchive = asked week differs from the LATEST week (weeks[0]), not the loaded data
+  const latestEnd = weeks[0] && weeks[0].end;
+  const actuallyLoadedAsked = asked && currentEnd && asked === currentEnd;
+  const isArchive = actuallyLoadedAsked && latestEnd && asked !== latestEnd;
+  if (asked) {
+    const known = weeks.find(w => w.end === asked);
+    if (known && actuallyLoadedAsked) sel.value = asked;
+    if (!actuallyLoadedAsked) {
+      // archive fetch failed in loadData → fell back to latest; tell the truth
+      banner.innerHTML = '';
+      banner.appendChild(el('div', { class: 'archive-banner-inner' }, [
+        el('span', { text: `⚠️ 找不到 ${asked} 这一周的归档 — 已回退显示最新周` }),
+        el('a', { class: 'back-latest', href: location.pathname, text: '清除参数 →' }),
+      ]));
+      banner.style.display = 'block';
+    } else if (isArchive) {
+      banner.innerHTML = '';
+      banner.appendChild(el('div', { class: 'archive-banner-inner' }, [
+        el('span', { text: `🗂 历史归档 — 你正在看 ${known ? known.range : asked} 这一周（非最新）` }),
+        el('a', { class: 'back-latest', href: location.pathname, text: '回到最新周 →' }),
+      ]));
+      banner.style.display = 'block';
+    }
+  }
+
+  sel.addEventListener('change', () => {
+    const v = sel.value;
+    const latest = weeks[0] && weeks[0].end;
+    location.href = (v === latest) ? location.pathname : `${location.pathname}?week=${v}`;
+  });
 }
 
 function el(tag, attrs = {}, children = []) {
@@ -183,7 +251,12 @@ function renderHotTopics(items) {
 (async function main() {
   try {
     const data = await loadData();
-    if (data.meta) renderMeta(data.meta);
+    if (data.meta) {
+      renderMeta(data.meta);
+      // week nav needs currentEnd from meta.date_range (non-blocking)
+      const m = (data.meta.date_range || '').match(/(\d{4}-\d{2}-\d{2})\s*$/);
+      initWeekNav(m ? m[1] : null).catch(e => console.warn('week-nav init failed:', e));
+    }
     if (Array.isArray(data.overview)) renderOverview(data.overview);
     if (Array.isArray(data.real_projects)) renderRealProjects(data.real_projects);
     if (Array.isArray(data.rolling_projects)) renderRolling(data.rolling_projects);
