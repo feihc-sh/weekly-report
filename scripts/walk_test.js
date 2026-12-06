@@ -98,7 +98,7 @@ chk(ovRows === data.overview.length, `overview rows ${ovRows} != data ${data.ove
 });
 
 // problems
-['priority','project','issue','solution','time'].forEach(f => {
+['priority','project','profile','issue','solution','time'].forEach(f => {
   data.problems.forEach((p, i) =>
     chk(p[f] !== undefined && String(p[f]).trim() !== '', `problems[${i}].${f} empty`));
 });

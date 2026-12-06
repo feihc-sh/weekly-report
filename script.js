@@ -38,12 +38,18 @@ function renderMeta(meta) {
   document.getElementById('meta-summary').textContent = parts.join(' · ');
 }
 
+// Profile tag helper (2026-12-06: fei 要求每个 item 显示所属 profile)
+function ptag(profile) {
+  if (!profile) return null;
+  return el('span', { class: `ptag ${String(profile).trim()}`, text: `@${profile}` });
+}
+
 function renderOverview(rows) {
   const tbody = document.querySelector('#overview-table tbody');
   tbody.innerHTML = '';
   for (const r of rows) {
     tbody.appendChild(el('tr', {}, [
-      el('td', { text: r.profile, class: 'mono' }),
+      el('td', {}, [ptag(r.profile)]),
       el('td', { text: String(r.sessions), class: 'num' }),
       el('td', { text: r.focus }),
     ]));
@@ -60,6 +66,7 @@ function renderRealProjects(projects) {
         el('span', { text: p.phase_emoji || '📌' }),
         el('span', { text: p.name }),
         el('span', { class: `badge ${p.active_status}`, text: p.active_status }),
+        ptag(p.owner_profile),
       ]),
       el('div', { class: 'card-desc', text: p.description }),
       el('div', { class: 'card-row' }, [
@@ -97,6 +104,7 @@ function renderRolling(projects) {
         el('span', { text: '🔁' }),
         el('span', { text: p.name }),
         el('span', { class: `badge ${p.active_status}`, text: p.active_status }),
+        ptag(p.owner_profile),
       ]),
       el('div', { class: 'card-row' }, [
         el('span', { class: 'label', text: '进展' }),
@@ -124,6 +132,7 @@ function renderProblems(rows) {
     tbody.appendChild(el('tr', {}, [
       el('td', {}, [el('span', { class: `prio ${cls}`, text: r.priority })]),
       el('td', { text: r.project, class: 'mono' }),
+      el('td', {}, [ptag(r.profile || r.owner_profile)]),
       el('td', { text: r.issue }),
       el('td', { text: r.solution }),
       el('td', { text: r.time, class: 'mono' }),

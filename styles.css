@@ -249,6 +249,33 @@ td.num, th.num { text-align: right; font-family: var(--mono); }
 .prio.p2 { background: rgba(16,185,129,0.15); color: var(--p2); }
 .prio.p3 { background: rgba(107,114,128,0.15); color: var(--p3); }
 
+/* ===== Profile Tags ===== */
+.ptag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ptag::before {
+  content: "👤";
+  margin-right: 4px;
+  font-size: 9px;
+}
+
+.ptag.my-pm { background: rgba(99,102,241,0.18); color: #818cf8; }
+.ptag.pm-2 { background: rgba(16,185,129,0.18); color: #34d399; }
+.ptag.pm-for-claude { background: rgba(245,158,11,0.18); color: #fbbf24; }
+.ptag.research-agent { background: rgba(236,72,153,0.18); color: #f472b6; }
+.ptag.profiles { background: rgba(59,130,246,0.15); color: #60a5fa; }
+.ptag.writing-agent { background: rgba(139,92,246,0.18); color: #a78bfa; }
+.ptag.data-agent { background: rgba(20,184,166,0.18); color: #2dd4bf; }
+
 /* ===== Hot Topics ===== */
 .hot-topics {
   list-style: none;

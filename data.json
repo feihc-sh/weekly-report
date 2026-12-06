@@ -232,70 +232,80 @@
       "project": "backup-hermes-weekly-baidu 周备份",
       "issue": "连续第 8 周失败（10-17 / 10-24 / 10-31 / 11-07 / 11-14 / 11-21 / 11-28 / 12-05）。12-05 log 实锤同一行：backup-hermes-weekly-baidu.sh: line 76: /Users/tidusmaomao/.hermes/hermes-agent/venv/bin/python /Users/tidusmaomao/.hermes/profiles/pm-2/scripts/bypy_direct.py -s 419430400: No such file or directory。根因已完全坐实：line 47 把 BYPY 定义成一个含空格的整体变量，line 76 再用 \"$BYPY\" 展开成一个文件名 → bypy 压根没启动；日志里 'bypy token may have expired' 是脚本写死的误导性提示，跟 token 无关。本周本地归档涨到 667253896B（667MB），云端仍是 0 份，且 retention 4 已在本轮删掉 11-07 那份 —— 现在只剩 11-14 / 11-21 / 11-28 / 12-05 四份，全部未上传。",
       "solution": "(1) 改 line 47 为 BYPY_PY=\"/Users/tidusmaomao/.hermes/hermes-agent/venv/bin/python\" 和 BYPY_SCRIPT=\"/Users/tidusmaomao/.hermes/profiles/pm-2/scripts/bypy_direct.py\"，line 76 改成 \"$BYPY_PY\" \"$BYPY_SCRIPT\" -s 419430400 upload ...；(2) 改完手动跑一次脚本确认输出 upload_ok=1；(3) 日志里 'token may have expired' 改成打印真实 exit code + stderr；(4) 修好后删 cron/todo/backup-hermes-weekly-baidu.md。",
-      "time": "2026-12-06"
+      "time": "2026-12-06",
+      "profile": "pm-2"
     },
     {
       "priority": "P1",
       "project": "KB Review Board 文字批注",
       "issue": "fei 12-01 23:50 反馈「kb dashboard 我好像不能基于文字内容做批注」，当轮结论写的是「误报，无需处理」，但那轮实际在审 WindowServer CPU 告警，跟批注功能毫无关系 —— 也就是说这条诉求没被验证过就结案了。旁证：看板 822 篇笔记、707 篇未消化、已批注 0 篇，「已批注 0 篇」本身就不正常。",
       "solution": "(1) 请 fei 复现一次（打开笔记 → 选中一段文字 → 看批注按钮是否出现）并给截图；(2) 若确认「必须选中文本才出按钮」是设计，就把它写进 knowowl-kb-dashboard skill 的批注契约；(3) 若确认按钮根本不出现，排查前端事件绑定。",
-      "time": "2026-12-06"
+      "time": "2026-12-06",
+      "profile": "profiles"
     },
     {
       "priority": "P1",
       "project": "kb-review-curiosity 延伸队列 cron 空转",
       "issue": "my-pm 的 kb-review-curiosity（0d44464c009a，每 120 分钟）本周跑了 76 次，占 my-pm 89 个会话的 85%，而 12-06 06:43 最新一次返回的是 QUEUE-EMPTY —— 意味着大部分运行都在空队列上空转消耗 agent。",
       "solution": "(1) 改成 no_agent 脚本模式：先读 board.json，有 pending 才唤醒 agent，没有就 exit 0；(2) 或者间隔从 120 分钟拉到 6 小时（延伸搜索不是实时需求）；(3) 队列真被塞满时再临时切回 agent 模式。",
-      "time": "2026-12-06"
+      "time": "2026-12-06",
+      "profile": "my-pm"
     },
     {
       "priority": "P1",
       "project": "cron skill 裸名解析静默跳过（第 6 周未修）",
       "issue": "my-pm 的 PM Memory Weekly Cleanup（665164abcb5f）jobs.json 里 skills 写了 ['pm-memory-management','hermes-agent']，但 hermes-agent 实际只在 my-pm/skills/autonomous-ai-agents/hermes-agent/ 嵌套目录，cron 的 skills 列表按裸名解析不递归找 category → 每次跑都提示 skipped。12-06 本周唯一一条 skipped session 就是它（cron_665164abcb5f_20261130_030056），而该 job 的 last_error 仍是 null —— 静默跳过对 cron 状态完全不可见，只能从 session first_user 里 grep。",
       "solution": "(1) 在 my-pm/skills/ 顶层建软链指向 autonomous-ai-agents/hermes-agent/；(2) 或把 job 的 skills 改成带 category 前缀的全名；(3) 修完从 first_user grep 'could not be found and were skipped' 确认归零。",
-      "time": "2026-12-06"
+      "time": "2026-12-06",
+      "profile": "my-pm"
     },
     {
       "priority": "P1",
       "project": "research-agent 三个 cron 处于 error / 未跑状态",
       "issue": "a4e3097afa3e（KIOXIA CM10 上线监控）和 3193bf1da1e4（Bella 中章书单新文）last_status=error，报 'Skipped to prevent unintended spend: global in...' —— prompt 里有花钱动作被安全策略拦下；075be4d10e10（卫生棉条好价监控）last_status=error 且已 enabled=False。另有 672685be7ddb（CM10 12 月底全网复查）和 45d99fb3e584（Gen6 全市场跟踪）两个 once 型任务 last_status=None、从未跑过。",
       "solution": "(1) a4e3097 / 3193bf1 的 prompt 改成只读不花钱（或者直接 disabled，等 fei 点头再开）；(2) 672685be7ddb 和 45d99fb3e584 是 12 月要跑的一次性任务，提前确认 run_at 时间点；(3) 三个 error 别一直挂着，每周周报都点名一次。",
-      "time": "2026-12-06"
+      "time": "2026-12-06",
+      "profile": "research-agent"
     },
     {
       "priority": "P2",
       "project": "kiddo-scoreboard 工作区长期脏",
       "issue": "仓库里堆着 11 个未跟踪的 nightly Playwright config（playwright.nightly-1107~1128.config.ts）+ HANDOVER-fighter-v2.main.bak + HANDOVER-tower-defense-2026-07-14.md + docs/VOCAB_DESIGN.md + kid-play-fighter.mjs，git status 长期不干净。好消息是本周 HEAD 每天都在动（HEAD fbc686a），上周报的「HEAD 停在 11-15」没有复现。",
       "solution": "(1) 在 kiddo-scoreboard-ops skill 里加 nightly cron 后置清理：删掉 7 天前的 playwright.nightly-*.config.ts；(2) HANDOVER 备份和 VOCAB_DESIGN.md 归位到 docs/ 或加 .gitignore；(3) 保持每晚 commit，别让 nightly 改动隔夜。",
-      "time": "2026-12-06"
+      "time": "2026-12-06",
+      "profile": "pm-2"
     },
     {
       "priority": "P2",
       "project": "BIS 调研 HTML 报告落地断链",
       "issue": "12-04 09:34 那轮的 last_assistant 明确写「内容已备齐，但文件尚未写入」—— 源报告 616 行读完了、参考模板 CSS/JS 也读完了，但会话在写文件前就结束了。kb-review-board 上的 bis-export-controls-a-share.html 是 09:48 另一个 session 补的。A 股敞口线那轮也诚实标注了「Federal Register API 两次被审批超时拦截，2026-11-25 Entity List 原文未能直接核验」。",
       "solution": "(1) 2026-11-25 Entity List 原文改用 curl 单独落盘再解析，不依赖被审批拦掉的 API 批量调用；(2) HTML 报告改成两段式：先写文件、确认写入后再宣告完成；(3) 「未核验」清单单列成一节当下轮待办。",
-      "time": "2026-12-06"
+      "time": "2026-12-06",
+      "profile": "profiles"
     },
     {
       "priority": "P2",
       "project": "小红书 CLI 通道风控封禁",
       "issue": "12-04 pm-2 反馈 xhs CLI 搜约 10 次 + 4 次 read 后触发验证码封禁，被封的是 CLI 逆向通道而不是 CloakBrowser；当晚挂了 01:55 自动重试 job fe6af686a8a8，但该 job 状态是 disabled 且只跑了一次。12-05 换 CloakChrome 后才把 16 所外籍学校学费查全。",
       "solution": "(1) xhs-login-recovery skill 已沉淀 SMS 登录恢复 + 解封 cron 编排，本周已落地 pm-2；(2) 把风控阈值写进 xhs-browser skill（连续 10 次搜索 + 4 次 read 就换通道）；(3) 选校调研类任务默认走 CloakChrome，CLI 只当轻量查询。",
-      "time": "2026-12-06"
+      "time": "2026-12-06",
+      "profile": "pm-2"
     },
     {
       "priority": "P3",
       "project": "kiddo-scoreboard PM 行动项（遗留）",
       "issue": "kiddo 属于 fei 的个人项目，PM 不主动跟踪（fei 2026-06-14 明确「scoreboard 不是你的工作范围」）。本周 Fighter V2 的 P1-5/P1-7 推进由 pm-for-claude + code-agent 自行完成，PM 未开 issue、未提 PR。",
       "solution": "不主动处理；等 fei specific request 展开时再按 3×3 格式跟进。",
-      "time": "2026-12-06"
+      "time": "2026-12-06",
+      "profile": "pm-for-claude"
     },
     {
       "priority": "P3",
       "project": "God's Eye View Cesium ion token（遗留）",
       "issue": "writing-agent 的 Cesium ion token 配置 cron（104f4ce5e0c4）仍是 enabled=False，从未配通，God's Eye View 项目的 3D 地球因此停在等 token 的状态。",
       "solution": "(1) fei 在 cesium.com/ion 申请一个 token；(2) 写进 writing-agent 的 .env 后把 cron 重新 enabled；(3) 配通后从 cron/todo/gods-eye-ion-token.md 移除。",
-      "time": "2026-12-06"
+      "time": "2026-12-06",
+      "profile": "writing-agent"
     }
   ],
   "new_skills": {
