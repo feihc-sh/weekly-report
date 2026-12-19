@@ -9,7 +9,7 @@
       "substantive_sessions": 34,
       "profiles_active": 4,
       "real_projects": 5,
-      "rolling_projects": 5,
+      "rolling_projects": 6,
       "real_problems": 7,
       "new_skills_count": 50
     }
@@ -173,9 +173,22 @@
       "active_status": "rolling",
       "last_active": "2026-12-14",
       "session_count": 2,
-      "progress": "12-14 对 my-pm 及 8 个 profile 的 skill 库做了一轮大规模瘦身: my-pm 311→189 (142 份归档进 .archive), code-agent 136→81, data-agent 105→49, pm-for-claude 215→108, research-agent 329→292, web-ui-designer 108→54, qual-agent 99→61, writing-agent 123→94. 归档全部进 skills/.archive 可用 mv 恢复.",
+      "progress": "12-14 对 my-pm 及 8 个 profile 的 skill 库做了一轮大规模瘦身: my-pm 311→189 (142 份归档进 .archive), code-agent 136→81, data-agent 105→49, pm-for-claude 215→108, research-agent 329→292, web-ui-designer 108→54, qual-agent 99→61, writing-agent 123→94. 归档全部进 skills/.archive 可用 mv 恢复, curator 本轮只标了 3 stale / 归档 2 个.",
       "problem": "瘦身把 396 份 skill 移走, 但归档动作同时重写了大量目录 mtime, 导致本周 skill 扫描出现 281 份「假新增」 — 统计口径被污染, 得靠 curator backup 快照做前后 diff 才能还原真相.",
-      "solution": "周报的 skill 统计改为「与上期 curator backup 快照做集合 diff」而不是裸 mtime 扫描; 本周已按此口径重算 (真实新增 50, 归档 396)."
+      "solution": "周报的 skill 统计改为「与上期 curator backup 快照做集合 diff」而不是裸 mtime 扫描; 本周已按此口径重算 (真实新增 50, 归档 396), 口径已写进 weekly-report skill."
+    },
+    {
+      "name": "kiddo-scoreboard fighter-v2 CSS 拆分收尾待拍板",
+      "owner_profile": "pm-for-claude",
+      "description": "把 2504 行 fighter.css 拆成 10 个场景文件 + 加防回归守卫",
+      "phase_emoji": "🧪 Testing",
+      "phase": "Testing",
+      "active_status": "stalled",
+      "last_active": "2026-12-07",
+      "session_count": 1,
+      "progress": "12-07 那轮 cron 跑完: 拆 CSS 的正确性从「应该没事」变成「可证明没事」 — PostCSS round-trip 逐字节相同 (56407→56407), 8 组重复 selector 属性交集全空, 真浏览器实测 5928 个 computed-style 字段 before/after 完全一致; vitest 83 files/1177 全绿, fighter-v2 e2e 123 passed / 0 failed, 变异测试 8/8 全抓. 产出 4 个 commit.",
+      "problem": "4 个 commit 只在本地分支 feat/fighter-v2-rpg (ahead origin 27 个), 没合 main 也没 push; 12-07 那轮 log 里留了 3 个待 fei 拍板项 (CLAUDE.md 手改 1 行 / V0 counter 间隔用哪套 / 52 个死 CSS 类删不删), cron 从那之后就 disabled 了, 之后再没跑过.",
+      "solution": "先回那 3 个拍板项, 然后把分支 rebase 到最新 main (main 已有 12-07 的 #62 merge) 并合入 push; 合并前确认 10 个 <link> 的部署顺序在生产环境渲染一致."
     }
   ],
   "problems": [
@@ -191,8 +204,8 @@
       "priority": "P1",
       "project": "kiddo-scoreboard / questlog 夜间开发",
       "profile": "pm-for-claude",
-      "issue": "kiddo-scoreboard 的 HEAD 停在 2026-12-07 (64602f5, 已 13 天没新 commit), 工作区还有 44 个未提交/未跟踪文件; questlog-ai 停在 2026-12-12 (build 23). 根因是 pm-for-claude 的 kiddo-scoreboard-nightly-todo cron (d100dbff4107) 在 12-07 之后就 disabled 了, questlog-build23-asc-watch (6b5f708d8b0a) 也在 12-12 后 disabled — 这两个之前正是产出 commit 的夜间任务, 停掉后仓库直接冻结.",
-      "solution": "确认这两个 cron 是 fei 主动暂停还是意外停摆 (翻 12-07 / 12-12 最后一次 log); 若要恢复, 先处理 kiddo 工作区那 44 个文件的去留 (哪些该提交、哪些是临时产物), 再把 questlog 接到 pm-for-claude 的 questlog-feedback-daily 那条仍在跑的链路上, 避免再出现「测试全绿但 commit 全丢」的孤儿改动.",
+      "issue": "两条线都停在 12-07 / 12-12. kiddo-scoreboard 的 main 停在 42b7b8f (12-07), 而 fighter-v2 的 4 个 commit (7e8487e 拆 CSS / c8b7d9c 守卫 / 33948c6 撤回误扫 PNG / 64602f5 文档) 只落在本地分支 feat/fighter-v2-rpg 上 — 该分支 **ahead origin 27 个 commit 且从未合进 main**, 测试全绿 (vitest 83 files/1177, fighter-v2 e2e 123 passed) 但一行都没上线; 之后 pm-for-claude 的 kiddo-scoreboard-nightly-todo cron (d100dbff4107) 就 disabled 了, 12-07 最后一轮 log 里明确留了 3 个待你拍板 (CLAUDE.md 手改 1 行 / V0 counter 间隔用哪套 / 52 个死 CSS 类删不删). questlog-ai 停在 2026-12-12 (build 23). 注: 工作区那 44 个未跟踪文件绝大部分是历史 nightly playwright 配置, 不是未提交代码.",
+      "solution": "(1) 先回 12-07 那 3 个待拍板项 (CLAUDE.md 那行是 protected path, cron 改不了只能你手改; V0 counter 与死 CSS 类各选一个口径); (2) 拍完把 feat/fighter-v2-rpg 的 27 个 commit 合进 main 并 push (注意 main 已有 12-07 的 #62 merge, 需先 rebase); (3) 把 questlog 的夜间任务重新接到 pm-for-claude 仍在跑的 questlog-feedback-daily 链路上, 避免再出现「测试全绿但 commit 全留在分支上」.",
       "time": "2026-12-20"
     },
     {
@@ -702,7 +715,7 @@
   },
   "hot_topics": [
     "百度备份 slice 要不要直接抬到 1GB 一劳永逸? 归档这周就涨了 180MB, 按现在的增速几个月内还得再调一次 — 顺手把恢复流程写进 script 注释会更好.",
-    "kiddo-scoreboard 和 questlog 两个仓库的夜间 cron 都停着 (12-07 / 12-12), 工作区还堆着 44 个未提交文件 — 是有意冻结还是在等谁 resume?",
+    "kiddo-scoreboard 的 fighter-v2 4 个 commit 全绿但还卡在本地分支 (ahead origin 27 个, 没合 main), 12-07 那轮留了 3 个待你拍板项就停了 — 那 3 个要不要现在拍? questlog 也停在 12-12.",
     "research-agent 本周装了 alphaear 9 件套 + 8 位投资大师 persona 共 27 个 skill, 想找哪个场景先实跑一次验证它真能用?",
     "WorkBuddy 那条每天报错的 launchd job 直接卸掉可以吗? 新的 hourly cron 跑得好好的, 旧的纯刷噪音."
   ]
