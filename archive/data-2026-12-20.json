@@ -1,0 +1,709 @@
+{
+  "meta": {
+    "title": "Hermes 团队周报",
+    "date_range": "2026-12-14 → 2026-12-20",
+    "generated_at": "2026-12-20",
+    "owner": "fei",
+    "summary": {
+      "total_sessions": 59,
+      "substantive_sessions": 34,
+      "profiles_active": 4,
+      "real_projects": 5,
+      "rolling_projects": 5,
+      "real_problems": 7,
+      "new_skills_count": 50
+    }
+  },
+  "overview": [
+    {
+      "profile": "research-agent",
+      "sessions": 28,
+      "substantive": 18,
+      "focus": "NAND/HBF 技术核实 + 香港升学政策核实 + 微信归档流水线",
+      "note": ""
+    },
+    {
+      "profile": "pm-2",
+      "sessions": 14,
+      "substantive": 7,
+      "focus": "择校调研 (协和/万科双语) + 乐乐英语批改 + 闲鱼询价",
+      "note": ""
+    },
+    {
+      "profile": "my-pm",
+      "sessions": 9,
+      "substantive": 7,
+      "focus": "OpenAI key 接入 + 模型路由实测 + PM 周报/知识库维护",
+      "note": ""
+    },
+    {
+      "profile": "pm-for-claude",
+      "sessions": 8,
+      "substantive": 2,
+      "focus": "WorkBuddy 积分打卡路径修复 + scoreboard 站点巡检",
+      "note": ""
+    }
+  ],
+  "real_projects": [
+    {
+      "name": "香港升学路径一手政策核实",
+      "owner_profile": "research-agent",
+      "description": "为娃香港读书决策做政策层事实底座, 覆盖身份/升学/成本/回内地四条线",
+      "phase_emoji": "✅ Implemented",
+      "phase": "Implemented",
+      "active_status": "rolling",
+      "last_active": "2026-12-14",
+      "session_count": 6,
+      "progress": "12-14 单日连开 4 条核实线: 回程路径 (港籍身份→内地升学/就业)、港校真实成本与升学结果、港中升读机制 (派位/叩门/插班)、以及小红书「普娃去香港是条不归路」视频的逐条对质. 全部以教育局/入境处/立法会/上海教委一手原件为准, 并纠正了 2 处公开口径错误 (「中学 PSS 学券制」实为资助学校学券, 不适用于中学).",
+      "problem": "核实结论本身很扎实, 但 4 条线都是一次性对话产出, 未沉淀成可复用的决策文档落进 knowowl vault — 下次要用得重新翻 session.",
+      "solution": "把 4 条线的结论合并成一篇《香港升学路径一手政策底稿》写进 Obsidian-knowowl, 并在 skill 里留索引指针; 下次决策直接引用而不是重查."
+    },
+    {
+      "name": "NAND / HBF 技术档案核实流水线",
+      "owner_profile": "research-agent",
+      "description": "每周把公众号文章 + 一手 PDF 逐条核验后归档进 knowowl vault",
+      "phase_emoji": "🔁 Rolling",
+      "phase": "Rolling",
+      "active_status": "rolling",
+      "last_active": "2026-12-19",
+      "session_count": 7,
+      "progress": "12-14 Marvell SDC'26 六层容量账本 (HBM 19.2PB / CPU RAM 24PB) 逐页核验零误差; 12-17 Sandisk wafer 竞争 datasheet 归档; 12-18 HBF 功耗/能效一手源核实 (结论: 全部为目标值/建模值, 无实测芯片, 首颗 die 2026-10 tape-out, 样品 2027); 12-19 DeepSeek 3FS 对 NAND 的四维要求一手核实成稿 22KB.",
+      "problem": "12-17 那轮归档明确报「还差 Baseline 同步 + KB Inbox 未写入」, 且 12-14 有一轮被工具调用上限打断 — 归档动作完成了但入库动作被截断, 属于系统性尾款缺失.",
+      "solution": "在归档脚本里把「写 Baseline + KB Inbox」做成主流程的强校验步骤 (缺任一即视为未完成并自动续跑), 而不是靠 agent 自觉在剩余额度内补."
+    },
+    {
+      "name": "择校口碑调研 (协和系 / 万科双语)",
+      "owner_profile": "pm-2",
+      "description": "以一手家长连载帖为准绳评估目标初中的口碑与真实水平",
+      "phase_emoji": "🔬 Discovery",
+      "phase": "Discovery",
+      "active_status": "rolling",
+      "last_active": "2026-12-16",
+      "session_count": 3,
+      "progress": "12-15 搜协和双语初中部班级人数, 读 15 篇一手帖并过滤全部机构软文 (新航道/远播/哈励等一律排除), 口碑信源只收在读家长连载、探校实拍、提问帖三类; 12-16 补搜并结案 724 赞「隐形霸凌逼走年级第一」帖 — 经读全文确认与国际学校初三无关, 不是协和系.",
+      "problem": "调研本身在推进, 但没有沉淀成可比对的结论表 (各校班级人数 / 口碑分档 / 证据链接), fei 拿到的是散点回答而不是决策底稿.",
+      "solution": "把这几轮的结论收敛成一张对照表 (学校 / 班级人数 / 口碑优势 / 口碑风险 / 证据帖链接), 存进 knowowl vault 并在周报里给入口."
+    },
+    {
+      "name": "OpenAI key 接入 + Hermes 模型路由实测",
+      "owner_profile": "my-pm",
+      "description": "验证新 key 归属并打通 Hermes 主模型路由",
+      "phase_emoji": "🚀 Deployed",
+      "phase": "Deployed",
+      "active_status": "active",
+      "last_active": "2026-12-19",
+      "session_count": 7,
+      "progress": "12-15 端到端配好 OpenAI key 并实测 gpt-5.2 在 Hermes 里真实跑通 (模型自报「我是 gpt-5.2, 由 openai-api 提供」); 12-19 用 6 次「你的底层模型是什么」做路由对照, 确认 openai-api 与 minimax-cn 两套 provider 都在正确切换.",
+      "problem": "路由本身没问题, 但 6 次裸问验证散在 6 个 session 里, 没有固化成一条可重跑的路由自检命令 — 下次换 key / 改 provider 还得手动重来一遍.",
+      "solution": "把 provider 自检写成一条脚本 (启动即跑, 输出每个 provider 的实际响应模型名), 纳入 skill 作为换 key 后的标准验收步骤."
+    },
+    {
+      "name": "WorkBuddy 积分打卡路径修复",
+      "owner_profile": "pm-for-claude",
+      "description": "WorkBuddy 签到入口改版后, 找回正确打卡路径并让积分真涨",
+      "phase_emoji": "✅ Implemented",
+      "phase": "Implemented",
+      "active_status": "stalled",
+      "last_active": "2026-12-14",
+      "session_count": 1,
+      "progress": "12-14 定位到新路径 (左下角「匪号」→「成长」按钮), 并定下校验规则: 明早 00:00 巡检自动跑「前后对比」, 签上且积分真涨才报成功, 账本没动直接报 NOT_CREDITED 附前后数值, 不再盲报成功.",
+      "problem": "修复方案本身是对的, 但老的 launchd job (claim-workbuddy-points.command, 11-08 建) 还在每天 07:00 跑并连报 6 天失败 (12-15→12-20 「Could not locate claim button」) — 新旧两套并行, 旧的一直在制造假故障噪音.",
+      "solution": "卸载或 disable com.user.workbuddy.claim-daily-points (已被 workbuddy-hourly-growth cron 取代且后者正常), 保留 hourly cron 作为唯一打卡源."
+    }
+  ],
+  "rolling_projects": [
+    {
+      "name": "百度网盘周备份 (backup-hermes-weekly-baidu)",
+      "owner_profile": "pm-2",
+      "description": "每周把 Hermes 全量快照归档传百度云盘",
+      "phase_emoji": "🔧 Maintenance",
+      "phase": "Maintenance",
+      "active_status": "stalled",
+      "last_active": "2026-12-20",
+      "session_count": 2,
+      "progress": "本周 12-20 06:00 cron 自动跑, 本地 tar 成功 (846374460B), TUN 也按脚本在上传窗口自动关掉了 (log: tun OFF ok), 但 bypy 上传仍报 Slice MD5 mismatch, 最终 wrapper 3600s 超时, 云端没有 12-19 这份.",
+      "problem": "上次修复 (12-07) 把 slice 固定成 700MB 单片绕过百度 PCS 多片 merge 的假 mismatch (Error 31064), 当时归档 667MB < 700MB 所以成功; 本周归档涨到 846MB > 700MB 又切回多片, 于是原样复发 — 修复脚本自己的注释就写着「归档涨超 700MB 需重评」. 云端 list 实证只有 10-14 / 12-06 / 12-12 三份, 12-19 缺失.",
+      "solution": "把 BYPY_ARGS 从 -s 734003200 提到 -s 1100000000 (1GB, 覆盖 846MB 且留余量), 两个副本 (pm-2/scripts 与 ~/.hermes/scripts) 同步改, 然后手动跑一次确认输出 upload OK (remote verified) 并用 bypy list 复核云端文件在位."
+    },
+    {
+      "name": "乐乐英语每日批改",
+      "owner_profile": "pm-2",
+      "description": "娃的英语作业每日批改 + 错题归因",
+      "phase_emoji": "🔁 Rolling",
+      "phase": "Rolling",
+      "active_status": "rolling",
+      "last_active": "2026-12-19",
+      "session_count": 1,
+      "progress": "12-17 Day 14 满分 10 分 34 题全对 (漏掉的 there 补上, 阅读首次按要求划证据句并标 ①②③); Day 15 拿 9.0 分, 33 个得分点对 31 个, 常错的 are watches / often visiting 都改对, 只错 2 处.",
+      "problem": "批改质量稳定, 但目前是把结果直接报回对话, 没有沉淀「按周对比」视图 — fei 想看趋势 (哪类语法反复错) 时得自己翻历史消息.",
+      "solution": "在批改流程末尾自动追加一行结构化小结 (本周期语法点正确率 / 反复错的 3 个点), 累积几周后即可直接看趋势."
+    },
+    {
+      "name": "微信文章 / 音频 → knowowl 归档流水线",
+      "owner_profile": "research-agent",
+      "description": "公众号文章、小宇宙播客、直播回放统一转成结构化笔记挂到 KB 看板",
+      "phase_emoji": "🔁 Rolling",
+      "phase": "Rolling",
+      "active_status": "rolling",
+      "last_active": "2026-12-19",
+      "session_count": 8,
+      "progress": "12-15 巴菲特神秘俱乐部 (育儿域财商动画, 核出 3 处口径要改 + 1 处引语无法溯源); 12-15 IEDM 2026 进展追踪 (21/23 论文编号命中, 核心数值全一致, 1 处实质误述); 12-17 小宇宙 72 分钟播客全流程 (下载 70.8MB → whisper-large-v3-turbo 2921 段 23180 字, 131 秒) → html 汇总挂 KB 看板; 12-19 直播转 html 总结 (下载 MP4 → ASR → html).",
+      "problem": "有 2 轮归档在「主体完成但 Baseline 同步 + KB Inbox 未写入」处收尾 (12-14 和 12-17 各一次), 12-14 那轮还被工具调用上限打断 — 归档本身可靠, 收尾入库不稳定.",
+      "solution": "把入库两步做成归档脚本的收尾函数并加「未入库即非完成」的硬判定, 避免每周留一到两笔半成品."
+    },
+    {
+      "name": "投资大师 persona + alphaear 工具链",
+      "owner_profile": "research-agent",
+      "description": "巴菲特/索罗斯/格雷厄姆等 6 大 persona + alphaear 9 件套选股工具链",
+      "phase_emoji": "✅ Implemented",
+      "phase": "Implemented",
+      "active_status": "rolling",
+      "last_active": "2026-12-19",
+      "session_count": 1,
+      "progress": "本周 research-agent 一次装进 27 个新 skill, 其中 alphaear 工具链 9 件 (alphaear-search/news/sentiment/signal-tracker/predictor/reporter/stock/deepear-lite/logic-visualizer) + 6 大投资大师 persona (巴菲特/索罗斯/彼得林奇/德曼/格雷厄姆/利弗莫尔/炒股养家/西蒙斯) + global-stock-data / stock-daily-analysis / BitSoulStock 等配套, 形成可复用的选股+研判能力层.",
+      "problem": "能力层一次到位, 但本周没有对应的实盘调用记录 — 装了不等于用了, 工具链是否真的接进每日新股申购/黄金监控流程还没验证.",
+      "solution": "下周挑一个具体场景 (比如新股申购QA+Hunt) 实跑一遍 alphaear 链路, 确认能用且输出可读, 再决定是否扩展到别的 cron."
+    },
+    {
+      "name": "Hermes skill 库瘦身归档",
+      "owner_profile": "my-pm",
+      "description": "把积压的重复/陈旧 skill 归档瘦身, 保留高价值能力",
+      "phase_emoji": "✅ Implemented",
+      "phase": "Implemented",
+      "active_status": "rolling",
+      "last_active": "2026-12-14",
+      "session_count": 2,
+      "progress": "12-14 对 my-pm 及 8 个 profile 的 skill 库做了一轮大规模瘦身: my-pm 311→189 (142 份归档进 .archive), code-agent 136→81, data-agent 105→49, pm-for-claude 215→108, research-agent 329→292, web-ui-designer 108→54, qual-agent 99→61, writing-agent 123→94. 归档全部进 skills/.archive 可用 mv 恢复.",
+      "problem": "瘦身把 396 份 skill 移走, 但归档动作同时重写了大量目录 mtime, 导致本周 skill 扫描出现 281 份「假新增」 — 统计口径被污染, 得靠 curator backup 快照做前后 diff 才能还原真相.",
+      "solution": "周报的 skill 统计改为「与上期 curator backup 快照做集合 diff」而不是裸 mtime 扫描; 本周已按此口径重算 (真实新增 50, 归档 396)."
+    }
+  ],
+  "problems": [
+    {
+      "priority": "P0",
+      "project": "backup-hermes-weekly-baidu 周备份",
+      "profile": "pm-2",
+      "issue": "本周 12-20 06:00 自动跑再次失败 — 本地 tar 成功 846374460B、TUN 也照常在上传窗口关了, 但 bypy 仍报 Slice MD5 mismatch, wrapper 3600s 超时, 云端 list 实证只有 10-14/12-06/12-12 三份, 12-19 这份缺失. 根因是 12-07 的修复把 slice 固定成 700MB 单片 (绕过百度 PCS 多片 merge 的假 mismatch), 而归档本周涨到 846MB > 700MB 又切回多片, 于是原样复发 — 脚本注释里就写着「归档涨超 700MB 时需重评」.",
+      "solution": "把 BYPY_ARGS 从 -s 734003200 提到 -s 1100000000 (1GB, 覆盖 846MB 且留余量), pm-2/scripts 与 ~/.hermes/scripts 两副本同步改; 改完手动跑一次, 必须看到 upload OK (remote verified) 且 bypy list 能查到 12-19 文件才算数 (bypy exit 0 ≠ 文件在云端).",
+      "time": "2026-12-20"
+    },
+    {
+      "priority": "P1",
+      "project": "kiddo-scoreboard / questlog 夜间开发",
+      "profile": "pm-for-claude",
+      "issue": "kiddo-scoreboard 的 HEAD 停在 2026-12-07 (64602f5, 已 13 天没新 commit), 工作区还有 44 个未提交/未跟踪文件; questlog-ai 停在 2026-12-12 (build 23). 根因是 pm-for-claude 的 kiddo-scoreboard-nightly-todo cron (d100dbff4107) 在 12-07 之后就 disabled 了, questlog-build23-asc-watch (6b5f708d8b0a) 也在 12-12 后 disabled — 这两个之前正是产出 commit 的夜间任务, 停掉后仓库直接冻结.",
+      "solution": "确认这两个 cron 是 fei 主动暂停还是意外停摆 (翻 12-07 / 12-12 最后一次 log); 若要恢复, 先处理 kiddo 工作区那 44 个文件的去留 (哪些该提交、哪些是临时产物), 再把 questlog 接到 pm-for-claude 的 questlog-feedback-daily 那条仍在跑的链路上, 避免再出现「测试全绿但 commit 全丢」的孤儿改动.",
+      "time": "2026-12-20"
+    },
+    {
+      "priority": "P1",
+      "project": "research-agent 归档流水线收尾",
+      "profile": "research-agent",
+      "issue": "本周有 2 轮归档在「主体完成、Baseline 同步 + KB Inbox 未写入」处收尾 (12-14 与 12-17), 12-14 那轮还被工具调用上限直接打断 (last_assistant 明写「受工具调用上限影响, 主笔记、KB Inbox、Baseline 和 DB 入库仍未写入」). 归档动作可靠, 但收尾入库这一步每周都掉 1-2 次, 累计已有几篇只落了原件没进知识库.",
+      "solution": "把「写 Baseline + 写 KB Inbox」从 agent 自觉补变成归档脚本的收尾函数, 并加硬判定: 两步未落盘即整体标记未完成并自动续跑; 同时给归档流程预留更大的工具调用预算或拆成两段跑, 避免被上限截断.",
+      "time": "2026-12-20"
+    },
+    {
+      "priority": "P2",
+      "project": "WorkBuddy 积分打卡 (新旧两套并行)",
+      "profile": "my-pm",
+      "issue": "老的 launchd job com.user.workbuddy.claim-daily-points (脚本 claim-workbuddy-points.command, 11-08 建) 还在每天 07:00 跑, 并连报 6 天失败 (12-15→12-20 全部「Could not locate claim button. WorkBuddy UI may have changed」). 新路径 (左下角匪号→成长按钮) 只落在 pm-for-claude 的 workbuddy-hourly-growth cron 上, 那条跑得好好的 (每小时静默, 0 字节输出 = 正常). 所以现在是一套好的 + 一套坏的并行, 坏的每天刷一条假故障.",
+      "solution": "disable 或卸载 com.user.workbuddy.claim-daily-points, 只保留 workbuddy-hourly-growth 作为唯一打卡源; 卸载前先确认 hourly cron 的积分记账 (前后对比 + NOT_CREDITED 告警) 已连续几天正常, 避免删掉唯一真跑的那条.",
+      "time": "2026-12-20"
+    },
+    {
+      "priority": "P2",
+      "project": "cron job 的 skill 裸名解析",
+      "profile": "my-pm",
+      "issue": "cron job 配置里的 skills 按裸名解析, 嵌套在 category 目录下的 skill 会被静默跳过 — 本周实测 my-pm 的 PM Memory Weekly Cleanup 仍在报「skill(s) ... could not be found and were skipped: hermes-agent」, 而该 skill 实际在 my-pm/skills/autonomous-ai-agents/hermes-agent/ 下. 静默跳过对 cron 状态完全不可见, last_error 仍是 null, 只能从 session 的 first_user 里 grep 才看得见 — 这已是连续第 7 周未修.",
+      "solution": "在 skills/ 顶层建软链指向嵌套目录 (或把 cron 配置里的 skills 改成带 category 前缀的路径式全名); 修完用一个断言脚本扫所有 profile 的 cron jobs.json, 校验每个引用的 skill 都能在顶层命中.",
+      "time": "2026-12-20"
+    },
+    {
+      "priority": "P3",
+      "project": "gods-eye-ion-token (遗留 TODO)",
+      "profile": "writing-agent",
+      "issue": "遗留追踪项: writing-agent 的「继续配 Cesium ion token (God's Eye View)」cron (104f4ce5e0c4) 最后一次跑是 2026-10-29, 已停 51 天, 状态仍是 disabled. gods-eye-view 仓库本身 HEAD 停在 2026-10-26.",
+      "solution": "本周不做; 等 fei 决定是恢复这条线还是正式归档 (恢复的话先确认 Cesium ion token 是否还在, 恢复时用一次性任务跑而不是常驻 cron).",
+      "time": "2026-12-20"
+    },
+    {
+      "priority": "P3",
+      "project": "kiddo-scoreboard PM 行动项 (遗留 TODO)",
+      "profile": "pm-for-claude",
+      "issue": "遗留追踪项: kiddo-scoreboard 的 PM 侧行动项归档在 cron/todo/kiddo-scoreboard-pm-action-items.md, fei 明确说 scoreboard 不在 PM 主动范围 — 本周只有 12-18 一次「scoreboard 网址」查询 (主站 + 各入口实测全 200), 没有新行动项.",
+      "solution": "本周不做; 保持 1 句话带过, 等 fei 主动点名再展开.",
+      "time": "2026-12-20"
+    }
+  ],
+  "new_skills": {
+    "total_new": 50,
+    "bulk_events": [
+      {
+        "mtime": "2026-12-14",
+        "profile": "my-pm",
+        "count": 20,
+        "purpose": "能力补齐: 调研/知识库/内容墙/排版/部署 五条线一次装齐",
+        "skills": [
+          {
+            "skill": "agent-reach"
+          },
+          {
+            "skill": "firecrawl"
+          },
+          {
+            "skill": "cn-ecommerce-search"
+          },
+          {
+            "skill": "bili-to-baidu-pipeline"
+          },
+          {
+            "skill": "selfhosted-media-wall"
+          },
+          {
+            "skill": "printable-worksheet-typesetting"
+          },
+          {
+            "skill": "juyifansan-a4-drill"
+          },
+          {
+            "skill": "cloudflare-workers-deploy"
+          },
+          {
+            "skill": "pm-memory-management"
+          },
+          {
+            "skill": "playwright-e2e-testing"
+          },
+          {
+            "skill": "guizang-ppt-skill"
+          }
+        ],
+        "trigger": "my-pm 同日批量安装",
+        "impact": "把本周主要产出的工具底座补上 — 公众号/播客归档、电商调研、教材排版、家庭内容墙都有现成 skill 可用"
+      },
+      {
+        "mtime": "2026-12-14",
+        "profile": "research-agent",
+        "count": 27,
+        "purpose": "投资研判层: alphaear 9 件套 + 8 位投资大师 persona + 一手核验/内容流水线",
+        "skills": [
+          {
+            "skill": "alphaear-search"
+          },
+          {
+            "skill": "alphaear-news"
+          },
+          {
+            "skill": "alphaear-predictor"
+          },
+          {
+            "skill": "巴菲特"
+          },
+          {
+            "skill": "索罗斯"
+          },
+          {
+            "skill": "格雷厄姆"
+          },
+          {
+            "skill": "china-official-document-verification"
+          },
+          {
+            "skill": "lecture-video-to-html-report"
+          },
+          {
+            "skill": "wechat-channels-video-fetch"
+          }
+        ],
+        "trigger": "research-agent 同日批量安装",
+        "impact": "选股/研判能力层成型, 但本周还没实跑验证接进任何 cron — 装了不等于用了"
+      },
+      {
+        "mtime": "2026-12-14",
+        "profile": "pm-for-claude",
+        "count": 2,
+        "purpose": "浏览器自动化踩坑沉淀 (标签页冲突 / 二维码登录交接)",
+        "skills": [
+          {
+            "skill": "browser-tab-conflict"
+          },
+          {
+            "skill": "qr-login-handoff"
+          }
+        ],
+        "trigger": "同 profile 同日批量安装",
+        "impact": "把本周实际踩到的两个自动化坑直接固化成 skill, 下次不用重查"
+      },
+      {
+        "mtime": "2026-12-14",
+        "profile": "pm-2",
+        "count": 1,
+        "purpose": "Clash 代理链路诊断",
+        "skills": [
+          {
+            "skill": "clash-proxy-diagnostics"
+          }
+        ],
+        "trigger": "同 profile 同日安装",
+        "impact": "配合本周百度备份失败排查, 把代理层诊断独立成 skill"
+      },
+      {
+        "mtime": "2026-12-14",
+        "profile": "my-pm + 其他 8 个 profile",
+        "count": 396,
+        "purpose": "skill 库瘦身: 重复/陈旧 skill 归档进 .archive (可恢复)",
+        "skills": [
+          {
+            "skill": "agentmail-send.archived-2026-07-19"
+          },
+          {
+            "skill": "dino-progress-report"
+          },
+          {
+            "skill": "cross-profile-skill-install"
+          },
+          {
+            "skill": "autonomous-development-loop"
+          }
+        ],
+        "trigger": "curator 归档 + 人工清理",
+        "impact": "my-pm 311→189 / code-agent 136→81 / pm-for-claude 215→108 / research-agent 329→292 等; 副作用是重写了大量目录 mtime, 把本周 skill 统计污染成 281 份假新增 (真实新增只有 50)"
+      }
+    ],
+    "all_skills_by_category": {
+      "📈 投资研判工具链 (alphaear + 股票数据)": [
+        {
+          "skill": "alphaear-search",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "alphaear-news",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "alphaear-sentiment",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "alphaear-signal-tracker",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "alphaear-predictor",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "alphaear-reporter",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "alphaear-stock",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "alphaear-deepear-lite",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "alphaear-logic-visualizer",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "global-stock-data",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "stock-daily-analysis-skill",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": "LLM驱动的每日股票分析系统。支持A股/港股/美股自选股智能分析，生成决策仪表盘和大盘复盘报告。提供技术面分析（均线、MACD、RSI、乖离率）、趋势判断、买入信号评分。可与global-stock-data skill集成获取更稳定的ETF数据。触发词：股票分析、分析股票、每日分析、技术面分析。"
+        },
+        {
+          "skill": "BitSoulStockSkill",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "serenity-skill",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        }
+      ],
+      "🧠 投资大师 persona 套装": [
+        {
+          "skill": "巴菲特",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "索罗斯",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "彼得林奇",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "德曼",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "格雷厄姆",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "利弗莫尔",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "炒股养家",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "西蒙斯",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        }
+      ],
+      "🔬 一手资料核验与事实核查": [
+        {
+          "skill": "china-official-document-verification",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": "Fact-check claims against PRC government primary sources."
+        },
+        {
+          "skill": "pdf-structured-extraction",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": "Extract vector-PDF tables and geometry without OCR."
+        },
+        {
+          "skill": "chart-image-data-extraction",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": "Use when a document's real data lives in chart images."
+        },
+        {
+          "skill": "spa-api-reverse-engineering",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "api-endpoint-probing",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": "Use when 陌生 API key 要鉴别归属/有效性, 或 API 端点 401/000 排查."
+        }
+      ],
+      "🎬 内容 → 报告流水线": [
+        {
+          "skill": "lecture-video-to-html-report",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": "讲座/直播回放视频 → 讲话原话+每章大意+配讲义画面 → 单文件 HTML 报告"
+        },
+        {
+          "skill": "wechat-channels-video-fetch",
+          "profile": "research-agent",
+          "mtime": "2026-12-14",
+          "desc": ""
+        }
+      ],
+      "🔍 调研与信息检索": [
+        {
+          "skill": "agent-reach",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "firecrawl",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "cn-ecommerce-search",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "api-key-identification",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": "Use when 用户丢来API key问是哪家/是否有效。前缀表+本机grep捷径+端点探测+状态码判读。"
+        }
+      ],
+      "📚 知识库与笔记 (knowowl)": [
+        {
+          "skill": "pm-memory-management",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "skill-library-audit",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": "Use when 清理skill/重复/合并/audit/下沉/迁移到其他profile/全局层瘦身. Dedup, shadow, merge, sink-to-profile, verify."
+        }
+      ],
+      "📄 文档与排版工具": [
+        {
+          "skill": "printable-worksheet-typesetting",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": "Use when 教材/题目/练习册/扫描件 PDF 重排成可打印A4练习卷/每日一练 (娃作业). 合并自4个A4 skill: 扫描PDF提题→vision转录→A4 HTML→Chrome转PDF, 含折叠答案条+周batch变体. 举一反三周更专用流程走 devops/juyifansan-a4-drill."
+        },
+        {
+          "skill": "juyifansan-a4-drill",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": "Batch-produce weekly A4 math drill sheets from PDF textbook."
+        },
+        {
+          "skill": "guizang-ppt-skill",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": ""
+        }
+      ],
+      "🎬 家庭内容墙与自托管": [
+        {
+          "skill": "bili-to-baidu-pipeline",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": "B站视频下载转存百度网盘进娃的电视内容墙的完整管线."
+        },
+        {
+          "skill": "selfhosted-media-wall",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": "Build LAN poster-wall TV player from cloud drive content."
+        },
+        {
+          "skill": "vibe-learning",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": ""
+        }
+      ],
+      "🔧 部署与云服务": [
+        {
+          "skill": "cloudflare-workers-deploy",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "baidu-share-download",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": "Download files from Baidu share links without transfer."
+        },
+        {
+          "skill": "web-ui-designer",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": ""
+        }
+      ],
+      "🧭 交互与前端": [
+        {
+          "skill": "playwright-e2e-testing",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "i-have-adhd",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "browser-tab-conflict",
+          "profile": "pm-for-claude",
+          "mtime": "2026-12-14",
+          "desc": ""
+        },
+        {
+          "skill": "qr-login-handoff",
+          "profile": "pm-for-claude",
+          "mtime": "2026-12-14",
+          "desc": ""
+        }
+      ],
+      "🧩 视觉与风格": [
+        {
+          "skill": "feihao-visual-feedback",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": ""
+        }
+      ],
+      "🔌 社交平台工具": [
+        {
+          "skill": "yuanbao",
+          "profile": "my-pm",
+          "mtime": "2026-12-14",
+          "desc": ""
+        }
+      ],
+      "🌐 网络诊断": [
+        {
+          "skill": "clash-proxy-diagnostics",
+          "profile": "pm-2",
+          "mtime": "2026-12-14",
+          "desc": ""
+        }
+      ]
+    }
+  },
+  "hot_topics": [
+    "百度备份 slice 要不要直接抬到 1GB 一劳永逸? 归档这周就涨了 180MB, 按现在的增速几个月内还得再调一次 — 顺手把恢复流程写进 script 注释会更好.",
+    "kiddo-scoreboard 和 questlog 两个仓库的夜间 cron 都停着 (12-07 / 12-12), 工作区还堆着 44 个未提交文件 — 是有意冻结还是在等谁 resume?",
+    "research-agent 本周装了 alphaear 9 件套 + 8 位投资大师 persona 共 27 个 skill, 想找哪个场景先实跑一次验证它真能用?",
+    "WorkBuddy 那条每天报错的 launchd job 直接卸掉可以吗? 新的 hourly cron 跑得好好的, 旧的纯刷噪音."
+  ]
+}
